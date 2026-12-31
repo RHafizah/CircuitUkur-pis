@@ -358,13 +358,19 @@
 
     <div id="panelPW4" class="sim-panel hidden">
       <h3 style="margin:0 0 8px;color:#1e3a5f">PW4 — Procedure C: AC Bridge (Maxwell Bridge)</h3>
+      <div class="row" style="margin-bottom:8px;padding:8px 10px;background:#e0f2fe;border:1px solid #7dd3fc;border-radius:8px">
+        <strong style="color:#0369a1">⚡ AC Power Supply (Source):</strong>
+        <label>AC Voltage (V<sub>rms</sub>) <input id="acSrcV" type="range" min="1" max="24" step="1" value="10"> <strong id="acSrcVLbl">10 V<sub>rms</sub></strong></label>
+        <label>Frequency (Hz) <input id="acSrcF" type="range" min="50" max="5000" step="50" value="1000"> <strong id="acSrcFLbl">1000 Hz</strong></label>
+        <button type="button" id="acSrcPow" class="sel">AC Source: ON</button>
+      </div>
       <div class="row" style="margin-bottom:8px">
         <label>R1 (Ω) <input id="mxR1" type="range" min="500" max="5000" step="100" value="1000"> <strong id="mxR1Lbl">1000 Ω</strong></label>
         <label>R2 (Ω) <input id="mxR2" type="range" min="500" max="5000" step="100" value="1000"> <strong id="mxR2Lbl">1000 Ω</strong></label>
         <label>R3 (Ω) <input id="mxR3" type="range" min="500" max="5000" step="100" value="2000"> <strong id="mxR3Lbl">2000 Ω</strong></label>
         <label>C1 (µF) <input id="mxC1" type="range" min="0.1" max="5" step="0.1" value="1.0"> <strong id="mxC1Lbl">1.0 µF</strong></label>
       </div>
-      <div class="row"><span class="kpi" id="mxOut">Lx = 2000.0 mH | Rx = 2000.0 Ω | NULL — BALANCED</span></div>
+      <div class="row"><span class="kpi" id="mxOut">AC: 10 Vrms @ 1000 Hz | Lx = 2000.0 mH | Rx = 2000.0 Ω | NULL — BALANCED</span></div>
     </div>
 
     <div id="panelPW5" class="sim-panel hidden">
@@ -757,9 +763,18 @@ function solve() {
 function termSVG(id, lbl) {
   const [x, y] = pos[id];
   const isPos = id[1] === '+';
+  if (id.startsWith('p')) {
+    return `<g class="t" data-n="${id}">
+      <circle cx="${x}" cy="${y}" r="13.5" fill="${isPos ? '#dc2626' : '#18181b'}" stroke="${first === id ? '#f59e0b' : (isPos ? '#991b1b' : '#09090b')}" stroke-width="2.5"/>
+      <circle cx="${x}" cy="${y}" r="9.5" fill="${isPos ? '#ef4444' : '#27272a'}" stroke="${isPos ? '#b91c1c' : '#3f3f46'}" stroke-width="1"/>
+      <circle cx="${x}" cy="${y}" r="5.5" fill="#18181b" stroke="#ca8a04" stroke-width="1.6"/>
+      <text x="${x}" y="${y + 28}" style="font-size:13px;font-weight:800;fill:#1f2937">${lbl}</text>
+    </g>`;
+  }
+  const lblColor = '#fff';
   return `<g class="t" data-n="${id}">
     <circle cx="${x}" cy="${y}" r="11" fill="${isPos ? '#dc2626' : '#0f172a'}" stroke="${first === id ? '#f59e0b' : '#ffffff'}" stroke-width="3"/>
-    <text x="${x}" y="${y + 23}" style="font-size:11px;font-weight:800;fill:#fff">${lbl}</text>
+    <text x="${x}" y="${y + 23}" style="font-size:11px;font-weight:800;fill:${lblColor}">${lbl}</text>
   </g>`;
 }
 
@@ -956,7 +971,16 @@ function draw() {
   let s = '';
   if (have.psu) {
     const px = instX.psu;
-    s += `<g class="inst" data-inst="psu"><rect x="${px - 95}" y="14" width="190" height="242" rx="12" fill="#0f172a" stroke="#334155" stroke-width="2"/><rect x="${px - 79}" y="40" width="158" height="58" rx="6" fill="#090d16"/><text x="${px}" y="80" style="fill:#ff4d4d;font-size:28px;font-weight:800;font-family:ui-monospace,monospace">${(+$('vs').value).toFixed(1)} V</text><text x="${px}" y="126" style="fill:#e2e8f0;font-size:12px;font-weight:700">DC Supply: <tspan fill="${on ? '#4ade80' : '#f87171'}">${on ? 'ON' : 'OFF'}</tspan></text>${termSVG('p+', '+')}${termSVG('p-', '−')}</g>`;
+    s += `<g class="inst" data-inst="psu">
+      <rect x="${px - 95}" y="14" width="190" height="242" rx="16" fill="#d1d5db" stroke="#6b7280" stroke-width="2.5"/>
+      <rect x="${px - 90}" y="19" width="180" height="232" rx="12" fill="#e5e7eb" stroke="#9ca3af" stroke-width="1.5"/>
+      <rect x="${px - 76}" y="42" width="152" height="58" rx="8" fill="#1a0f0f" stroke="#d1d5db" stroke-width="2"/>
+      <rect x="${px - 60}" y="52" width="120" height="38" rx="4" fill="#2d1215" opacity="0.7"/>
+      <text x="${px}" y="80" style="fill:#ff4d4d;font-size:28px;font-weight:800;font-family:ui-monospace,monospace;letter-spacing:1px">${(+$('vs').value).toFixed(1)} V</text>
+      <text x="${px}" y="134" style="fill:#1f2937;font-size:12.5px;font-weight:800">DC Supply: <tspan fill="${on ? '#15803d' : '#b91c1c'}">${on ? 'ON' : 'OFF'}</tspan></text>
+      <circle cx="${px + 45}" cy="182" r="3.5" fill="${on ? '#22c55e' : '#9ca3af'}" stroke="#6b7280" stroke-width="0.8"/>
+      ${termSVG('p+', '+')}${termSVG('p-', '−')}
+    </g>`;
   }
   if (have.vm) s += `<g class="inst" data-inst="vm">` + drawWideMeter(instX.vm, 'V', 'Voltmeter', 'V') + termSVG('V+', '+') + termSVG('V-', '−') + `</g>`;
   if (have.amm) s += `<g class="inst" data-inst="amm">` + drawAMM(instX.amm) + termSVG('M+', '+') + termSVG('M-', '−') + `</g>`;
@@ -1053,22 +1077,41 @@ function updPW3() {
 ['fgFreq','fgVpp','fgAtt'].forEach(id => $(id).oninput = updPW3);
 
 function updPW4() {
+  const v = +$('acSrcV').value, f = +$('acSrcF').value;
+  $('acSrcVLbl').innerHTML = `${v} V<sub>rms</sub>`;
+  $('acSrcFLbl').textContent = `${f} Hz`;
   const r1 = +$('mxR1').value, r2 = +$('mxR2').value, r3 = +$('mxR3').value, c1 = +$('mxC1').value;
   $('mxR1Lbl').textContent = r1 + ' Ω'; $('mxR2Lbl').textContent = r2 + ' Ω';
   $('mxR3Lbl').textContent = r3 + ' Ω'; $('mxC1Lbl').textContent = c1.toFixed(1) + ' µF';
-  $('mxOut').textContent = `Lx = ${(r2 * r3 * c1 * 1e-3).toFixed(1)} mH | Rx = ${((r2 * r3) / r1).toFixed(1)} Ω | NULL — BALANCED`;
+  const acOn = $('acSrcPow').dataset.on !== '0';
+  if (!acOn) {
+    $('mxOut').textContent = `AC Source: OFF | Lx = — | Rx = — | NO EXCITATION`;
+    return;
+  }
+  $('mxOut').textContent = `AC: ${v} Vrms @ ${f} Hz | Lx = ${(r2 * r3 * c1 * 1e-3).toFixed(1)} mH | Rx = ${((r2 * r3) / r1).toFixed(1)} Ω | NULL — BALANCED`;
 }
-['mxR1','mxR2','mxR3','mxC1'].forEach(id => $(id).oninput = updPW4);
+$('acSrcPow').dataset.on = '1';
+$('acSrcPow').onclick = () => {
+  const isOn = $('acSrcPow').dataset.on !== '0';
+  $('acSrcPow').dataset.on = isOn ? '0' : '1';
+  $('acSrcPow').textContent = isOn ? 'AC Source: OFF' : 'AC Source: ON';
+  $('acSrcPow').className = isOn ? 'danger' : 'sel';
+  updPW4();
+};
+['acSrcV','acSrcF','mxR1','mxR2','mxR3','mxC1'].forEach(id => $(id).oninput = updPW4);
 
 function updPW5() {
   const P = +$('acLoadW').value, pf = +$('acPF').value, posC = $('clampPos').value;
-  $('acLoadWLbl').textContent = P + ' W'; $('acPFLbl').textContent = pf.toFixed(2);
+  $('acLoadWLbl').textContent = P + ' W';
+  $('acPFLbl').textContent = pf.toFixed(2);
   const I = posC === 'both' ? 0 : P / (230 * pf);
   const kwh = (P * 5 * 30) / 1000;
-  $('pwOut').textContent = `I_clamp = ${I.toFixed(2)} A | Est. kWh/month (5h/day) = ${kwh.toFixed(1)} kWh | CO₂ Saved (Solar) = ${(kwh * 0.585).toFixed(1)} kg`;
+  const co2 = kwh * 0.585;
+  $('pwOut').textContent = `I_clamp = ${I.toFixed(2)} A | Est. kWh/month (5h/day) = ${kwh.toFixed(1)} kWh | CO₂ Saved (Solar) = ${co2.toFixed(1)} kg`;
 }
 ['acLoadW','acPF','clampPos'].forEach(id => $(id).oninput = updPW5);
 
+// Lock & Start / Demo Fill
 function setLocked(v) {
   locked = v;
   ID_FIELDS.forEach(id => $(id).disabled = v);
