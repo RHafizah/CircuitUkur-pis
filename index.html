@@ -414,19 +414,24 @@
     </div>
 
     <div id="panelPW5" class="sim-panel hidden">
-      <h3 style="margin:0 0 8px;color:#1e3a5f">PW5 — Power Meter, kWh, Solar PV (SDG 7 &amp; 13) &amp; Clamp Meter (AC)</h3>
+      <h3 style="margin:0 0 8px;color:#1e3a5f">PW5 — Interactive AC Power, kWh, Solar PV &amp; Clamp Meter Bench</h3>
       <div class="row" style="margin-bottom:8px">
         <label>AC Load Power (W) <input id="acLoadW" type="range" min="100" max="2000" step="50" value="500"> <strong id="acLoadWLbl">500 W</strong></label>
         <label>Power Factor (cos θ) <input id="acPF" type="range" min="0.5" max="1.0" step="0.05" value="0.9"> <strong id="acPFLbl">0.90</strong></label>
-        <label>Clamp Position
-          <select id="clampPos">
-            <option value="live">Live Wire Only</option>
-            <option value="neutral">Neutral Wire Only</option>
-            <option value="both">Live + Neutral Together</option>
+        <label>Energy Source
+          <select id="acEnergySrc">
+            <option value="grid">Grid Supply (TNB)</option>
+            <option value="solar">Solar PV (SDG 7 &amp; 13)</option>
           </select>
         </label>
+        <button type="button" id="acBenchPow" class="sel">AC Supply: ON</button>
+        <button type="button" id="acResetWire" style="font-size:11px">Reset AC Wires</button>
       </div>
-      <div class="row"><span class="kpi" id="pwOut">I_clamp = 2.41 A | Est. kWh/month (5h/day) = 75.0 kWh | CO₂ Saved (Solar) = 43.9 kg</span></div>
+      <div class="scroll">
+        <svg id="acBenchSvg" viewBox="0 0 880 250" style="width:100%;min-width:740px;background:#e0f2fe;border:1.5px solid #7dd3fc;border-radius:10px;display:block;margin-bottom:8px"></svg>
+      </div>
+      <div id="acBenchMsg" style="font-size:12px;font-weight:700;color:#1e3a8a;margin-bottom:8px">Click two banana terminals (e.g. AC L → Wattmeter IN, Wattmeter OUT → Load L, Load N → AC N) to wire the AC circuit, then click a wire to clamp!</div>
+      <div class="row"><span class="kpi" id="pwOut">Wattmeter = 0 W | I_clamp = 0.00 A | Est. kWh/month = 0.0 kWh</span></div>
     </div>
   </section>
 
@@ -1215,41 +1220,147 @@ function updPW4() {
 if ($('acSrcPow')) $('acSrcPow').onclick = () => { acSrcOn = !acSrcOn; updPW4(); };
 
 function updPW5() {
-  const P = +$('acLoadW').value, pf = +$('acPF').value, posC = $('clampPos').value;
-  $('acLoadWLbl').textContent = P + ' W'; $('acPFLbl').textContent = pf.toFixed(2);
-  const I = posC === 'both' ? 0 : P / (230 * pf);
-  const kwh = (P * 5 * 30) / 1000;
-  const co2 = kwh * 0.585;
-  $('pwOut').textContent = `I_clamp = ${I.toFixed(2)} A | Est. kWh/month (5h/day) = ${kwh.toFixed(1)} kWh | CO₂ Saved (Solar) = ${co2.toFixed(1)} kg`;
-}
-['acLoadW','acPF','clampPos'].forEach(id => { if ($(id)) $(id).oninput = updPW5; });
-
-function setLocked(v) {
-  locked = v;
-  ID_FIELDS.forEach(id => $(id).disabled = v);
-  $('btnDemo').disabled = v;
-  $('btnLock').textContent = v ? 'Unlock' : 'Lock & Start';
-  $('btnLock').classList.toggle('locked', v);
-  $('idStatus').textContent = v ? `STATUS: VERIFIED — ${$('fS1Name').value.trim()} (${$('fS1Reg').value.trim()})`
-    : 'STATUS: UNVERIFIED — Fill in details for up to 2 students & select Practical Work Task';
-}
-$('btnLock').onclick = () => {
-  if (!locked && (!$('fS1Name').value.trim() || !$('fS1Reg').value.trim())) {
-    $('idStatus').textContent = 'STATUS: Please enter Student 1 name and registration number first.';
-    $('fS1Name').focus(); return;
+  const P = +$('acLoadW').value, pf = +$('acPF').value;
+  const srcType = $('acEnergySrc') ? $('acEnergySrc').value : 'grid';
+  $('acLoadWLbl').textContent = P + ' W';
+  $('acPFLbl').textContent = pf.toFixed(2);
+  if ($('acBenchPow')) {
+    $('acBenchPow').textContent = acBenchOn ? 'AC Supply: ON' : 'AC Supply: OFF';
+    $('acBenchPow').className = acBenchOn ? 'sel' : 'danger';
   }
-  setLocked(!locked);
-};
-$('btnDemo').onclick = () => {
-  const demo = { fProg: 'DEE', fLec1: 'CIK NUR HAFIZAH', fS1Name: 'DEMO STUDENT', fS1Reg: '09DEE25F1001' };
-  Object.entries(demo).forEach(([id, v]) => $(id).value = v);
-  updateSerialBar();
-};
-ID_FIELDS.forEach(id => { if ($(id)) $(id).addEventListener('input', updateSerialBar); });
+  drawACBench(P, pf, srcType);
+}
 
-updPW3(); updPW4(); updPW5();
-updateSerialBar();
-draw();
-</script>
-</body>
-</html>
+let acBenchOn = true;
+let acFirst = null;
+let acClampTarget = 'live'; // 'live' | 'neutral' | 'both'
+let acWires = [
+  ['acL', 'wmIn'],
+  ['wmOut', 'ldL'],
+  ['acN', 'wmN'],
+  ['wmN', 'ldN']
+];
+
+const AC_TERMS = {
+  acL:   { x: 145, y: 125, c: '#dc2626', lbl: 'L' },
+  acN:   { x: 145, y: 175, c: '#1e293b', lbl: 'N' },
+  wmIn:  { x: 345, y: 115, c: '#dc2626', lbl: 'I_IN' },
+  wmOut: { x: 515, y: 115, c: '#dc2626', lbl: 'I_OUT' },
+  wmN:   { x: 430, y: 185, c: '#1e293b', lbl: 'V_COM' },
+  ldL:   { x: 715, y: 125, c: '#dc2626', lbl: 'LOAD L' },
+  ldN:   { x: 715, y: 175, c: '#1e293b', lbl: 'LOAD N' }
+};
+
+function hasACPath(a, b) {
+  const adj = {};
+  acWires.forEach(([u, v]) => {
+    (adj[u] = adj[u] || []).push(v);
+    (adj[v] = adj[v] || []).push(u);
+  });
+  const vis = new Set([a]), q = [a];
+  while (q.length) {
+    const cur = q.shift();
+    if (cur === b) return true;
+    (adj[cur] || []).forEach(nxt => { if (!vis.has(nxt)) { vis.add(nxt); q.push(nxt); } });
+  }
+  return false;
+}
+
+function drawACBench(P, pf, srcType) {
+  const svg = $('acBenchSvg');
+  if (!svg) return;
+  const liveOk = hasACPath('acL', 'wmIn') && hasACPath('wmOut', 'ldL');
+  const neutOk = hasACPath('acN', 'ldN');
+  const voltSenseOk = hasACPath('wmN', 'acN') || hasACPath('wmN', 'ldN');
+  const circuitClosed = acBenchOn && liveOk && neutOk;
+
+  const activeW = circuitClosed && voltSenseOk ? P : 0;
+  const lineI = circuitClosed ? P / (230 * pf) : 0;
+  const clampI = !circuitClosed ? 0 : (acClampTarget === 'both' ? 0 : lineI);
+  const kwhMonth = (activeW * 5 * 30) / 1000;
+  const co2Saved = srcType === 'solar' ? kwhMonth * 0.585 : 0;
+
+  let s = '';
+  // 1. AC / Solar Supply Box
+  s += `<rect x="30" y="30" width="150" height="185" rx="12" fill="${srcType === 'solar' ? '#dcfce7' : '#f8fafc'}" stroke="${srcType === 'solar' ? '#16a34a' : '#64748b'}" stroke-width="2"/>`;
+  s += `<text x="105" y="54" text-anchor="middle" style="font-size:11px;font-weight:800;fill:${srcType === 'solar' ? '#15803d' : '#1e3a8a'}">${srcType === 'solar' ? 'SOLAR PV INVERTER' : 'AC MAINS SUPPLY'}</text>`;
+  s += `<rect x="48" y="64" width="114" height="36" rx="6" fill="#0f172a"/><text x="105" y="88" text-anchor="middle" style="font-size:16px;font-weight:800;fill:#4ade80;font-family:monospace">230V 50Hz</text>`;
+
+  // 2. Digital Wattmeter / kWh Meter Box
+  s += `<rect x="315" y="25" width="230" height="195" rx="12" fill="#f8fafc" stroke="#475569" stroke-width="2"/>`;
+  s += `<text x="430" y="48" text-anchor="middle" style="font-size:11px;font-weight:800;fill:#0369a1">WATTMETER &amp; kWh METER</text>`;
+  s += `<rect x="335" y="56" width="190" height="42" rx="6" fill="#0f172a" stroke="#334155"/>`;
+  s += `<text x="430" y="75" text-anchor="middle" style="font-size:15px;font-weight:800;fill:#facc15;font-family:monospace">${activeW.toFixed(0)} W  |  PF ${pf.toFixed(2)}</text>`;
+  s += `<text x="430" y="92" text-anchor="middle" style="font-size:11px;font-weight:700;fill:#4ade80;font-family:monospace">${kwhMonth.toFixed(1)} kWh/mo</text>`;
+
+  // 3. AC Load Box
+  s += `<rect x="685" y="30" width="165" height="185" rx="12" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>`;
+  s += `<text x="767" y="54" text-anchor="middle" style="font-size:11px;font-weight:800;fill:#9a3412">AC APPLIANCE LOAD</text>`;
+  s += `<rect x="703" y="64" width="128" height="36" rx="6" fill="#0f172a"/><text x="767" y="87" text-anchor="middle" style="font-size:14px;font-weight:800;fill:${circuitClosed ? '#4ade80' : '#94a3b8'};font-family:monospace">${circuitClosed ? 'RUNNING' : 'IDLE'}</text>`;
+
+  // Draw Banana Jumper Wires
+  acWires.forEach((w, idx) => {
+    const p1 = AC_TERMS[w[0]], p2 = AC_TERMS[w[1]];
+    const isLiveWire = w[0].includes('L') || w[0].includes('wm') && !w[0].includes('N');
+    const col = isLiveWire ? '#dc2626' : '#1e293b';
+    const mx = (p1.x + p2.x) / 2, my = (p1.y + p2.y) / 2 + (isLiveWire ? -14 : 18);
+    s += `<path data-acw="${idx}" d="M${p1.x},${p1.y} Q${mx},${my} ${p2.x},${p2.y}" fill="none" stroke="${col}" stroke-width="4.5" stroke-linecap="round" style="cursor:pointer"/>`;
+  });
+
+  // Clamp Meter Jaw Icon on Selected Conductor
+  const clampPosMap = {
+    live:    { x: 615, y: 112, lbl: 'CLAMP: LIVE (L)' },
+    neutral: { x: 615, y: 184, lbl: 'CLAMP: NEUTRAL (N)' },
+    both:    { x: 615, y: 148, lbl: 'CLAMP: L + N (BOTH)' }
+  };
+  const cp = clampPosMap[acClampTarget];
+  s += `<g id="clampCycleBtn" style="cursor:pointer">
+    <ellipse cx="${cp.x}" cy="${cp.y}" rx="14" ry="${acClampTarget === 'both' ? 38 : 16}" fill="none" stroke="#f59e0b" stroke-width="4"/>
+    <rect x="${cp.x - 42}" y="${cp.y + (acClampTarget === 'both' ? 40 : 18)}" width="84" height="24" rx="5" fill="#d97706" stroke="#78350f"/>
+    <text x="${cp.x}" y="${cp.y + (acClampTarget === 'both' ? 56 : 34)}" text-anchor="middle" style="font-size:11px;font-weight:800;fill:#fff;font-family:monospace">${clampI.toFixed(2)} A</text>
+  </g>`;
+
+  // Draw Banana Terminals
+  Object.entries(AC_TERMS).forEach(([k, t]) => {
+    const sel = acFirst === k;
+    s += `<g data-act="${k}" style="cursor:pointer">
+      <circle cx="${t.x}" cy="${t.y}" r="11" fill="${t.c}" stroke="${sel ? '#f59e0b' : '#fff'}" stroke-width="3"/>
+      <text x="${t.x}" y="${t.y - 15}" text-anchor="middle" style="font-size:10px;font-weight:800;fill:#0f172a">${t.lbl}</text>
+    </g>`;
+  });
+
+  svg.innerHTML = s;
+  $('pwOut').textContent = `Wattmeter = ${activeW.toFixed(0)} W | I_clamp (${acClampTarget.toUpperCase()}) = ${clampI.toFixed(2)} A | Est. kWh/month = ${kwhMonth.toFixed(1)} kWh | CO₂ Saved = ${co2Saved.toFixed(1)} kg`;
+}
+
+if ($('acBenchSvg')) {
+  $('acBenchSvg').onclick = e => {
+    const term = e.target.closest('[data-act]');
+    const wire = e.target.closest('[data-acw]');
+    const clamp = e.target.closest('#clampCycleBtn');
+    if (clamp) {
+      acClampTarget = acClampTarget === 'live' ? 'neutral' : (acClampTarget === 'neutral' ? 'both' : 'live');
+      updPW5();
+      return;
+    }
+    if (wire) {
+      acWires.splice(+wire.dataset.acw, 1);
+      updPW5();
+      return;
+    }
+    if (term) {
+      const id = term.dataset.act;
+      if (!acFirst) { acFirst = id; updPW5(); return; }
+      if (acFirst !== id) acWires.push([acFirst, id]);
+      acFirst = null;
+      updPW5();
+    }
+  };
+}
+if ($('acBenchPow')) $('acBenchPow').onclick = () => { acBenchOn = !acBenchOn; updPW5(); };
+if ($('acResetWire')) $('acResetWire').onclick = () => {
+  acWires = [['acL', 'wmIn'], ['wmOut', 'ldL'], ['acN', 'wmN'], ['wmN', 'ldN']];
+  acFirst = null;
+  updPW5();
+};
+['acLoadW','acPF','clampPos','acEnergySrc'].forEach(id => { if ($(id)) $(id).oninput = updPW5; });
