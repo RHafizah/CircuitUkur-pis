@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>MeterCraft PIS Virtual Trainer — PW1–PW5</title>
+<title>CircuitUkur PIS — Virtual Electrical Measurement Trainer (PW1–PW5)</title>
 <style>
   :root {
     --bg: #f1f5f9;
@@ -218,38 +218,19 @@
     padding: 12px 14px;
     margin-top: 10px;
   }
+  /* PW3: show Function Generator + Oscilloscope only */
+  section.card:has(> #panelPW3:not(.hidden)) > :not(#panelPW3) { display: none !important; }
+  #panelPW3 { margin-top: 0; }
   .hidden { display: none !important; }
-  .kpi {
-    display: inline-block;
-    background: #0f172a;
-    color: #4ade80;
-    font-family: ui-monospace, monospace;
-    font-weight: 800;
-    padding: 4px 10px;
-    border-radius: 6px;
-    font-size: 13px;
-  }
-  @page { size: landscape; margin: 10mm; }
-  @media print {
-    html, body { background: #fff !important; color: #111827 !important; }
-    .no-print, .action-bar, button, input[type="file"] { display: none !important; }
-    main { max-width: 100% !important; padding: 0 !important; }
-    header.topbar { color: #fff !important; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
-    section.card { box-shadow: none !important; break-inside: avoid; page-break-inside: avoid; border-color: #94a3b8; }
-    .scroll { overflow: visible !important; }
-    #bench { min-width: 0 !important; width: 100% !important; height: auto !important; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
-    .sim-panel { display: block !important; break-inside: avoid; }
-    .hidden { display: none !important; }
-    input, select { border: 0 !important; background: transparent !important; padding-left: 0 !important; color: #111827 !important; }
-  }
+  /* ... existing code ... -->
 </style>
 </head>
 <body>
 <main>
 
   <header class="topbar">
-    <div class="course">MEASUREMENT AND INSTRUMENTATION • Politeknik Ibrahim Sultan</div>
-    <h1>MeterCraft — Virtual Lab Trainer (PW1–PW5)</h1>
+    <div class="course">JABATAN KEJURUTERAAN ELEKTRIK (JKE) • Politeknik Ibrahim Sultan (PIS)</div>
+    <h1>CircuitUkur PIS — Virtual Electrical Measurement Trainer</h1>
   </header>
 
   <!-- STUDENT & GROUP IDENTIFICATION PANEL -->
@@ -561,13 +542,15 @@ $('btnPrint').onclick = () => {
 
 $('btnPng').onclick = () => {
   const asPdf = wantPdf; wantPdf = false;
-  const svg = $('bench');
+  const pw3 = $('fTask').value === 'PW3';
+  const svg = $(pw3 ? 'oscSvg' : 'bench');
+  const h = pw3 ? 674 : 1240;
   const serializer = new XMLSerializer();
   let source = serializer.serializeToString(svg);
   if (!source.includes('xmlns="http://www.w3.org/2000/svg"')) {
     source = source.replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"');
   }
-  source = source.replace('<svg ', '<svg width="1960" height="1240" ');
+  source = source.replace('<svg ', `<svg width="1960" height="${h}" `);
   const css = [...document.styleSheets].flatMap(sh => { try { return [...sh.cssRules]; } catch { return []; } })
     .map(r => r.cssText).filter(t => t.startsWith('#bench')).join(' ').replace(/#bench/g, 'svg');
   source = source.replace(/(<svg[^>]*>)/, `$1<style>${css}</style>`);
@@ -578,7 +561,7 @@ $('btnPng').onclick = () => {
     try {
       const canvas = document.createElement('canvas');
       canvas.width = 1960;
-      canvas.height = 1710;
+      canvas.height = 465 + h + (pw3 ? 60 : 5);
       const ctx = canvas.getContext('2d');
       if (!ctx) throw new Error('Canvas is not available');
       ctx.fillStyle = '#ffffff';
@@ -587,10 +570,10 @@ $('btnPng').onclick = () => {
       ctx.fillRect(0, 0, canvas.width, 112);
       ctx.fillStyle = '#fca5a5';
       ctx.font = 'bold 24px Arial';
-      ctx.fillText('MEASUREMENT AND INSTRUMENTATION • POLITEKNIK IBRAHIM SULTAN', 48, 42);
+      ctx.fillText('JABATAN KEJURUTERAAN ELEKTRIK (JKE) • POLITEKNIK IBRAHIM SULTAN', 48, 42);
       ctx.fillStyle = '#ffffff';
       ctx.font = 'bold 38px Arial';
-      ctx.fillText('MeterCraft — Virtual Lab Trainer', 48, 88);
+      ctx.fillText('CircuitUkur PIS — Virtual Electrical Measurement Trainer', 48, 88);
 
       ctx.fillStyle = '#9a3412';
       ctx.font = 'bold 25px Arial';
@@ -614,21 +597,26 @@ $('btnPng').onclick = () => {
         ctx.fillText(value.length > 58 ? value.slice(0, 55) + '...' : value, x, y + 24);
       });
       ctx.fillStyle = '#1e3a5f'; ctx.font = 'bold 25px Arial';
-      ctx.fillText('VIRTUAL WORKBENCH', 48, 445);
-      ctx.drawImage(img, 0, 0, 1960, 1240, 0, 465, 1960, 1240);
+      ctx.fillText(pw3 ? 'DIGITAL OSCILLOSCOPE (CH1)' : 'VIRTUAL WORKBENCH', 48, 445);
+      ctx.drawImage(img, 0, 0, 1960, h, 0, 465, 1960, h);
+      if (pw3) {
+        ctx.font = 'bold 22px monospace';
+        ctx.fillStyle = '#0f172a';
+        ctx.fillText($('oscOut').textContent, 48, 465 + h + 38);
+      }
 
       const task = $('fTask').value;
       if (asPdf) {
         const pdf = new window.jspdf.jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
         pdf.addImage(canvas.toDataURL('image/jpeg', 0.92), 'JPEG', 5, 5, 200, 200 * canvas.height / canvas.width);
-        pdf.save(`MeterCraft_${task}_Submission.pdf`);
-        say(`Saved MeterCraft_${task}_Submission.pdf`, 'ok');
+        pdf.save(`CircuitUkur_PIS_${task}_Submission.pdf`);
+        say(`Saved CircuitUkur_PIS_${task}_Submission.pdf`, 'ok');
       } else {
         const a = document.createElement('a');
-        a.download = `MeterCraft_${task}_Submission.png`;
+        a.download = `CircuitUkur_PIS_${task}_Submission.png`;
         a.href = canvas.toDataURL('image/png');
         document.body.appendChild(a); a.click(); a.remove();
-        say(`Saved MeterCraft_${task}_Submission.png`, 'ok');
+        say(`Saved CircuitUkur_PIS_${task}_Submission.png`, 'ok');
       }
     } catch (err) {
       console.error(err);
