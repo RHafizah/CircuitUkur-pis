@@ -28,88 +28,93 @@
   }
   main { max-width: 1200px; margin: 0 auto; padding: 16px; }
   header.topbar {
-    position: relative;
-    overflow: hidden;
-    background:
-      linear-gradient(rgba(56, 189, 248, 0.08) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(56, 189, 248, 0.08) 1px, transparent 1px),
-      radial-gradient(circle at 12% 50%, rgba(14, 165, 233, 0.22), transparent 42%),
-      radial-gradient(circle at 85% 20%, rgba(245, 158, 11, 0.14), transparent 40%),
-      linear-gradient(135deg, #071324 0%, #0b1f3a 55%, #071324 100%);
-    background-size: 26px 26px, 26px 26px, 100% 100%, 100% 100%, 100% 100%;
-    color: #fff;
-    border-radius: 16px;
-    padding: 18px 24px;
+    background-color: #0c1b2e;
+    background-image:
+      linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+    background-size: 36px 36px;
+    color: #f8fafc;
+    border-radius: 14px;
+    padding: 16px 26px;
     margin-bottom: 14px;
-    box-shadow: 0 8px 24px rgba(2, 6, 23, 0.32), inset 0 1px 0 rgba(125, 211, 252, 0.2);
     border: 1px solid #1e3a5f;
-    border-bottom: 4px solid #dc2626;
+    box-shadow: 0 4px 14px rgba(12, 27, 46, 0.25);
     display: flex;
     align-items: center;
-    justify-content: center;
-    gap: 22px;
-    text-align: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    text-align: left;
+  }
+  .brand-left {
+    display: flex;
+    align-items: center;
+    gap: 18px;
   }
   .brand-emblem {
     flex-shrink: 0;
-    width: 82px;
-    height: 82px;
-    filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.4));
+    width: 68px;
+    height: 68px;
+    display: block;
   }
   .brand-text {
     display: flex;
     flex-direction: column;
     justify-content: center;
-    align-items: center;
-    text-align: center;
+    align-items: flex-start;
+    text-align: left;
+    gap: 2px;
   }
   header.topbar h1 {
-    font-size: 38px;
+    font-size: 34px;
     line-height: 1.05;
     margin: 0;
     font-weight: 900;
     letter-spacing: -0.02em;
-    display: flex;
+    display: inline-flex;
     align-items: baseline;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 0;
   }
   .title-circuit {
-    background: linear-gradient(180deg, #bae6fd 0%, #38bdf8 48%, #0284c7 100%);
+    background: linear-gradient(180deg, #7dd3fc 0%, #38bdf8 35%, #2563eb 75%, #1d4ed8 100%);
     -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
     background-clip: text;
-    color: transparent;
-    filter: drop-shadow(0 2px 6px rgba(14, 165, 233, 0.45));
   }
   .title-ukur {
-    background: linear-gradient(180deg, #fef08a 0%, #facc15 48%, #b45309 100%);
+    background: linear-gradient(180deg, #fef08a 0%, #facc15 35%, #d97706 78%, #b45309 100%);
     -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
     background-clip: text;
-    color: transparent;
-    filter: drop-shadow(0 2px 6px rgba(245, 158, 11, 0.45));
   }
   .brand-subtitle {
     font-size: 12px;
-    font-weight: 800;
-    letter-spacing: 0.14em;
-    color: #e2e8f0;
-    margin-top: 6px;
-    text-transform: uppercase;
-  }
-  .brand-inst {
-    font-size: 11px;
     font-weight: 600;
-    letter-spacing: 0.1em;
-    color: #93c5fd;
-    margin-top: 2px;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
+    color: #cbd5e1;
+    margin: 0;
   }
-  @media (max-width: 600px) {
-    header.topbar { padding: 14px 16px; gap: 14px; flex-wrap: wrap; }
-    .brand-emblem { width: 62px; height: 62px; }
-    header.topbar h1 { font-size: 28px; }
-    .brand-subtitle { font-size: 10px; letter-spacing: 0.08em; }
+  .brand-badge {
+    display: inline-flex;
+    align-items: center;
+    background: rgba(254, 243, 199, 0.14);
+    border: 1px solid rgba(252, 211, 77, 0.45);
+    color: #fde68a;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    padding: 6px 14px;
+    border-radius: 9999px;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+  @media (max-width: 640px) {
+    header.topbar { padding: 14px 16px; gap: 12px; }
+    .brand-left { gap: 12px; }
+    .brand-emblem { width: 52px; height: 52px; }
+    header.topbar h1 { font-size: 26px; }
+    .brand-subtitle { font-size: 10px; letter-spacing: 0.06em; }
+    .brand-badge { font-size: 11px; padding: 4px 12px; }
   }
   section.card {
     background: var(--card);
@@ -355,69 +360,77 @@
 <main>
 
   <header class="topbar">
-    <svg class="brand-emblem" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="CircuitUkur Emblem">
-      <defs>
-        <filter id="neonGlow" x="-30%" y="-30%" width="160%" height="160%">
-          <feGaussianBlur stdDeviation="2.2" result="blur"/>
-          <feMerge>
-            <feMergeNode in="blur"/>
-            <feMergeNode in="SourceGraphic"/>
-          </feMerge>
-        </filter>
-        <linearGradient id="needleGrad" x1="0%" y1="100%" x2="100%" y2="0%">
-          <stop offset="0%" stop-color="#e2e8f0"/>
-          <stop offset="100%" stop-color="#ffffff"/>
-        </linearGradient>
-      </defs>
-      <g filter="url(#neonGlow)" fill="none" stroke-linecap="round" stroke-linejoin="round">
-        <!-- Outer segmented circuit arcs -->
-        <path d="M22,60 A38,38 0 0,1 35,31" stroke="#38bdf8" stroke-width="3.2"/>
-        <path d="M40,26 A38,38 0 0,1 58,22" stroke="#ef4444" stroke-width="3.2"/>
-        <path d="M64,22 A38,38 0 0,1 83,29" stroke="#38bdf8" stroke-width="3.2"/>
-        <path d="M90,37 A38,38 0 0,1 98,55" stroke="#ef4444" stroke-width="3.2"/>
-        <path d="M95,72 A38,38 0 0,1 84,88" stroke="#facc15" stroke-width="3.2"/>
-        <path d="M77,94 A38,38 0 0,1 62,98" stroke="#ef4444" stroke-width="3.2"/>
-        <path d="M56,98 A38,38 0 0,1 36,90" stroke="#38bdf8" stroke-width="3.2"/>
-        <path d="M29,82 A38,38 0 0,1 22,65" stroke="#38bdf8" stroke-width="3.2"/>
+    <div class="brand-left">
+      <svg class="brand-emblem" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-label="CircuitUkur Logo">
+        <defs>
+          <linearGradient id="cuBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#38bdf8"/>
+            <stop offset="100%" stop-color="#1d4ed8"/>
+          </linearGradient>
+          <linearGradient id="cuRed" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#f87171"/>
+            <stop offset="100%" stop-color="#dc2626"/>
+          </linearGradient>
+          <linearGradient id="cuGold" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#fde047"/>
+            <stop offset="100%" stop-color="#d97706"/>
+          </linearGradient>
+          <linearGradient id="cuNeedle" x1="0%" y1="100%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#cbd5e1"/>
+            <stop offset="100%" stop-color="#ffffff"/>
+          </linearGradient>
+        </defs>
 
-        <!-- Diagonal & cardinal circuit traces with terminal pads -->
-        <line x1="22" y1="60" x2="11" y2="60" stroke="#38bdf8" stroke-width="2.5"/>
-        <circle cx="8" cy="60" r="3" stroke="#38bdf8" stroke-width="2"/>
-        <line x1="34" y1="34" x2="24" y2="24" stroke="#facc15" stroke-width="2.5"/>
-        <circle cx="21" cy="21" r="3" stroke="#facc15" stroke-width="2"/>
-        <line x1="86" y1="34" x2="96" y2="24" stroke="#facc15" stroke-width="2.5"/>
-        <circle cx="99" cy="21" r="3" stroke="#facc15" stroke-width="2"/>
-        <line x1="34" y1="86" x2="24" y2="96" stroke="#facc15" stroke-width="2.5"/>
-        <circle cx="21" cy="99" r="3" stroke="#facc15" stroke-width="2"/>
-        <line x1="84" y1="84" x2="95" y2="95" stroke="#facc15" stroke-width="2.5"/>
-        <circle cx="98" cy="98" r="3" stroke="#facc15" stroke-width="2"/>
+        <!-- Clean arc segments (blue & red) -->
+        <g fill="none" stroke-width="5.5" stroke-linecap="butt">
+          <path d="M50,15 A35,35 0 0,1 74.7,25.3" stroke="url(#cuBlue)"/>
+          <path d="M77.5,28.5 A35,35 0 0,1 85,50" stroke="url(#cuRed)"/>
+          <path d="M74.7,74.7 A35,35 0 0,1 50,85" stroke="url(#cuRed)"/>
+          <path d="M46,84.8 A35,35 0 0,1 25.3,74.7" stroke="url(#cuBlue)"/>
+          <path d="M22.5,71.5 A35,35 0 0,1 15,50" stroke="url(#cuBlue)"/>
+          <path d="M25.3,25.3 A35,35 0 0,1 46,15.2" stroke="url(#cuRed)"/>
+        </g>
 
-        <!-- Gauge scale ticks -->
-        <line x1="36" y1="60" x2="41" y2="60" stroke="#f8fafc" stroke-width="2"/>
-        <line x1="39" y1="47" x2="44" y2="50" stroke="#facc15" stroke-width="1.8"/>
-        <line x1="48" y1="39" x2="50" y2="44" stroke="#facc15" stroke-width="1.8"/>
-        <line x1="60" y1="36" x2="60" y2="41" stroke="#f8fafc" stroke-width="2"/>
-        <line x1="72" y1="39" x2="70" y2="44" stroke="#ef4444" stroke-width="1.8"/>
-        <line x1="80" y1="47" x2="76" y2="50" stroke="#ef4444" stroke-width="1.8"/>
+        <!-- Inner dial track & ticks -->
+        <circle cx="50" cy="50" r="26" fill="#0f233c" stroke="#334155" stroke-width="1.5"/>
+        <g stroke="#e2e8f0" stroke-width="1.8" stroke-linecap="round">
+          <line x1="29" y1="50" x2="34" y2="50"/>
+          <line x1="31.8" y1="39.5" x2="35.8" y2="41.8"/>
+          <line x1="39.5" y1="31.8" x2="41.8" y2="35.8"/>
+          <line x1="50" y1="29" x2="50" y2="34"/>
+          <line x1="60.5" y1="31.8" x2="58.2" y2="35.8" stroke="#facc15"/>
+          <line x1="68.2" y1="39.5" x2="64.2" y2="41.8" stroke="#ef4444"/>
+        </g>
 
-        <!-- Inner gold cradle arc -->
-        <path d="M47,68 A16,16 0 0,0 74,64" stroke="#facc15" stroke-width="2.8"/>
+        <!-- Diagonal gold pins / nodes -->
+        <g stroke="url(#cuGold)" stroke-width="3" stroke-linecap="round">
+          <line x1="20" y1="20" x2="32" y2="32"/>
+          <circle cx="17" cy="17" r="3.5" fill="#0c1b2e"/>
+          <line x1="80" y1="20" x2="68" y2="32"/>
+          <circle cx="83" cy="17" r="3.5" fill="#0c1b2e"/>
+          <line x1="20" y1="80" x2="36" y2="64"/>
+          <circle cx="17" cy="83" r="3.5" fill="#0c1b2e"/>
+          <line x1="80" y1="80" x2="68" y2="68"/>
+          <circle cx="83" cy="83" r="3.5" fill="#0c1b2e"/>
+        </g>
 
-        <!-- Live AC waveform on the right -->
-        <path d="M72,60 L77,60 L81,49 L86,71 L91,60 L102,60" stroke="#e2e8f0" stroke-width="2.4"/>
-        <circle cx="105" cy="60" r="3" stroke="#f8fafc" stroke-width="2"/>
+        <!-- Horizontal cyan waveform trace -->
+        <path d="M56,54 L63,54 L67,44 L73,63 L78,54 L88,54" fill="none" stroke="#38bdf8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="91" cy="54" r="3" fill="#0c1b2e" stroke="#38bdf8" stroke-width="2.2"/>
 
-        <!-- Gauge needle & pivot -->
-        <polygon points="56,63 63,56 84,36" fill="url(#needleGrad)" stroke="#cbd5e1" stroke-width="1"/>
-        <circle cx="60" cy="60" r="7.5" fill="#0b1f3a" stroke="#f8fafc" stroke-width="2.6"/>
-        <circle cx="60" cy="60" r="3" fill="#e2e8f0"/>
-      </g>
-    </svg>
-    <div class="brand-text">
-      <h1><span class="title-circuit">Circuit</span><span class="title-ukur">Ukur</span></h1>
-      <div class="brand-subtitle">Virtual Electrical Measurement Trainer</div>
-      <div class="brand-inst">Politeknik Ibrahim Sultan (PIS)</div>
+        <!-- Crisp metallic white analog needle -->
+        <polygon points="46.5,52.5 72,27 52.5,53.5" fill="url(#cuNeedle)"/>
+        <circle cx="50" cy="50" r="6.5" fill="#cbd5e1" stroke="#0c1b2e" stroke-width="2"/>
+        <circle cx="50" cy="50" r="2.8" fill="#0c1b2e"/>
+      </svg>
+
+      <div class="brand-text">
+        <h1><span class="title-circuit">Circuit</span><span class="title-ukur">Ukur</span></h1>
+        <div class="brand-subtitle">VIRTUAL ELECTRICAL MEASUREMENT TRAINER</div>
+      </div>
     </div>
+
+    <span class="brand-badge">Politeknik Ibrahim Sultan</span>
   </header>
 
   <!-- STUDENT & GROUP IDENTIFICATION PANEL -->
