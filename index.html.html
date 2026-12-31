@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MeterCraft PIS Virtual Trainer — PW1–PW5</title>
+<style>
+  :root {
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --ink: #0f172a;
+    --line: #e2e8f0;
+    --line-strong: #cbd5e1;
+    --navy: #1e3a5f;
+    --navy-dark: #0f172a;
+    --amber-title: #9a3412;
+    --amber-btn: #f59e0b;
+    --green-btn: #059669;
+    --blue-btn: #0284c7;
+    --purple-btn: #6d28d9;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  main { max-width: 1200px; margin: 0 auto; padding: 16px; }
+  header.topbar {
+    background: linear-gradient(135deg, #0f172a, #1e3a5f);
+    color: #fff;
+    border-radius: 14px;
+    padding: 16px 20px;
+    margin-bottom: 14px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.12);
+    border-bottom: 4px solid #dc2626;
+  }
+  header.topbar .course {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #fca5a5;
+  }
+  header.topbar h1 { font-size: 20px; margin: 4px 0 0; font-weight: 800; }
+  section.card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 16px 18px;
+    margin-bottom: 14px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+  }
+  section.card h2 {
+    font-size: 15px;
+    margin: 0 0 10px;
+    color: var(--navy);
+    font-weight: 800;
+  }
+  .id-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  .id-title {
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    color: var(--amber-title);
+    text-transform: uppercase;
+  }
+  .id-status {
+    font-size: 11px;
+    font-weight: 700;
+    color: #475569;
+    margin-top: 2px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  .id-status.verified { color: #059669; }
+  .serial-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    border: 1.5px solid #0f172a;
+    border-radius: 10px;
+    padding: 8px 12px;
+    margin-bottom: 12px;
+    background: #f8fafc;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11.5px;
+    font-weight: 800;
+    color: #0f172a;
+  }
+  .serial-bar .pill-warn {
+    background: #fef2f2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+  .serial-bar .pill-ok {
+    background: #ecfdf5;
+    color: #065f46;
+    border: 1px solid #a7f3d0;
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+  .action-bar { display: flex; flex-wrap: wrap; gap: 7px; }
+  button {
+    font: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 7px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--line-strong);
+    background: #fff;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  button:hover { filter: brightness(0.96); }
+  .btn-demo { background: #f1f5f9; color: #334155; }
+  .btn-lock { background: var(--amber-btn); color: #0f172a; border-color: #d97706; }
+  .btn-lock.locked { background: #e2e8f0; color: #0f172a; }
+  .btn-print { background: var(--navy-dark); color: #fff; }
+  .btn-png { background: var(--green-btn); color: #fff; }
+  .btn-save { background: var(--blue-btn); color: #fff; }
+  .btn-load { background: var(--purple-btn); color: #fff; }
+  button.sel { background: var(--navy); color: #fff; border-color: var(--navy); }
+  button.danger { background: #dc2626; color: #fff; border-color: #b91c1c; }
+  .id-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px 12px;
+  }
+  @media (max-width: 860px) { .id-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 520px) { .id-grid { grid-template-columns: 1fr; } }
+  .field label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    color: #334155;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  input, select {
+    width: 100%;
+    font: inherit;
+    font-size: 13px;
+    padding: 7px 9px;
+    border: 1px solid var(--line-strong);
+    border-radius: 8px;
+    background: #f8fafc;
+    color: var(--ink);
+  }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .row label {
+    font-size: 12px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #334155;
+  }
+  .row input[type="range"] { width: 100px; padding: 0; }
+  .row select, .row input[type="number"] { width: auto; padding: 5px 8px; font-size: 12px; }
+  .pot-box {
+    background: #fef3c7;
+    border: 1px solid #f59e0b;
+    padding: 4px 10px;
+    border-radius: 8px;
+  }
+  .ohm-box {
+    background: #dcfce7;
+    border: 1px solid #16a34a;
+    padding: 4px 10px;
+    border-radius: 8px;
+  }
+  .scroll { overflow-x: auto; }
+  #bench {
+    display: block;
+    width: 100%;
+    min-width: 860px;
+    background: #1e293b;
+    border: 2px solid #0f172a;
+    border-radius: 10px;
+    margin-top: 10px;
+  }
+  #bench text {
+    font-family: system-ui, -apple-system, sans-serif;
+    text-anchor: middle;
+    user-select: none;
+  }
+  .t { cursor: pointer; }
+  .inst { cursor: grab; }
+  .inst:active { cursor: grabbing; }
+  #msg {
+    margin: 10px 0 0;
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    color: #1e3a8a;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  #msg.warn { background: #fef2f2; border-color: #fecaca; color: #b91c1c; }
+  #msg.ok { background: #ecfdf5; border-color: #a7f3d0; color: #065f46; }
+  .sim-panel {
+    background: #f8fafc;
+    border: 1px solid var(--line-strong);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-top: 10px;
+  }
+  .hidden { display: none !important; }
+  .kpi {
+    display: inline-block;
+    background: #0f172a;
+    color: #4ade80;
+    font-family: ui-monospace, monospace;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 13px;
+  }
+  @page { size: landscape; margin: 10mm; }
+  @media print {
+    html, body { background: #fff !important; color: #111827 !important; }
+    .no-print, .action-bar, button, input[type="file"] { display: none !important; }
+    main { max-width: 100% !important; padding: 0 !important; }
+    header.topbar { color: #fff !important; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    section.card { box-shadow: none !important; break-inside: avoid; page-break-inside: avoid; border-color: #94a3b8; }
+    .scroll { overflow: visible !important; }
+    #bench { min-width: 0 !important; width: 100% !important; height: auto !important; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    .sim-panel { display: block !important; break-inside: avoid; }
+    .hidden { display: none !important; }
+    input, select { border: 0 !important; background: transparent !important; padding-left: 0 !important; color: #111827 !important; }
+  }
+</style>
+</head>
+<body>
+<main>
+
+  <header class="topbar">
+    <div class="course">MEASUREMENT AND INSTRUMENTATION • Politeknik Ibrahim Sultan</div>
+    <h1>MeterCraft — Virtual Lab Trainer (PW1–PW5)</h1>
+  </header>
+
+  <!-- STUDENT & GROUP IDENTIFICATION PANEL -->
+  <section class="card" id="idPanel">
+    <div class="serial-bar" id="serialBar">
+      <span id="serialText">NO SIRI: — | REG: — | —</span>
+      <span id="circuitBadge" class="pill-warn">WIRES: 0 | RES: 0 (NO CONNECTION)</span>
+    </div>
+    <div class="id-header">
+      <div>
+        <div class="id-title">STUDENT &amp; GROUP IDENTIFICATION</div>
+        <div class="id-status" id="idStatus">STATUS: UNVERIFIED — Fill in details for up to 2 students &amp; select Practical Work Task</div>
+      </div>
+      <div class="action-bar no-print">
+        <button type="button" class="btn-demo" id="btnDemo">Demo Fill</button>
+        <button type="button" class="btn-lock" id="btnLock">Lock &amp; Start</button>
+        <button type="button" class="btn-print" id="btnPrint">Print / Save PDF</button>
+        <button type="button" class="btn-png" id="btnPng">Save PNG</button>
+        <button type="button" class="btn-save" id="btnSave">Save Work</button>
+        <button type="button" class="btn-load" id="btnLoad">Load Work</button>
+        <input type="file" id="loadFile" accept=".json,application/json" style="display:none">
+      </div>
+    </div>
+
+    <div class="id-grid">
+      <div class="field"><label for="fProg">PROGRAMME</label><input id="fProg" placeholder="e.g. DEE"></div>
+      <div class="field"><label for="fLec1">LECTURER 1</label><input id="fLec1" placeholder="e.g. CIK NUR HAFIZAH"></div>
+      <div class="field"><label for="fLec2">LECTURER 2 (OPT)</label><input id="fLec2" placeholder="Optional"></div>
+      <div class="field"><label for="fS1Name">STUDENT 1 NAME *</label><input id="fS1Name" placeholder="Full Name"></div>
+
+      <div class="field"><label for="fS1Reg">STUDENT 1 REG NO *</label><input id="fS1Reg" placeholder="e.g. 09DEE25F1001"></div>
+      <div class="field"><label for="fS2Name">STUDENT 2 NAME</label><input id="fS2Name" placeholder="Optional"></div>
+      <div class="field"><label for="fS2Reg">STUDENT 2 REG NO</label><input id="fS2Reg" placeholder="Optional"></div>
+    </div>
+
+    <div class="field" style="margin-top:12px">
+      <label for="fTask">PRACTICAL WORK TASK</label>
+      <select id="fTask">
+        <option value="PW1">PW1: DC Meter (Multirange Analogue Meter + Zero-Adjust &amp; Parallax)</option>
+        <option value="PW2">PW2: Analogue Multimeter (Sanwa Ranges) &amp; Digital Multimeter (UNI-T UT33D+)</option>
+        <option value="PW3">PW3: Oscilloscope &amp; Function Generator (Attenuator ×1 / ×10)</option>
+        <option value="PW4">PW4: Wheatstone's Bridge + Galvanometer (Null) + AC Bridge (Maxwell Bridge)</option>
+        <option value="PW5">PW5: Power Meter, kWh, Solar PV (SDG 7 &amp; 13) + Clamp Meter (AC)</option>
+      </select>
+    </div>
+  </section>
+
+  <!-- 1. EQUIPMENT & BREADBOARD WORKBENCH -->
+  <section class="card">
+    <h2>1. Select Equipment &amp; Resistors (Breadboard Workbench)</h2>
+    <div class="row no-print" id="tray" style="margin-bottom:10px"></div>
+
+    <div class="row no-print" style="margin-bottom:8px">
+      <label>Supply (0–20 V) <input id="vs" type="range" min="0" max="20" step="0.5" value="10"> <strong id="vsLbl">10.0 V</strong></label>
+      <button type="button" id="pow">Power ON</button>
+      <label>Range V <select id="rV"><option>3</option><option selected>10</option><option>30</option></select></label>
+      <label>Range mA <select id="rA"><option>3</option><option selected>10</option><option>30</option></select></label>
+      <label>AMM Range <select id="ammMode">
+        <optgroup label="DCV">
+          <option>DCV 0.25</option><option>DCV 2.5</option><option>DCV 5</option><option selected>DCV 10</option><option>DCV 50</option><option>DCV 100</option><option>DCV 500</option>
+        </optgroup>
+        <optgroup label="DCA">
+          <option>DCA 50µ</option><option>DCA 2.5m</option><option>DCA 25m</option><option>DCA 0.25A</option>
+        </optgroup>
+        <optgroup label="OHMS (Ω)">
+          <option>Ω ×1</option><option>Ω ×10</option><option>Ω ×100</option><option>Ω ×1k</option>
+        </optgroup>
+      </select></label>
+      <label>DMM (UNI-T UT33D+) <select id="dmmMode">
+        <optgroup label="DCV">
+          <option>DCV 200m</option><option>DCV 2000m</option><option selected>DCV 20</option><option>DCV 200</option><option>DCV 600</option>
+        </optgroup>
+        <optgroup label="DCA">
+          <option>DCA 2000µ</option><option>DCA 20m</option><option>DCA 200m</option><option>DCA 10A</option>
+        </optgroup>
+        <optgroup label="Resistance (Ω)">
+          <option>Ω 200</option><option>Ω 2000</option><option>Ω 20k</option><option>Ω 200k</option><option>Ω 20M</option><option>Ω 200M</option>
+        </optgroup>
+      </select></label>
+      <button type="button" id="undo">Undo Wire</button>
+      <button type="button" id="clr" class="danger">Clear Bench</button>
+    </div>
+
+    <div class="row no-print">
+      <label>Zero Adjust V <input id="zV" type="range" min="-5" max="5" step="0.5" value="0"></label>
+      <label>Zero Adjust mA <input id="zA" type="range" min="-5" max="5" step="0.5" value="0"></label>
+      <label class="ohm-box">OHMS ADJUST <input id="zOhm" type="range" min="-5" max="5" step="0.5" value="0"></label>
+      <label>Parallax <input id="para" type="range" min="-15" max="15" step="3" value="0"> <strong id="paraLbl">0°</strong></label>
+      <label class="pot-box">Pot Rx (0.1–10kΩ) <input id="potVal" type="range" min="100" max="10000" step="100" value="4700"> <strong id="potLbl">4.7 kΩ</strong></label>
+    </div>
+
+    <div class="scroll">
+      <svg id="bench" viewBox="0 0 980 620" xmlns="http://www.w3.org/2000/svg"></svg>
+    </div>
+    <p id="msg" role="status">Select PW1–PW5 above or click resistors to assemble your circuit on the breadboard.</p>
+
+    <div id="panelPW3" class="sim-panel hidden">
+      <h3 style="margin:0 0 8px;color:#1e3a5f">PW3 — Oscilloscope &amp; Function Generator</h3>
+      <div class="row" style="margin-bottom:8px">
+        <label>Freq (Hz) <input id="fgFreq" type="range" min="100" max="5000" step="100" value="1000"> <strong id="fgFreqLbl">1000 Hz</strong></label>
+        <label>Vpp (V) <input id="fgVpp" type="range" min="1" max="20" step="0.5" value="6"> <strong id="fgVppLbl">6.0 Vpp</strong></label>
+        <label>Probe Attenuator <select id="fgAtt"><option value="1">×1</option><option value="10">×10</option></select></label>
+      </div>
+      <div class="row"><span class="kpi" id="oscOut">Scope Reading: 6.00 Vpp | T = 1.00 ms</span></div>
+    </div>
+
+    <div id="panelPW4" class="sim-panel hidden">
+      <h3 style="margin:0 0 8px;color:#1e3a5f">PW4 — Procedure C: AC Bridge (Maxwell Bridge)</h3>
+      <div class="row" style="margin-bottom:8px">
+        <label>R1 (Ω) <input id="mxR1" type="range" min="500" max="5000" step="100" value="1000"> <strong id="mxR1Lbl">1000 Ω</strong></label>
+        <label>R2 (Ω) <input id="mxR2" type="range" min="500" max="5000" step="100" value="1000"> <strong id="mxR2Lbl">1000 Ω</strong></label>
+        <label>R3 (Ω) <input id="mxR3" type="range" min="500" max="5000" step="100" value="2000"> <strong id="mxR3Lbl">2000 Ω</strong></label>
+        <label>C1 (µF) <input id="mxC1" type="range" min="0.1" max="5" step="0.1" value="1.0"> <strong id="mxC1Lbl">1.0 µF</strong></label>
+      </div>
+      <div class="row"><span class="kpi" id="mxOut">Lx = 2000.0 mH | Rx = 2000.0 Ω | NULL — BALANCED</span></div>
+    </div>
+
+    <div id="panelPW5" class="sim-panel hidden">
+      <h3 style="margin:0 0 8px;color:#1e3a5f">PW5 — Power Meter, kWh, Solar PV (SDG 7 &amp; 13) &amp; Clamp Meter (AC)</h3>
+      <div class="row" style="margin-bottom:8px">
+        <label>AC Load Power (W) <input id="acLoadW" type="range" min="100" max="2000" step="50" value="500"> <strong id="acLoadWLbl">500 W</strong></label>
+        <label>Power Factor (cos θ) <input id="acPF" type="range" min="0.5" max="1.0" step="0.05" value="0.9"> <strong id="acPFLbl">0.90</strong></label>
+        <label>Clamp Position
+          <select id="clampPos">
+            <option value="live">Live Wire Only</option>
+            <option value="neutral">Neutral Wire Only</option>
+            <option value="both">Live + Neutral Together</option>
+          </select>
+        </label>
+      </div>
+      <div class="row"><span class="kpi" id="pwOut">I_clamp = 2.41 A | Est. kWh/month (5h/day) = 75.0 kWh | CO₂ Saved (Solar) = 43.9 kg</span></div>
+    </div>
+  </section>
+
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+
+const ITEMS = {
+  psu: 'DC Power Supply',
+  vm: 'Analogue Voltmeter',
+  am: 'Analogue Milliammeter',
+  galv: 'Galvanometer (Null)',
+  amm: 'Analogue Multimeter (AMM)',
+  dmm: 'Digital Multimeter (UT33D+)',
+  bb: 'Breadboard'
+};
+
+const RS = {
+  '1k':   [1000,  ['#7a3e12','#111111','#dc2626']],
+  '1.5k': [1500,  ['#7a3e12','#16a34a','#dc2626']],
+  '2.2k': [2200,  ['#dc2626','#dc2626','#dc2626']],
+  '4.7k': [4700,  ['#eab308','#7e22ce','#dc2626']],
+  '10k':  [10000, ['#7a3e12','#111111','#f97316']],
+  'POT':  [4700,  ['#0284c7','#0284c7','#0284c7']]
+};
+
+const ID_FIELDS = ['fProg','fLec1','fLec2','fS1Name','fS1Reg','fS2Name','fS2Reg','fTask'];
+
+let locked = false;
+let have = { psu: true, vm: true, am: true, galv: false, amm: false, dmm: false, bb: true };
+let res = [];
+let wires = [];
+let first = null, pick = null, pickCol = null, on = false;
+let val = { V: 0, A: 0, G: 0, AMM_V: 0, AMM_A: 0, AMM_R: Infinity, DMM: 0 };
+
+const pos = {
+  'p+': [68, 210],  'p-': [158, 210],
+  'V+': [310, 224], 'V-': [430, 224],
+  'A+': [560, 224], 'A-': [680, 224],
+  'G+': [810, 224], 'G-': [920, 224],
+  'M+': [296, 220], 'M-': [444, 220],
+  'D+': [560, 224], 'D-': [680, 224]
+};
+
+let instX = { psu: 113, vm: 320, amm: 480, am: 620, dmm: 760, galv: 890 };
+let dragInst = null, dragOffX = 0;
+const sessionStamp = new Date();
+
+function computeSerial() {
+  const task = ($('fTask') && $('fTask').value) || 'PW1';
+  const reg = (($('fS1Reg') && $('fS1Reg').value) || 'NO-REG').trim().toUpperCase() || 'NO-REG';
+  const sig = `${task}|${reg}|${wires.length}|${res.length}|${sessionStamp.toISOString().slice(0, 16)}`;
+  let h = 2166136261;
+  for (let i = 0; i < sig.length; i++) {
+    h ^= sig.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  const hex = (h >>> 0).toString(16).toUpperCase().padStart(8, '0');
+  const dt = sessionStamp.toLocaleString('en-GB', { hour12: false });
+  return { serial: `${task}-MC-${hex}`, reg, dt };
+}
+
+function updateSerialBar() {
+  const { serial, reg, dt } = computeSerial();
+  if ($('serialText')) $('serialText').textContent = `NO SIRI: ${serial} | REG: ${reg} | ${dt}`;
+  const badge = $('circuitBadge');
+  if (badge) {
+    const ok = wires.length > 0 && res.length > 0;
+    badge.textContent = ok
+      ? `WIRES: ${wires.length} | RES: ${res.length} (CONNECTED)`
+      : `WIRES: ${wires.length} | RES: ${res.length} (NO CONNECTION)`;
+    badge.className = ok ? 'pill-ok' : 'pill-warn';
+  }
+}
+
+function syncTermPos() {
+  pos['p+'] = [instX.psu - 45, 210];  pos['p-'] = [instX.psu + 45, 210];
+  pos['V+'] = [instX.vm  - 60, 224];  pos['V-'] = [instX.vm  + 60, 224];
+  pos['A+'] = [instX.am  - 60, 224];  pos['A-'] = [instX.am  + 60, 224];
+  pos['G+'] = [instX.galv - 55, 224]; pos['G-'] = [instX.galv + 55, 224];
+  pos['M+'] = [instX.amm - 74, 220];  pos['M-'] = [instX.amm + 74, 220];
+  pos['D+'] = [instX.dmm - 60, 224];  pos['D-'] = [instX.dmm + 60, 224];
+}
+syncTermPos();
+
+const BB_X0 = 84, BB_DX = 28;
+const BB_Y_TOP_NEG = 316, BB_Y_TOP_POS = 336;
+const BB_ROWS_FJ = [374, 392, 410, 428, 446];
+const BB_ROWS_AE = [488, 506, 524, 542, 560];
+const BB_Y_BOT_NEG = 590, BB_Y_BOT_POS = 608;
+
+function holeXY(id) {
+  if (pos[id]) return pos[id];
+  if (id.startsWith('rt-')) return [BB_X0 + (+id.slice(3)) * BB_DX, BB_Y_TOP_NEG];
+  if (id.startsWith('rt+')) return [BB_X0 + (+id.slice(3)) * BB_DX, BB_Y_TOP_POS];
+  if (id.startsWith('rb-')) return [BB_X0 + (+id.slice(3)) * BB_DX, BB_Y_BOT_NEG];
+  if (id.startsWith('rb+')) return [BB_X0 + (+id.slice(3)) * BB_DX, BB_Y_BOT_POS];
+  if (id.startsWith('hf')) { const [c, r] = id.slice(2).split('.').map(Number); return [BB_X0 + c * BB_DX, BB_ROWS_FJ[r]]; }
+  if (id.startsWith('ha')) { const [c, r] = id.slice(2).split('.').map(Number); return [BB_X0 + c * BB_DX, BB_ROWS_AE[r]]; }
+  return [0, 0];
+}
+
+function nodeOf(id) {
+  if (id.startsWith('rt-')) return 'BUS_TN';
+  if (id.startsWith('rt+')) return 'BUS_TP';
+  if (id.startsWith('rb-')) return 'BUS_BN';
+  if (id.startsWith('rb+')) return 'BUS_BP';
+  if (id.startsWith('hf')) return 'FJ_' + id.slice(2).split('.')[0];
+  if (id.startsWith('ha')) return 'AE_' + id.slice(2).split('.')[0];
+  return id;
+}
+
+function say(text, kind = '') {
+  const el = $('msg');
+  if (!el) return;
+  el.textContent = text;
+  el.className = kind;
+}
+
+let wantPdf = false;
+$('btnPrint').onclick = () => {
+  if (!window.jspdf) { say('PDF library not loaded (check internet). Opening print window instead.', 'warn'); window.print(); return; }
+  wantPdf = true; $('btnPng').onclick();
+};
+
+$('btnPng').onclick = () => {
+  const asPdf = wantPdf; wantPdf = false;
+  const svg = $('bench');
+  const serializer = new XMLSerializer();
+  let source = serializer.serializeToString(svg);
+  if (!source.includes('xmlns="http://www.w3.org/2000/svg"')) {
+    source = source.replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"');
+  }
+  source = source.replace('<svg ', '<svg width="1960" height="1240" ');
+  const css = [...document.styleSheets].flatMap(sh => { try { return [...sh.cssRules]; } catch { return []; } })
+    .map(r => r.cssText).filter(t => t.startsWith('#bench')).join(' ').replace(/#bench/g, 'svg');
+  source = source.replace(/(<svg[^>]*>)/, `$1<style>${css}</style>`);
+  const svgBlob = new Blob([source], { type: 'image/svg+xml;charset=utf-8' });
+  const url = URL.createObjectURL(svgBlob);
+  const img = new Image();
+  img.onload = () => {
+    try {
+      const canvas = document.createElement('canvas');
+      canvas.width = 1960;
+      canvas.height = 1710;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) throw new Error('Canvas is not available');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(0, 0, canvas.width, 112);
+      ctx.fillStyle = '#fca5a5';
+      ctx.font = 'bold 24px Arial';
+      ctx.fillText('MEASUREMENT AND INSTRUMENTATION • POLITEKNIK IBRAHIM SULTAN', 48, 42);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 38px Arial';
+      ctx.fillText('MeterCraft — Virtual Lab Trainer', 48, 88);
+
+      ctx.fillStyle = '#9a3412';
+      ctx.font = 'bold 25px Arial';
+      ctx.fillText('STUDENT & GROUP IDENTIFICATION', 48, 158);
+      ctx.fillStyle = '#0f172a';
+      ctx.font = 'bold 18px monospace';
+      ctx.fillText($('serialText').textContent + '  [' + $('circuitBadge').textContent + ']', 48, 186);
+      const fields = [
+        ['Programme', 'fProg'], ['Lecturer 1', 'fLec1'], ['Lecturer 2', 'fLec2'],
+        ['Student 1', 'fS1Name'], ['Student 1 Reg. No.', 'fS1Reg'],
+        ['Student 2', 'fS2Name'], ['Student 2 Reg. No.', 'fS2Reg'],
+        ['Practical Work', 'fTask']
+      ];
+      fields.forEach((item, i) => {
+        const col = i % 2, row = Math.floor(i / 2);
+        const x = 48 + col * 930, y = 222 + row * 48;
+        ctx.fillStyle = '#475569'; ctx.font = 'bold 17px Arial';
+        ctx.fillText(item[0].toUpperCase(), x, y);
+        ctx.fillStyle = '#111827'; ctx.font = '20px Arial';
+        const value = $(item[1]).value.trim() || '—';
+        ctx.fillText(value.length > 58 ? value.slice(0, 55) + '...' : value, x, y + 24);
+      });
+      ctx.fillStyle = '#1e3a5f'; ctx.font = 'bold 25px Arial';
+      ctx.fillText('VIRTUAL WORKBENCH', 48, 445);
+      ctx.drawImage(img, 0, 0, 1960, 1240, 0, 465, 1960, 1240);
+
+      const task = $('fTask').value;
+      if (asPdf) {
+        const pdf = new window.jspdf.jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+        pdf.addImage(canvas.toDataURL('image/jpeg', 0.92), 'JPEG', 5, 5, 200, 200 * canvas.height / canvas.width);
+        pdf.save(`MeterCraft_${task}_Submission.pdf`);
+        say(`Saved MeterCraft_${task}_Submission.pdf`, 'ok');
+      } else {
+        const a = document.createElement('a');
+        a.download = `MeterCraft_${task}_Submission.png`;
+        a.href = canvas.toDataURL('image/png');
+        document.body.appendChild(a); a.click(); a.remove();
+        say(`Saved MeterCraft_${task}_Submission.png`, 'ok');
+      }
+    } catch (err) {
+      console.error(err);
+      say('PNG export failed. Please use Print / Save PDF, or try another browser.', 'warn');
+    } finally {
+      URL.revokeObjectURL(url);
+    }
+  };
+  img.onerror = () => {
+    URL.revokeObjectURL(url);
+    say('Could not render the workbench for PNG export. Please try Chrome or Edge.', 'warn');
+  };
+  img.src = url;
+};
+
+$('btnSave').onclick = () => {
+  const idData = {}; ID_FIELDS.forEach(id => idData[id] = $(id).value);
+  const blob = new Blob([JSON.stringify({ idData, have, res, wires, vs: $('vs').value, pot: $('potVal').value }, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a'); a.download = 'MeterCraft_Work.json'; a.href = URL.createObjectURL(blob); a.click();
+  say('Work saved as MeterCraft_Work.json', 'ok');
+};
+$('btnLoad').onclick = () => $('loadFile').click();
+$('loadFile').onchange = e => {
+  const f = e.target.files[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = ev => {
+    try {
+      const d = JSON.parse(ev.target.result);
+      if (d.idData) ID_FIELDS.forEach(id => { if (d.idData[id] !== undefined) $(id).value = d.idData[id]; });
+      if (d.have) have = d.have;
+      if (d.res) res = d.res;
+      if (d.wires) wires = d.wires;
+      if (d.vs !== undefined) $('vs').value = d.vs;
+      if (d.pot !== undefined) $('potVal').value = d.pot;
+      draw(); say('Work loaded.', 'ok');
+    } catch { say('Invalid JSON file.', 'warn'); }
+  };
+  r.readAsText(f);
+};
+
+$('fTask').onchange = () => {
+  const t = $('fTask').value;
+  $('panelPW3').classList.toggle('hidden', t !== 'PW3');
+  $('panelPW4').classList.toggle('hidden', t !== 'PW4');
+  $('panelPW5').classList.toggle('hidden', t !== 'PW5');
+
+  if (t === 'PW1') have = { psu: true, vm: true, am: true, galv: false, amm: false, dmm: false, bb: true };
+  if (t === 'PW2') have = { psu: true, vm: false, am: false, galv: false, amm: true, dmm: true, bb: true };
+  if (t === 'PW4') have = { psu: true, vm: true, am: false, galv: true, amm: false, dmm: false, bb: true };
+  updateSerialBar();
+  draw();
+};
+
+function renderTray() {
+  $('tray').innerHTML =
+    Object.entries(ITEMS).map(([k, v]) =>
+      `<button type="button" data-i="${k}" class="${have[k] ? 'sel' : ''}">${v}</button>`
+    ).join('') +
+    '<span style="font-weight:700;margin-left:8px;color:#334155">Resistors:</span>' +
+    Object.keys(RS).map(k =>
+      `<button type="button" data-r="${k}" class="${pick === k ? 'sel' : ''}">${k === 'POT' ? 'Pot 10k (Rx)' : k + 'Ω'}</button>`
+    ).join('');
+}
+
+$('tray').onclick = e => {
+  const d = e.target.dataset;
+  if (d.i) have[d.i] = !have[d.i];
+  if (d.r) {
+    if (!have.bb) return say('Enable the Breadboard first.', 'warn');
+    pick = d.r; pickCol = null; first = null;
+    say(`Click two holes in different columns/strips to place ${d.r === 'POT' ? 'Pot 10k (Rx)' : d.r + 'Ω'}.`);
+  }
+  draw();
+};
+
+function solve() {
+  const potR = +$('potVal').value;
+  const ammM = $('ammMode').value;
+  const dmmM = $('dmmMode').value;
+  const par = {};
+  const find = a => (par[a] === undefined || par[a] === a) ? a : (par[a] = find(par[a]));
+  const union = (a, b) => { a = find(a); b = find(b); if (a !== b) par[a] = b; };
+  wires.forEach(w => union(nodeOf(w[0]), nodeOf(w[1])));
+
+  const E = res.map(r => [nodeOf(r.n1), nodeOf(r.n2), r.k === 'POT' ? potR : r.ohm]);
+  if (have.vm) E.push(['V+', 'V-', 1e7]);
+  if (have.am) E.push(['A+', 'A-', 0.5]);
+  if (have.galv) E.push(['G+', 'G-', 1000]);
+
+  if (have.amm) {
+    if (ammM.startsWith('DCV')) E.push(['M+', 'M-', 1e7]);
+    else if (ammM.startsWith('DCA')) E.push(['M+', 'M-', 1.0]);
+  }
+  if (have.dmm) {
+    if (dmmM.startsWith('DCV')) E.push(['D+', 'D-', 1e7]);
+    else if (dmmM.startsWith('DCA')) E.push(['D+', 'D-', 0.5]);
+  }
+
+  const measureOhms = (pNode, nNode) => {
+    const a = find(pNode), b = find(nNode);
+    if (a === b) return 0;
+    let gSum = 0;
+    res.forEach(r => {
+      const n1 = find(nodeOf(r.n1)), n2 = find(nodeOf(r.n2));
+      const valR = r.k === 'POT' ? potR : r.ohm;
+      if ((n1 === a && n2 === b) || (n1 === b && n2 === a)) gSum += 1 / valR;
+    });
+    if (gSum > 0) return 1 / gSum;
+    for (let i = 0; i < res.length; i++) {
+      for (let j = i + 1; j < res.length; j++) {
+        const r1 = res[i], r2 = res[j];
+        const a1 = find(nodeOf(r1.n1)), b1 = find(nodeOf(r1.n2));
+        const a2 = find(nodeOf(r2.n1)), b2 = find(nodeOf(r2.n2));
+        const v1 = r1.k === 'POT' ? potR : r1.ohm;
+        const v2 = r2.k === 'POT' ? potR : r2.ohm;
+        const ends1 = [a1, b1], ends2 = [a2, b2];
+        const mid = ends1.find(x => ends2.includes(x) && x !== a && x !== b);
+        if (mid && ends1.includes(a) && ends2.includes(b)) return v1 + v2;
+        if (mid && ends1.includes(b) && ends2.includes(a)) return v1 + v2;
+      }
+    }
+    return Infinity;
+  };
+
+  const gnd = find('p-'), src = find('p+');
+  const vs = on ? +$('vs').value : 0;
+  if (on && gnd === src) return { short: true };
+
+  const raw = [...E.flatMap(e => [e[0], e[1]]), 'p+', 'p-', 'V+', 'V-', 'A+', 'A-', 'G+', 'G-', 'M+', 'M-', 'D+', 'D-'];
+  const ids = [...new Set(raw.map(find))].filter(n => n !== gnd && !(n === src && on));
+  const n = ids.length;
+  const M = ids.map(() => Array(n + 1).fill(0));
+  ids.forEach((_, i) => M[i][i] = 1e-10);
+
+  E.forEach(([a, b, R]) => {
+    a = find(a); b = find(b);
+    const g = 1 / R;
+    [[a, b], [b, a]].forEach(([p, q]) => {
+      const i = ids.indexOf(p); if (i < 0) return;
+      M[i][i] += g;
+      const j = ids.indexOf(q);
+      if (j >= 0) M[i][j] -= g;
+      else if (q === src && on) M[i][n] += g * vs;
+    });
+  });
+
+  for (let i = 0; i < n; i++) {
+    for (let k = 0; k < n; k++) {
+      if (k !== i) {
+        const f = M[k][i] / M[i][i];
+        for (let j = i; j <= n; j++) M[k][j] -= f * M[i][j];
+      }
+    }
+  }
+  const v = a => {
+    a = find(a);
+    if (a === gnd) return 0;
+    if (a === src && on) return vs;
+    const i = ids.indexOf(a);
+    return i >= 0 ? M[i][n] / M[i][i] : 0;
+  };
+
+  const ammR = ammM.startsWith('Ω') ? measureOhms('M+', 'M-') : Infinity;
+  const dmmR = dmmM.startsWith('Ω') ? measureOhms('D+', 'D-') : Infinity;
+
+  return {
+    V: have.vm ? v('V+') - v('V-') : 0,
+    A: have.am ? (v('A+') - v('A-')) / 0.5 * 1000 : 0,
+    G: have.galv ? (v('G+') - v('G-')) / 1000 * 1e6 : 0,
+    AMM_V: have.amm ? v('M+') - v('M-') : 0,
+    AMM_A: have.amm ? (v('M+') - v('M-')) / 1.0 : 0,
+    AMM_R: ammR,
+    DMM: have.dmm ? (dmmM.startsWith('DCV') ? v('D+') - v('D-') : dmmM.startsWith('DCA') ? (v('D+') - v('D-')) / 0.5 : dmmR) : 0
+  };
+}
+
+function termSVG(id, lbl) {
+  const [x, y] = pos[id];
+  const isPos = id[1] === '+';
+  return `<g class="t" data-n="${id}">
+    <circle cx="${x}" cy="${y}" r="11" fill="${isPos ? '#dc2626' : '#0f172a'}" stroke="${first === id ? '#f59e0b' : '#ffffff'}" stroke-width="3"/>
+    <text x="${x}" y="${y + 24}" style="font-size:10.5px;font-weight:800;fill:#fff">${lbl}</text>
+  </g>`;
+}
+
+function drawWideMeter(cx, key, title, unit) {
+  const rng = +$('r' + key).value;
+  const is10 = rng === 10;
+  const f = Math.max(-0.08, Math.min(1.08, val[key] / rng + (+$('z' + key).value) / 100));
+  const P = (a, r) => [cx + r * Math.sin(a * Math.PI / 180), 178 - r * Math.cos(a * Math.PI / 180)];
+  let s = `<rect x="${cx - 115}" y="18" width="230" height="226" rx="12" fill="#0f172a" stroke="#334155" stroke-width="2"/>`;
+  s += `<rect x="${cx - 105}" y="28" width="210" height="158" rx="6" fill="#fefdf8"/>`;
+  const m1 = P(-40, 86), m2 = P(40, 86);
+  s += `<path d="M${m1[0]},${m1[1]} A86,86 0 0,1 ${m2[0]},${m2[1]}" fill="none" stroke="#94a3b8" stroke-width="6" opacity="0.5"/>`;
+  for (let i = 0; i <= 30; i++) {
+    const a = -46 + i * 92 / 30;
+    const isMaj = i % 5 === 0;
+    const p = P(a, 108), q = P(a, isMaj ? 95 : 102);
+    s += `<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="${is10 ? '#94a3b8' : '#0f172a'}" stroke-width="${isMaj ? 1.8 : 0.9}"/>`;
+    if (isMaj) {
+      const t = P(a, 118);
+      s += `<text x="${t[0]}" y="${t[1] + 3}" style="font-size:9.5px;font-weight:700;fill:${is10 ? '#94a3b8' : '#0f172a'}">${i}</text>`;
+    }
+  }
+  for (let i = 0; i <= 50; i++) {
+    const a = -46 + i * 92 / 50;
+    const isMaj = i % 10 === 0;
+    const p = P(a, 78), q = P(a, isMaj ? 68 : 73);
+    s += `<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="${is10 ? '#1d4ed8' : '#93c5fd'}" stroke-width="${isMaj ? 1.5 : 0.7}"/>`;
+    if (isMaj) {
+      const t = P(a, 58);
+      s += `<text x="${t[0]}" y="${t[1] + 3}" style="font-size:8.5px;font-weight:800;fill:${is10 ? '#1d4ed8' : '#93c5fd'}">${i / 5}</text>`;
+    }
+  }
+  const e = P(-46 + f * 92, 105);
+  s += `<text x="${cx}" y="150" style="font-size:13px;font-weight:800;fill:#0f172a">${unit}</text>`;
+  s += `<text x="${cx}" y="168" style="font-size:9.5px;font-weight:700;fill:${is10 ? '#1d4ed8' : '#334155'}">${title}, 0–${rng} ${unit} (Read ${is10 ? '0–10' : '0–30'})</text>`;
+  s += `<line x1="${cx}" y1="178" x2="${e[0]}" y2="${e[1]}" stroke="#dc2626" stroke-width="2.2"/>`;
+  s += `<circle cx="${cx}" cy="178" r="6" fill="#334155"/>`;
+  return s;
+}
+
+function drawGalv(cx) {
+  const ua = Math.max(-50, Math.min(50, val.G));
+  const f = (ua + 50) / 100;
+  const P = (a, r) => [cx + r * Math.sin(a * Math.PI / 180), 178 - r * Math.cos(a * Math.PI / 180)];
+  let s = `<rect x="${cx - 102}" y="18" width="204" height="226" rx="12" fill="#0f172a" stroke="#334155" stroke-width="2"/>`;
+  s += `<rect x="${cx - 92}" y="28" width="184" height="158" rx="6" fill="#fefdf8"/>`;
+  for (let i = -50; i <= 50; i += 10) {
+    const a = (i / 50) * 44;
+    const p = P(a, 102), q = P(a, i === 0 ? 86 : 92);
+    s += `<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="${i === 0 ? '#15803d' : '#0f172a'}" stroke-width="${i === 0 ? 2.5 : 1.3}"/>`;
+    const t = P(a, 112);
+    s += `<text x="${t[0]}" y="${t[1] + 3}" style="font-size:8.5px;font-weight:700;fill:${i === 0 ? '#15803d' : '#0f172a'}">${i}</text>`;
+  }
+  const e = P(-44 + f * 88, 98);
+  s += `<text x="${cx}" y="138" style="font-size:18px;font-weight:800;fill:#0f172a">G</text>`;
+  s += `<text x="${cx}" y="158" style="font-size:10px;font-weight:700;fill:#334155">${val.G.toFixed(1)} µA</text>`;
+  s += `<line x1="${cx}" y1="178" x2="${e[0]}" y2="${e[1]}" stroke="#dc2626" stroke-width="2.2"/>`;
+  s += `<circle cx="${cx}" cy="178" r="6" fill="#334155"/>`;
+  return s;
+}
+
+function drawAMM(cx) {
+  const mode = $('ammMode').value;
+  const zOhm = +$('zOhm').value;
+  const pivotY = 128;
+  const P = (a, r) => [cx + r * Math.sin(a * Math.PI / 180), pivotY - r * Math.cos(a * Math.PI / 180)];
+  const ohmTable = [
+    { v: Infinity, f: 0.00 }, { v: 500, f: 0.06 }, { v: 100, f: 0.14 }, { v: 50, f: 0.22 },
+    { v: 20, f: 0.34 }, { v: 10, f: 0.45 }, { v: 5, f: 0.56 }, { v: 4, f: 0.62 },
+    { v: 3, f: 0.68 }, { v: 2, f: 0.76 }, { v: 1, f: 0.86 }, { v: 0, f: 1.00 }
+  ];
+  function ohmToFrac(rDial) {
+    if (!isFinite(rDial) || rDial < 0) return 0;
+    if (rDial <= 0) return 1;
+    if (rDial >= 500) return Math.max(0, 0.06 * (500 / rDial));
+    for (let i = 1; i < ohmTable.length - 1; i++) {
+      const hi = ohmTable[i], lo = ohmTable[i + 1];
+      if (rDial <= hi.v && rDial >= lo.v) {
+        const t = (Math.log(hi.v) - Math.log(rDial)) / (Math.log(hi.v) - Math.log(lo.v));
+        return hi.f + t * (lo.f - hi.f);
+      }
+    }
+    return 1;
+  }
+  let f = 0;
+  if (mode.startsWith('Ω')) {
+    const multMap = { 'Ω ×1': 1, 'Ω ×10': 10, 'Ω ×100': 100, 'Ω ×1k': 1000 };
+    const mult = multMap[mode] || 1;
+    const R = val.AMM_R;
+    if (!isFinite(R)) f = 0;
+    else if (R === 0) f = 1 + zOhm / 100;
+    else f = ohmToFrac(R / mult) + zOhm / 100;
+  } else if (mode.startsWith('DCV')) {
+    f = val.AMM_V / parseFloat(mode.split(' ')[1]);
+  } else if (mode.startsWith('DCA')) {
+    const raw = mode.split(' ')[1];
+    const fsMap = { '50µ': 50e-6, '2.5m': 2.5e-3, '25m': 25e-3, '0.25A': 0.25 };
+    f = val.AMM_A / (fsMap[raw] || 0.25);
+  }
+  f = Math.max(-0.04, Math.min(1.05, f));
+  const knobAngles = {
+    'DCV 500': -18, 'DCV 100': -35, 'DCV 50': -52, 'DCV 10': -68, 'DCV 5': -84, 'DCV 2.5': -100, 'DCV 0.25': -116,
+    'DCA 50µ': -132, 'DCA 2.5m': -148, 'DCA 25m': -164, 'DCA 0.25A': 180,
+    'Ω ×1': 160, 'Ω ×10': 142, 'Ω ×100': 124, 'Ω ×1k': 106
+  };
+  const kAng = knobAngles[mode] ?? -68;
+  let s = `<rect x="${cx - 115}" y="12" width="230" height="236" rx="14" fill="#18181b" stroke="#09090b" stroke-width="2.5"/>`;
+  s += `<rect x="${cx - 103}" y="20" width="206" height="104" rx="6" fill="#fefdf8" stroke="#3f3f46" stroke-width="1.5"/>`;
+  const o1 = P(-46, 94), o2 = P(46, 94);
+  s += `<path d="M${o1[0]},${o1[1]} A94,94 0 0,1 ${o2[0]},${o2[1]}" fill="none" stroke="#15803d" stroke-width="1.6"/>`;
+  ohmTable.forEach(t => {
+    const a = -46 + t.f * 92;
+    const p1 = P(a, 94), p2 = P(a, 88), pt = P(a, 100);
+    s += `<line x1="${p1[0]}" y1="${p1[1]}" x2="${p2[0]}" y2="${p2[1]}" stroke="#15803d" stroke-width="1.2"/>`;
+    s += `<text x="${pt[0]}" y="${pt[1] + 2}" style="font-size:5.5px;font-weight:800;fill:#15803d">${t.v === Infinity ? '∞' : t.v}</text>`;
+  });
+  const v1 = P(-46, 79), v2 = P(46, 79);
+  s += `<path d="M${v1[0]},${v1[1]} A79,79 0 0,1 ${v2[0]},${v2[1]}" fill="none" stroke="#0f172a" stroke-width="1.4"/>`;
+  for (let i = 0; i <= 25; i++) {
+    const a = -46 + (i / 25) * 92;
+    const isMaj = i % 5 === 0;
+    const p1 = P(a, 79), p2 = P(a, isMaj ? 72 : 75);
+    s += `<line x1="${p1[0]}" y1="${p1[1]}" x2="${p2[0]}" y2="${p2[1]}" stroke="#0f172a" stroke-width="${isMaj ? 1.3 : 0.7}"/>`;
+    if (isMaj) {
+      const t250 = P(a, 85), t50 = P(a, 67);
+      s += `<text x="${t250[0]}" y="${t250[1] + 2}" style="font-size:5.6px;font-weight:800;fill:#0f172a">${i * 10}</text>`;
+      s += `<text x="${t50[0]}" y="${t50[1] + 2}" style="font-size:5.2px;font-weight:700;fill:#0f172a">${i * 2}</text>`;
+    }
+  }
+  const tip = P(-46 + f * 92, 95);
+  s += `<line x1="${cx}" y1="${pivotY}" x2="${tip[0]}" y2="${tip[1]}" stroke="#111827" stroke-width="1.7" stroke-linecap="round"/>`;
+  s += `<circle cx="${cx}" cy="${pivotY}" r="5.5" fill="#d4d4d8" stroke="#52525b" stroke-width="1.2"/>`;
+  s += `<rect x="${cx - 103}" y="124" width="206" height="17" fill="#27272a"/>`;
+  s += `<text x="${cx - 56}" y="136" style="font-size:7.5px;font-weight:900;fill:#ef4444">ANALOGUE VOM</text>`;
+  s += `<text x="${cx + 62}" y="136" style="font-size:7.5px;font-weight:800;fill:#f4f4f5">SP20 / GMT</text>`;
+  const wx = cx - 44 + zOhm * 4;
+  s += `<rect x="${cx - 72}" y="143" width="56" height="8" rx="3" fill="#450a0a" stroke="#7f1d1d" stroke-width="1"/>`;
+  s += `<rect x="${wx - 6}" y="142" width="12" height="10" rx="2" fill="#dc2626" stroke="#fca5a5" stroke-width="0.8"/>`;
+  s += `<text x="${cx + 12}" y="150" style="font-size:5.5px;font-weight:700;fill:#a1a1aa">OHMS ADJUST</text>`;
+  const ky = 198;
+  s += `<circle cx="${cx}" cy="${ky}" r="28" fill="#09090b" stroke="#52525b" stroke-width="1.8"/>`;
+  s += `<g transform="translate(${cx},${ky}) rotate(${kAng})"><rect x="-4.5" y="-25" width="9" height="50" rx="3" fill="#27272a" stroke="#71717a" stroke-width="1"/><line x1="0" y1="-25" x2="0" y2="-13" stroke="#facc15" stroke-width="2.2"/></g>`;
+  s += `<text x="${cx}" y="241" style="font-size:7px;font-weight:800;fill:#fde68a">${mode}</text>`;
+  return s;
+}
+
+function drawDMM(cx) {
+  const mode = $('dmmMode').value;
+  const disp = isFinite(val.DMM) ? val.DMM.toFixed(2) : 'OL';
+  let s = `<rect x="${cx - 100}" y="14" width="200" height="232" rx="16" fill="#dc2626" stroke="#7f1d1d" stroke-width="3"/>`;
+  s += `<rect x="${cx - 88}" y="24" width="176" height="212" rx="10" fill="#1e293b"/>`;
+  s += `<text x="${cx}" y="40" style="font-size:10px;font-weight:800;fill:#f8fafc">UNI-T UT33D+</text>`;
+  s += `<rect x="${cx - 76}" y="48" width="152" height="48" rx="4" fill="#a3b18a" stroke="#334155" stroke-width="2"/>`;
+  s += `<text x="${cx}" y="82" style="font-size:24px;font-weight:800;font-family:ui-monospace,monospace;fill:#0f172a">${disp}</text>`;
+  s += `<circle cx="${cx}" cy="146" r="30" fill="#0f172a" stroke="#64748b" stroke-width="2"/>`;
+  s += `<text x="${cx}" y="150" style="font-size:9px;font-weight:700;fill:#fde68a">${mode}</text>`;
+  return s;
+}
+
+function breadboardSVG() {
+  const xStart = BB_X0 - 44, xEnd = BB_X0 + 29 * BB_DX + 28, w = xEnd - xStart;
+  let s = `<rect x="${xStart}" y="294" width="${w}" height="320" rx="8" fill="#e5e7eb" stroke="#9ca3af" stroke-width="1.5"/>`;
+  s += `<rect x="${xStart + 4}" y="298" width="${w - 8}" height="48" rx="4" fill="#f3f4f6" stroke="#d1d5db"/>`;
+  s += `<line x1="${BB_X0 - 12}" y1="${BB_Y_TOP_NEG - 9}" x2="${BB_X0 + 29 * BB_DX + 12}" y2="${BB_Y_TOP_NEG - 9}" stroke="#111827" stroke-width="2"/>`;
+  s += `<line x1="${BB_X0 - 12}" y1="${BB_Y_TOP_POS + 9}" x2="${BB_X0 + 29 * BB_DX + 12}" y2="${BB_Y_TOP_POS + 9}" stroke="#dc2626" stroke-width="2"/>`;
+  s += `<rect x="${xStart + 4}" y="352" width="${w - 8}" height="218" rx="4" fill="#f9fafb" stroke="#d1d5db"/>`;
+  s += `<rect x="${xStart + 4}" y="458" width="${w - 8}" height="18" fill="#d1d5db"/>`;
+  const drawHole = (id, x, y) => {
+    const active = first === id || pickCol === id;
+    return `<g class="t" data-n="${id}"><circle cx="${x}" cy="${y}" r="8" fill="transparent"/><circle cx="${x}" cy="${y}" r="3.2" fill="${active ? '#f59e0b' : '#334155'}"/></g>`;
+  };
+  for (let c = 0; c < 30; c++) {
+    const x = BB_X0 + c * BB_DX;
+    s += `<text x="${x}" y="364" style="font-size:8.5px;font-weight:700;fill:#475569">${c + 1}</text>`;
+    s += drawHole(`rt-${c}`, x, BB_Y_TOP_NEG) + drawHole(`rt+${c}`, x, BB_Y_TOP_POS);
+    s += drawHole(`rb-${c}`, x, BB_Y_BOT_NEG) + drawHole(`rb+${c}`, x, BB_Y_BOT_POS);
+    for (let r = 0; r < 5; r++) s += drawHole(`hf${c}.${r}`, x, BB_ROWS_FJ[r]) + drawHole(`ha${c}.${r}`, x, BB_ROWS_AE[r]);
+  }
+  return s;
+}
+
+function draw() {
+  syncTermPos();
+  $('vsLbl').textContent = (+$('vs').value).toFixed(1) + ' V';
+  $('paraLbl').textContent = (+$('para').value) + '°';
+  $('potLbl').textContent = (+$('potVal').value / 1000).toFixed(1) + ' kΩ';
+  const r = solve();
+  val = r.short ? { V: 0, A: 0, G: 0, AMM_V: 0, AMM_A: 0, AMM_R: Infinity, DMM: 0 } : r;
+
+  if (on && ($('ammMode').value.startsWith('Ω') && have.amm || $('dmmMode').value.startsWith('Ω') && have.dmm)) {
+    say('⚠️ SAFETY WARNING: Turn Power OFF before measuring resistance (Ω) with a multimeter!', 'warn');
+  }
+
+  let s = '';
+  if (have.psu) {
+    const px = instX.psu;
+    s += `<g class="inst" data-inst="psu"><rect x="${px - 95}" y="14" width="190" height="232" rx="12" fill="#0f172a" stroke="#334155" stroke-width="2"/><rect x="${px - 79}" y="40" width="158" height="58" rx="6" fill="#090d16"/><text x="${px}" y="80" style="fill:#ff4d4d;font-size:28px;font-weight:800;font-family:ui-monospace,monospace">${(+$('vs').value).toFixed(1)} V</text><text x="${px}" y="126" style="fill:#e2e8f0;font-size:12px;font-weight:700">DC Supply: <tspan fill="${on ? '#4ade80' : '#f87171'}">${on ? 'ON' : 'OFF'}</tspan></text>${termSVG('p+', '+')}${termSVG('p-', '−')}</g>`;
+  }
+  if (have.vm) s += `<g class="inst" data-inst="vm">` + drawWideMeter(instX.vm, 'V', 'Voltmeter', 'V') + termSVG('V+', '+') + termSVG('V-', '−') + `</g>`;
+  if (have.amm) s += `<g class="inst" data-inst="amm">` + drawAMM(instX.amm) + termSVG('M+', '+') + termSVG('M-', '−') + `</g>`;
+  if (have.am) s += `<g class="inst" data-inst="am">` + drawWideMeter(instX.am, 'A', 'Ammeter', 'mA') + termSVG('A+', '+') + termSVG('A-', '−') + `</g>`;
+  if (have.dmm) s += `<g class="inst" data-inst="dmm">` + drawDMM(instX.dmm) + termSVG('D+', '+') + termSVG('D-', '−') + `</g>`;
+  if (have.galv) s += `<g class="inst" data-inst="galv">` + drawGalv(instX.galv) + termSVG('G+', '+') + termSVG('G-', '−') + `</g>`;
+  if (have.bb) s += breadboardSVG();
+
+  res.forEach((p, i) => {
+    const [x1, y1] = holeXY(p.n1), [x2, y2] = holeXY(p.n2);
+    const mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
+    let ang = Math.atan2(y2 - y1, x2 - x1) * 180 / Math.PI;
+    if (ang > 90 || ang < -90) ang += 180;
+    const isPot = p.k === 'POT';
+    s += `<g class="t" data-x="${i}"><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#64748b" stroke-width="3"/><g transform="translate(${mx},${my}) rotate(${ang})">${isPot
+      ? `<rect x="-24" y="-12" width="48" height="24" rx="5" fill="#0284c7" stroke="#0c4a6e" stroke-width="1.5"/><text x="0" y="-15" style="font-size:9px;font-weight:800;fill:#0c4a6e">Rx ${(+$('potVal').value/1000).toFixed(1)}k</text>`
+      : `<rect x="-24" y="-9" width="48" height="18" rx="5" fill="#e8d3a8" stroke="#92400e"/><text x="0" y="-12" style="font-size:9px;font-weight:800;fill:#0f172a">R${i + 1} ${p.k}Ω</text>`
+    }</g></g>`;
+  });
+
+  const wColors = ['#dc2626', '#111827', '#15803d', '#1d4ed8', '#d97706', '#7e22ce'];
+  wires.forEach((w, i) => {
+    const [a, b] = holeXY(w[0]), [c, d] = holeXY(w[1]);
+    s += `<path class="t" data-w="${i}" d="M${a},${b} Q${(a + c) / 2},${Math.max(b, d) + 38} ${c},${d}" fill="none" stroke="${wColors[i % wColors.length]}" stroke-width="4" stroke-linecap="round"/>`;
+  });
+
+  $('bench').innerHTML = s;
+  $('pow').textContent = on ? 'Power OFF' : 'Power ON';
+  $('pow').className = on ? 'danger' : 'sel';
+  updateSerialBar();
+  renderTray();
+}
+
+$('bench').onclick = e => {
+  const g = e.target.closest('[data-n],[data-w],[data-x]');
+  if (!g) return;
+  const d = g.dataset;
+  if (on) return say('Turn power OFF before modifying wires or resistors.', 'warn');
+  if (d.w !== undefined) wires.splice(+d.w, 1);
+  else if (d.x !== undefined) res.splice(+d.x, 1);
+  else if (pick) {
+    if (!pickCol) pickCol = d.n;
+    else {
+      if (nodeOf(pickCol) === nodeOf(d.n)) return say('Choose two different nodes.', 'warn');
+      res.push({ k: pick, ohm: RS[pick][0], n1: pickCol, n2: d.n });
+      pick = pickCol = null;
+    }
+  } else if (!first) first = d.n;
+  else { if (first !== d.n) wires.push([first, d.n]); first = null; }
+  draw();
+};
+
+function svgX(evt) {
+  const svg = $('bench');
+  const pt = svg.createSVGPoint();
+  const src = evt.touches ? evt.touches[0] : evt;
+  pt.x = src.clientX; pt.y = src.clientY;
+  return pt.matrixTransform(svg.getScreenCTM().inverse()).x;
+}
+$('bench').addEventListener('mousedown', e => {
+  if (e.target.closest('[data-n]')) return;
+  const inst = e.target.closest('[data-inst]');
+  if (!inst) return;
+  dragInst = inst.dataset.inst;
+  dragOffX = svgX(e) - instX[dragInst];
+});
+window.addEventListener('mousemove', e => {
+  if (!dragInst) return;
+  instX[dragInst] = Math.max(105, Math.min(875, svgX(e) - dragOffX));
+  draw();
+});
+window.addEventListener('mouseup', () => { dragInst = null; });
+
+$('pow').onclick = () => {
+  if (!have.psu) return say('Enable DC Power Supply first.', 'warn');
+  on = !on; first = pick = pickCol = null;
+  draw();
+};
+['vs', 'rV', 'rA', 'ammMode', 'dmmMode', 'zV', 'zA', 'zOhm', 'para', 'potVal'].forEach(id => $(id).oninput = draw);
+$('undo').onclick = () => { if (on) return say('Turn power OFF first.', 'warn'); wires.pop(); draw(); };
+$('clr').onclick = () => { wires = []; res = []; on = false; first = pick = pickCol = null; draw(); };
+
+function updPW3() {
+  const f = +$('fgFreq').value, v = +$('fgVpp').value, att = +$('fgAtt').value;
+  $('fgFreqLbl').textContent = f + ' Hz'; $('fgVppLbl').textContent = v.toFixed(1) + ' Vpp';
+  $('oscOut').textContent = `Scope Reading: ${(v / att).toFixed(2)} Vpp (×${att} probe) | T = ${(1000 / f).toFixed(2)} ms`;
+}
+['fgFreq','fgVpp','fgAtt'].forEach(id => $(id).oninput = updPW3);
+
+function updPW4() {
+  const r1 = +$('mxR1').value, r2 = +$('mxR2').value, r3 = +$('mxR3').value, c1 = +$('mxC1').value;
+  $('mxR1Lbl').textContent = r1 + ' Ω'; $('mxR2Lbl').textContent = r2 + ' Ω';
+  $('mxR3Lbl').textContent = r3 + ' Ω'; $('mxC1Lbl').textContent = c1.toFixed(1) + ' µF';
+  $('mxOut').textContent = `Lx = ${(r2 * r3 * c1 * 1e-3).toFixed(1)} mH | Rx = ${((r2 * r3) / r1).toFixed(1)} Ω | NULL — BALANCED`;
+}
+['mxR1','mxR2','mxR3','mxC1'].forEach(id => $(id).oninput = updPW4);
+
+function updPW5() {
+  const P = +$('acLoadW').value, pf = +$('acPF').value, posC = $('clampPos').value;
+  $('acLoadWLbl').textContent = P + ' W'; $('acPFLbl').textContent = pf.toFixed(2);
+  const I = posC === 'both' ? 0 : P / (230 * pf);
+  const kwh = (P * 5 * 30) / 1000;
+  $('pwOut').textContent = `I_clamp = ${I.toFixed(2)} A | Est. kWh/month (5h/day) = ${kwh.toFixed(1)} kWh | CO₂ Saved (Solar) = ${(kwh * 0.585).toFixed(1)} kg`;
+}
+['acLoadW','acPF','clampPos'].forEach(id => $(id).oninput = updPW5);
+
+function setLocked(v) {
+  locked = v;
+  ID_FIELDS.forEach(id => $(id).disabled = v);
+  $('btnDemo').disabled = v;
+  $('btnLock').textContent = v ? 'Unlock' : 'Lock & Start';
+  $('btnLock').classList.toggle('locked', v);
+  $('idStatus').textContent = v ? `STATUS: VERIFIED — ${$('fS1Name').value.trim()} (${$('fS1Reg').value.trim()})`
+    : 'STATUS: UNVERIFIED — Fill in details for up to 2 students & select Practical Work Task';
+}
+$('btnLock').onclick = () => {
+  if (!locked && (!$('fS1Name').value.trim() || !$('fS1Reg').value.trim())) {
+    $('idStatus').textContent = 'STATUS: Please enter Student 1 name and registration number first.';
+    $('fS1Name').focus(); return;
+  }
+  setLocked(!locked);
+};
+$('btnDemo').onclick = () => {
+  const demo = { fProg: 'DEE', fLec1: 'CIK NUR HAFIZAH', fS1Name: 'DEMO STUDENT', fS1Reg: '09DEE25F1001' };
+  Object.entries(demo).forEach(([id, v]) => $(id).value = v);
+  updateSerialBar();
+};
+ID_FIELDS.forEach(id => { if ($(id)) $(id).addEventListener('input', updateSerialBar); });
+
+updPW3(); updPW4(); updPW5();
+updateSerialBar();
+draw();
+</script>
+</body>
+</html>
