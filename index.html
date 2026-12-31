@@ -341,17 +341,57 @@
       <label class="pot-box">Pot Rx (0.1–10kΩ) <input id="potVal" type="range" min="100" max="10000" step="100" value="4700"> <strong id="potLbl">4.7 kΩ</strong></label>
     </div>
 
-    <div class="scroll">
-      <svg id="bench" viewBox="0 0 980 620" xmlns="http://www.w3.org/2000/svg"></svg>
-    </div>
-    <p id="msg" role="status">Select PW1–PW5 above or click resistors to assemble your circuit on the breadboard.</p>
+    <div class="scroll"><svg id="bench" viewBox="0 0 980 620"></svg></div>
+    <p id="msg">Click a terminal or breadboard hole to connect wires. Drag instruments horizontally to reposition them.</p>
 
     <div id="panelPW3" class="sim-panel hidden">
       <h3 style="margin:0 0 8px;color:#1e3a5f">PW3 — Oscilloscope &amp; Function Generator</h3>
       <div class="row" style="margin-bottom:8px">
-        <label>Freq (Hz) <input id="fgFreq" type="range" min="100" max="5000" step="100" value="1000"> <strong id="fgFreqLbl">1000 Hz</strong></label>
-        <label>Vpp (V) <input id="fgVpp" type="range" min="1" max="20" step="0.5" value="6"> <strong id="fgVppLbl">6.0 Vpp</strong></label>
+        <label>Waveform <select id="fgWave"><option value="sine">Sine</option><option value="square">Square</option><option value="triangle">Triangle</option></select></label>
+        <label>Freq
+          <input id="fgFreq" type="number" min="0.1" max="1000" step="0.1" value="1" style="width:72px">
+          <select id="fgFreqUnit">
+            <option value="1">Hz</option>
+            <option value="1000" selected>kHz</option>
+          </select>
+        </label>
+        <label>Vpp (V)
+          <input id="fgVpp" type="number" min="0.1" max="30" step="0.1" value="6" style="width:68px">
+        </label>
+        <label>Volts/div <select id="oscVdiv"><option value="0.5">0.5 V</option><option value="1">1 V</option><option value="2" selected>2 V</option><option value="5">5 V</option></select></label>
+        <label>Time/div <select id="oscTdiv">
+          <option value="0.005">5 µs</option>
+          <option value="0.01">10 µs</option>
+          <option value="0.02">20 µs</option>
+          <option value="0.05">50 µs</option>
+          <option value="0.1">100 µs</option>
+          <option value="0.2">0.2 ms</option>
+          <option value="0.5" selected>0.5 ms</option>
+          <option value="1">1 ms</option>
+          <option value="2">2 ms</option>
+        </select></label>
         <label>Probe Attenuator <select id="fgAtt"><option value="1">×1</option><option value="10">×10</option></select></label>
+      </div>
+      <div class="row" style="margin-bottom:10px;padding:6px 10px;background:#e0f2fe;border:1px solid #bae6fd;border-radius:8px">
+        <label>H-Pos (Left/Right) <input id="oscHPos" type="range" min="-5" max="5" step="0.1" value="0"> <strong id="oscHPosLbl">0.0 div</strong></label>
+        <label>V-Pos (Up/Down) <input id="oscVPos" type="range" min="-4" max="4" step="0.1" value="0"> <strong id="oscVPosLbl">0.0 div</strong></label>
+        <button type="button" id="oscResetPos" style="padding:4px 10px;font-size:11px">Reset Pos</button>
+      </div>
+      <div style="display:grid;grid-template-columns:220px 1fr;gap:12px;margin-bottom:10px;align-items:stretch">
+        <!-- Function Generator Mockup -->
+        <div style="background:#1e293b;border:2px solid #0f172a;border-radius:10px;padding:12px;color:#f8fafc;display:flex;flex-direction:column;justify-content:center">
+          <div style="font-size:10px;font-weight:800;color:#93c5fd;letter-spacing:.05em;margin-bottom:6px">FUNCTION GENERATOR</div>
+          <div style="background:#020617;border:1px solid #334155;border-radius:6px;padding:10px;font-family:ui-monospace,monospace">
+            <div style="font-size:18px;font-weight:800;color:#4ade80" id="fgScreenFreq">1000 Hz</div>
+            <div style="font-size:12px;font-weight:700;color:#fde68a;margin-top:4px" id="fgScreenInfo">SINE • 6.0 Vpp</div>
+          </div>
+          <div style="margin-top:8px;font-size:10px;color:#cbd5e1;line-height:1.3">Output: BNC CH1 → Scope Probe</div>
+        </div>
+        <!-- Oscilloscope Screen -->
+        <div style="background:#0f172a;border:2px solid #334155;border-radius:10px;padding:10px">
+          <div style="font-size:11px;font-weight:800;color:#38bdf8;letter-spacing:.05em;margin-bottom:6px">DIGITAL OSCILLOSCOPE (CH1)</div>
+          <svg id="oscSvg" viewBox="0 0 640 220" style="width:100%;height:auto;background:#f8fafc;border:1.5px solid #94a3b8;border-radius:6px;display:block"></svg>
+        </div>
       </div>
       <div class="row"><span class="kpi" id="oscOut">Scope Reading: 6.00 Vpp | T = 1.00 ms</span></div>
     </div>
@@ -1070,48 +1110,120 @@ $('undo').onclick = () => { if (on) return say('Turn power OFF first.', 'warn');
 $('clr').onclick = () => { wires = []; res = []; on = false; first = pick = pickCol = null; draw(); };
 
 function updPW3() {
-  const f = +$('fgFreq').value, v = +$('fgVpp').value, att = +$('fgAtt').value;
-  $('fgFreqLbl').textContent = f + ' Hz'; $('fgVppLbl').textContent = v.toFixed(1) + ' Vpp';
-  $('oscOut').textContent = `Scope Reading: ${(v / att).toFixed(2)} Vpp (×${att} probe) | T = ${(1000 / f).toFixed(2)} ms`;
-}
-['fgFreq','fgVpp','fgAtt'].forEach(id => $(id).oninput = updPW3);
+  const wave = $('fgWave') ? $('fgWave').value : 'sine';
+  const fRaw = Math.max(0.1, +$('fgFreq').value || 1);
+  const fMult = $('fgFreqUnit') ? +$('fgFreqUnit').value : 1;
+  const f = fRaw * fMult;
+  const v = Math.max(0.1, +$('fgVpp').value || 0.1), att = +$('fgAtt').value;
+  const vDiv = $('oscVdiv') ? +$('oscVdiv').value : 2;
+  const tDiv = $('oscTdiv') ? +$('oscTdiv').value : 0.5;
+  const hPos = $('oscHPos') ? +$('oscHPos').value : 0;
+  const vPos = $('oscVPos') ? +$('oscVPos').value : 0;
+  const vScope = v / att;
+  const T_ms = 1000 / f;
 
+  const fText = fMult === 1000 ? `${fRaw} kHz` : `${fRaw} Hz`;
+  const tDivText = tDiv < 0.2 ? `${Math.round(tDiv * 1000)} µs/div` : `${tDiv} ms/div`;
+  const tText = T_ms < 0.1 ? `${(T_ms * 1000).toFixed(2)} µs (${T_ms.toFixed(4)} ms)` : `${T_ms.toFixed(3)} ms`;
+
+  if ($('oscHPosLbl')) $('oscHPosLbl').textContent = `${hPos.toFixed(1)} div`;
+  if ($('oscVPosLbl')) $('oscVPosLbl').textContent = `${vPos.toFixed(1)} div`;
+  if ($('fgScreenFreq')) $('fgScreenFreq').textContent = fText;
+  if ($('fgScreenInfo')) $('fgScreenInfo').textContent = `${wave.toUpperCase()} • ${v.toFixed(1)} Vpp`;
+  $('oscOut').textContent = `Scope Reading: ${vScope.toFixed(2)} Vpp (×${att} probe) | T = ${tText} | ${vDiv} V/div, ${tDivText}`;
+
+  const svg = $('oscSvg');
+  if (!svg) return;
+  const W = 640, H = 220, divsX = 10, divsY = 8;
+  const pxPerDivX = W / divsX, pxPerDivY = H / divsY;
+  let g = '';
+  // Grid utama
+  for (let i = 1; i < divsX; i++) {
+    const x = i * pxPerDivX;
+    g += `<line x1="${x}" y1="0" x2="${x}" y2="${H}" stroke="${i === 5 ? '#475569' : '#cbd5e1'}" stroke-width="${i === 5 ? 1.5 : 1}"/>`;
+  }
+  for (let j = 1; j < divsY; j++) {
+    const y = j * pxPerDivY;
+    g += `<line x1="0" y1="${y}" x2="${W}" y2="${y}" stroke="${j === 4 ? '#475569' : '#cbd5e1'}" stroke-width="${j === 4 ? 1.5 : 1}"/>`;
+  }
+  // Senggat halus (sub-division ticks 0.2 div) pada paksi tengah X & Y
+  const midX = W / 2, midY = H / 2;
+  for (let i = 0; i <= divsX * 5; i++) {
+    if (i % 5 === 0) continue;
+    const x = (i / (divsX * 5)) * W;
+    g += `<line x1="${x}" y1="${midY - 3.5}" x2="${x}" y2="${midY + 3.5}" stroke="#475569" stroke-width="1"/>`;
+  }
+  for (let j = 0; j <= divsY * 5; j++) {
+    if (j % 5 === 0) continue;
+    const y = (j / (divsY * 5)) * H;
+    g += `<line x1="${midX - 3.5}" y1="${y}" x2="${midX + 3.5}" y2="${y}" stroke="#475569" stroke-width="1"/>`;
+  }
+  // Gelombang dengan offset H-Pos & V-Pos
+  const totalMs = tDiv * divsX;
+  const pxPerV = pxPerDivY / vDiv;
+  const ampPx = (vScope / 2) * pxPerV;
+  const yOffset = -vPos * pxPerDivY;
+  const tOffset_s = -(hPos * tDiv) / 1000;
+  let pts = [];
+  for (let x = 0; x <= W; x += 1) {
+    const t_s = ((x / W) * totalMs) / 1000 + tOffset_s;
+    const phase = ((f * t_s) % 1 + 1) % 1;
+    let yVal = 0;
+    if (wave === 'sine') yVal = Math.sin(2 * Math.PI * phase);
+    else if (wave === 'square') yVal = phase < 0.5 ? 1 : -1;
+    else yVal = phase < 0.25 ? 4 * phase : (phase < 0.75 ? 2 - 4 * phase : 4 * phase - 4);
+    const y = Math.max(2, Math.min(H - 2, midY + yOffset - yVal * ampPx));
+    pts.push(`${x},${y.toFixed(1)}`);
+  }
+  g += `<polyline points="${pts.join(' ')}" fill="none" stroke="#059669" stroke-width="2.4" stroke-linejoin="round"/>`;
+  svg.innerHTML = g;
+}
+['fgWave','fgFreq','fgFreqUnit','fgVpp','fgAtt','oscVdiv','oscTdiv','oscHPos','oscVPos'].forEach(id => { if ($(id)) $(id).oninput = updPW3; });
+if ($('oscResetPos')) $('oscResetPos').onclick = () => {
+  $('oscHPos').value = 0;
+  $('oscVPos').value = 0;
+  updPW3();
+};
+
+let acSrcOn = true;
 function updPW4() {
-  const v = +$('acSrcV').value, f = +$('acSrcF').value;
+  const v = +$('acSrcV').value;
+  const f = +$('acSrcF').value;
+  const r1 = +$('mxR1').value;
+  const r2 = +$('mxR2').value;
+  const r3 = +$('mxR3').value;
+  const c1 = +$('mxC1').value; // µF
+
   $('acSrcVLbl').innerHTML = `${v} V<sub>rms</sub>`;
   $('acSrcFLbl').textContent = `${f} Hz`;
-  const r1 = +$('mxR1').value, r2 = +$('mxR2').value, r3 = +$('mxR3').value, c1 = +$('mxC1').value;
-  $('mxR1Lbl').textContent = r1 + ' Ω'; $('mxR2Lbl').textContent = r2 + ' Ω';
-  $('mxR3Lbl').textContent = r3 + ' Ω'; $('mxC1Lbl').textContent = c1.toFixed(1) + ' µF';
-  const acOn = $('acSrcPow').dataset.on !== '0';
-  if (!acOn) {
-    $('mxOut').textContent = `AC Source: OFF | Lx = — | Rx = — | NO EXCITATION`;
-    return;
+  $('mxR1Lbl').textContent = `${r1} Ω`;
+  $('mxR2Lbl').textContent = `${r2} Ω`;
+  $('mxR3Lbl').textContent = `${r3} Ω`;
+  $('mxC1Lbl').textContent = `${c1.toFixed(1)} µF`;
+
+  const Lx_mH = r2 * r3 * (c1 * 1e-6) * 1000;
+  const Rx = (r2 * r3) / r1;
+  if ($('acSrcPow')) {
+    $('acSrcPow').textContent = acSrcOn ? 'AC Source: ON' : 'AC Source: OFF';
+    $('acSrcPow').className = acSrcOn ? 'sel' : 'danger';
   }
-  $('mxOut').textContent = `AC: ${v} Vrms @ ${f} Hz | Lx = ${(r2 * r3 * c1 * 1e-3).toFixed(1)} mH | Rx = ${((r2 * r3) / r1).toFixed(1)} Ω | NULL — BALANCED`;
+  $('mxOut').textContent = acSrcOn
+    ? `AC: ${v} Vrms @ ${f} Hz | Lx = ${Lx_mH.toFixed(1)} mH | Rx = ${Rx.toFixed(1)} Ω | NULL — BALANCED`
+    : `AC Source: OFF | Turn ON to energize Maxwell Bridge`;
 }
-$('acSrcPow').dataset.on = '1';
-$('acSrcPow').onclick = () => {
-  const isOn = $('acSrcPow').dataset.on !== '0';
-  $('acSrcPow').dataset.on = isOn ? '0' : '1';
-  $('acSrcPow').textContent = isOn ? 'AC Source: OFF' : 'AC Source: ON';
-  $('acSrcPow').className = isOn ? 'danger' : 'sel';
-  updPW4();
-};
-['acSrcV','acSrcF','mxR1','mxR2','mxR3','mxC1'].forEach(id => $(id).oninput = updPW4);
+['acSrcV', 'acSrcF', 'mxR1', 'mxR2', 'mxR3', 'mxC1'].forEach(id => { if ($(id)) $(id).oninput = updPW4; });
+if ($('acSrcPow')) $('acSrcPow').onclick = () => { acSrcOn = !acSrcOn; updPW4(); };
 
 function updPW5() {
   const P = +$('acLoadW').value, pf = +$('acPF').value, posC = $('clampPos').value;
-  $('acLoadWLbl').textContent = P + ' W';
-  $('acPFLbl').textContent = pf.toFixed(2);
+  $('acLoadWLbl').textContent = P + ' W'; $('acPFLbl').textContent = pf.toFixed(2);
   const I = posC === 'both' ? 0 : P / (230 * pf);
   const kwh = (P * 5 * 30) / 1000;
   const co2 = kwh * 0.585;
   $('pwOut').textContent = `I_clamp = ${I.toFixed(2)} A | Est. kWh/month (5h/day) = ${kwh.toFixed(1)} kWh | CO₂ Saved (Solar) = ${co2.toFixed(1)} kg`;
 }
-['acLoadW','acPF','clampPos'].forEach(id => $(id).oninput = updPW5);
+['acLoadW','acPF','clampPos'].forEach(id => { if ($(id)) $(id).oninput = updPW5; });
 
-// Lock & Start / Demo Fill
 function setLocked(v) {
   locked = v;
   ID_FIELDS.forEach(id => $(id).disabled = v);
