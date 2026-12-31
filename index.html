@@ -1364,3 +1364,49 @@ if ($('acResetWire')) $('acResetWire').onclick = () => {
   updPW5();
 };
 ['acLoadW','acPF','clampPos','acEnergySrc'].forEach(id => { if ($(id)) $(id).oninput = updPW5; });
+
+// Initialize student ID panel, lock controls & render workbench on load
+function setLocked(v) {
+  locked = v;
+  ID_FIELDS.forEach(id => { if ($(id)) $(id).disabled = v; });
+  if ($('btnLock')) {
+    $('btnLock').textContent = v ? 'Unlock' : 'Lock & Start';
+    $('btnLock').classList.toggle('locked', v);
+  }
+  if ($('idStatus')) {
+    $('idStatus').textContent = v
+      ? 'STATUS: VERIFIED & LOCKED — Ready for Practical Work submission'
+      : 'STATUS: UNVERIFIED — Fill in details for up to 2 students & select Practical Work Task';
+    $('idStatus').classList.toggle('verified', v);
+  }
+  updateSerialBar();
+}
+
+if ($('btnDemo')) {
+  $('btnDemo').onclick = () => {
+    $('fProg').value = 'DEE';
+    $('fLec1').value = 'CIK NUR HAFIZAH';
+    $('fS1Name').value = 'AHMAD BIN ALI';
+    $('fS1Reg').value = '09DEE25F1001';
+    $('fS2Name').value = 'SITI BINTI ABU';
+    $('fS2Reg').value = '09DEE25F1002';
+    updateSerialBar();
+    say('Demo student details filled.', 'ok');
+  };
+}
+
+if ($('btnLock')) {
+  $('btnLock').onclick = () => setLocked(!locked);
+}
+
+ID_FIELDS.forEach(id => {
+  if ($(id) && id !== 'fTask') $(id).addEventListener('input', updateSerialBar);
+});
+
+draw();
+updPW3();
+updPW4();
+updPW5();
+</script>
+</body>
+</html>
