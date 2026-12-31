@@ -28,22 +28,89 @@
   }
   main { max-width: 1200px; margin: 0 auto; padding: 16px; }
   header.topbar {
-    background: linear-gradient(135deg, #0f172a, #1e3a5f);
+    position: relative;
+    overflow: hidden;
+    background:
+      linear-gradient(rgba(56, 189, 248, 0.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(56, 189, 248, 0.08) 1px, transparent 1px),
+      radial-gradient(circle at 12% 50%, rgba(14, 165, 233, 0.22), transparent 42%),
+      radial-gradient(circle at 85% 20%, rgba(245, 158, 11, 0.14), transparent 40%),
+      linear-gradient(135deg, #071324 0%, #0b1f3a 55%, #071324 100%);
+    background-size: 26px 26px, 26px 26px, 100% 100%, 100% 100%, 100% 100%;
     color: #fff;
-    border-radius: 14px;
-    padding: 16px 20px;
+    border-radius: 16px;
+    padding: 18px 24px;
     margin-bottom: 14px;
-    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.12);
+    box-shadow: 0 8px 24px rgba(2, 6, 23, 0.32), inset 0 1px 0 rgba(125, 211, 252, 0.2);
+    border: 1px solid #1e3a5f;
     border-bottom: 4px solid #dc2626;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+    text-align: center;
   }
-  header.topbar .course {
+  .brand-emblem {
+    flex-shrink: 0;
+    width: 82px;
+    height: 82px;
+    filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.4));
+  }
+  .brand-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+  }
+  header.topbar h1 {
+    font-size: 38px;
+    line-height: 1.05;
+    margin: 0;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0;
+  }
+  .title-circuit {
+    background: linear-gradient(180deg, #bae6fd 0%, #38bdf8 48%, #0284c7 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 2px 6px rgba(14, 165, 233, 0.45));
+  }
+  .title-ukur {
+    background: linear-gradient(180deg, #fef08a 0%, #facc15 48%, #b45309 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 2px 6px rgba(245, 158, 11, 0.45));
+  }
+  .brand-subtitle {
     font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.06em;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    color: #e2e8f0;
+    margin-top: 6px;
     text-transform: uppercase;
-    color: #fca5a5;
   }
-  header.topbar h1 { font-size: 20px; margin: 4px 0 0; font-weight: 800; }
+  .brand-inst {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: #93c5fd;
+    margin-top: 2px;
+    text-transform: uppercase;
+  }
+  @media (max-width: 600px) {
+    header.topbar { padding: 14px 16px; gap: 14px; flex-wrap: wrap; }
+    .brand-emblem { width: 62px; height: 62px; }
+    header.topbar h1 { font-size: 28px; }
+    .brand-subtitle { font-size: 10px; letter-spacing: 0.08em; }
+  }
   section.card {
     background: var(--card);
     border: 1px solid var(--line);
@@ -218,19 +285,139 @@
     padding: 12px 14px;
     margin-top: 10px;
   }
-  /* PW3: show Function Generator + Oscilloscope only */
-  section.card:has(> #panelPW3:not(.hidden)) > :not(#panelPW3) { display: none !important; }
-  #panelPW3 { margin-top: 0; }
+  /* PW3 & PW5: tunjuk panel sendiri sahaja */
+  section.card:has(> #panelPW3:not(.hidden)) > :not(#panelPW3),
+  section.card:has(> #panelPW5:not(.hidden)) > :not(#panelPW5) { display: none !important; }
+  #panelPW3, #panelPW5 { margin-top: 0; }
   .hidden { display: none !important; }
-  /* ... existing code ... -->
+  .kpi {
+    display: inline-block;
+    background: #e0f2fe;
+    color: #0f172a;
+    border: 1px solid #7dd3fc;
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12.5px;
+    font-weight: 800;
+  }
+  @page {
+    size: A4 portrait;
+    margin: 10mm;
+  }
+  @media print {
+    body {
+      background: #ffffff;
+      color: #000000;
+    }
+    main {
+      max-width: none;
+      margin: 0;
+      padding: 0;
+    }
+    .no-print,
+    button,
+    input[type="file"] {
+      display: none !important;
+    }
+    header.topbar,
+    section.card,
+    .sim-panel {
+      box-shadow: none !important;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    header.topbar {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+      margin-bottom: 10px;
+      padding: 12px 18px;
+    }
+    section.card {
+      border: 1px solid #cbd5e1;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+    .scroll {
+      overflow: visible !important;
+    }
+    #bench,
+    #oscSvg,
+    #acBenchSvg {
+      min-width: 0 !important;
+      width: 100% !important;
+      height: auto !important;
+    }
+  }
 </style>
 </head>
 <body>
 <main>
 
   <header class="topbar">
-    <div class="course">JABATAN KEJURUTERAAN ELEKTRIK (JKE) • Politeknik Ibrahim Sultan (PIS)</div>
-    <h1>CircuitUkur PIS — Virtual Electrical Measurement Trainer</h1>
+    <svg class="brand-emblem" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="CircuitUkur Emblem">
+      <defs>
+        <filter id="neonGlow" x="-30%" y="-30%" width="160%" height="160%">
+          <feGaussianBlur stdDeviation="2.2" result="blur"/>
+          <feMerge>
+            <feMergeNode in="blur"/>
+            <feMergeNode in="SourceGraphic"/>
+          </feMerge>
+        </filter>
+        <linearGradient id="needleGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#e2e8f0"/>
+          <stop offset="100%" stop-color="#ffffff"/>
+        </linearGradient>
+      </defs>
+      <g filter="url(#neonGlow)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <!-- Outer segmented circuit arcs -->
+        <path d="M22,60 A38,38 0 0,1 35,31" stroke="#38bdf8" stroke-width="3.2"/>
+        <path d="M40,26 A38,38 0 0,1 58,22" stroke="#ef4444" stroke-width="3.2"/>
+        <path d="M64,22 A38,38 0 0,1 83,29" stroke="#38bdf8" stroke-width="3.2"/>
+        <path d="M90,37 A38,38 0 0,1 98,55" stroke="#ef4444" stroke-width="3.2"/>
+        <path d="M95,72 A38,38 0 0,1 84,88" stroke="#facc15" stroke-width="3.2"/>
+        <path d="M77,94 A38,38 0 0,1 62,98" stroke="#ef4444" stroke-width="3.2"/>
+        <path d="M56,98 A38,38 0 0,1 36,90" stroke="#38bdf8" stroke-width="3.2"/>
+        <path d="M29,82 A38,38 0 0,1 22,65" stroke="#38bdf8" stroke-width="3.2"/>
+
+        <!-- Diagonal & cardinal circuit traces with terminal pads -->
+        <line x1="22" y1="60" x2="11" y2="60" stroke="#38bdf8" stroke-width="2.5"/>
+        <circle cx="8" cy="60" r="3" stroke="#38bdf8" stroke-width="2"/>
+        <line x1="34" y1="34" x2="24" y2="24" stroke="#facc15" stroke-width="2.5"/>
+        <circle cx="21" cy="21" r="3" stroke="#facc15" stroke-width="2"/>
+        <line x1="86" y1="34" x2="96" y2="24" stroke="#facc15" stroke-width="2.5"/>
+        <circle cx="99" cy="21" r="3" stroke="#facc15" stroke-width="2"/>
+        <line x1="34" y1="86" x2="24" y2="96" stroke="#facc15" stroke-width="2.5"/>
+        <circle cx="21" cy="99" r="3" stroke="#facc15" stroke-width="2"/>
+        <line x1="84" y1="84" x2="95" y2="95" stroke="#facc15" stroke-width="2.5"/>
+        <circle cx="98" cy="98" r="3" stroke="#facc15" stroke-width="2"/>
+
+        <!-- Gauge scale ticks -->
+        <line x1="36" y1="60" x2="41" y2="60" stroke="#f8fafc" stroke-width="2"/>
+        <line x1="39" y1="47" x2="44" y2="50" stroke="#facc15" stroke-width="1.8"/>
+        <line x1="48" y1="39" x2="50" y2="44" stroke="#facc15" stroke-width="1.8"/>
+        <line x1="60" y1="36" x2="60" y2="41" stroke="#f8fafc" stroke-width="2"/>
+        <line x1="72" y1="39" x2="70" y2="44" stroke="#ef4444" stroke-width="1.8"/>
+        <line x1="80" y1="47" x2="76" y2="50" stroke="#ef4444" stroke-width="1.8"/>
+
+        <!-- Inner gold cradle arc -->
+        <path d="M47,68 A16,16 0 0,0 74,64" stroke="#facc15" stroke-width="2.8"/>
+
+        <!-- Live AC waveform on the right -->
+        <path d="M72,60 L77,60 L81,49 L86,71 L91,60 L102,60" stroke="#e2e8f0" stroke-width="2.4"/>
+        <circle cx="105" cy="60" r="3" stroke="#f8fafc" stroke-width="2"/>
+
+        <!-- Gauge needle & pivot -->
+        <polygon points="56,63 63,56 84,36" fill="url(#needleGrad)" stroke="#cbd5e1" stroke-width="1"/>
+        <circle cx="60" cy="60" r="7.5" fill="#0b1f3a" stroke="#f8fafc" stroke-width="2.6"/>
+        <circle cx="60" cy="60" r="3" fill="#e2e8f0"/>
+      </g>
+    </svg>
+    <div class="brand-text">
+      <h1><span class="title-circuit">Circuit</span><span class="title-ukur">Ukur</span></h1>
+      <div class="brand-subtitle">Virtual Electrical Measurement Trainer</div>
+      <div class="brand-inst">Politeknik Ibrahim Sultan (PIS)</div>
+    </div>
   </header>
 
   <!-- STUDENT & GROUP IDENTIFICATION PANEL -->
@@ -542,9 +729,12 @@ $('btnPrint').onclick = () => {
 
 $('btnPng').onclick = () => {
   const asPdf = wantPdf; wantPdf = false;
-  const pw3 = $('fTask').value === 'PW3';
-  const svg = $(pw3 ? 'oscSvg' : 'bench');
-  const h = pw3 ? 674 : 1240;
+  const t = $('fTask').value;
+  const [svgId, h, outId, title] =
+    t === 'PW3' ? ['oscSvg', 674, 'oscOut', 'DIGITAL OSCILLOSCOPE (CH1)'] :
+    t === 'PW5' ? ['acBenchSvg', 557, 'pwOut', 'AC POWER BENCH'] :
+                  ['bench', 1240, null, 'VIRTUAL WORKBENCH'];
+  const svg = $(svgId);
   const serializer = new XMLSerializer();
   let source = serializer.serializeToString(svg);
   if (!source.includes('xmlns="http://www.w3.org/2000/svg"')) {
@@ -561,7 +751,7 @@ $('btnPng').onclick = () => {
     try {
       const canvas = document.createElement('canvas');
       canvas.width = 1960;
-      canvas.height = 465 + h + (pw3 ? 60 : 5);
+      canvas.height = 465 + h + (outId ? 60 : 5);
       const ctx = canvas.getContext('2d');
       if (!ctx) throw new Error('Canvas is not available');
       ctx.fillStyle = '#ffffff';
@@ -580,7 +770,7 @@ $('btnPng').onclick = () => {
       ctx.fillText('STUDENT & GROUP IDENTIFICATION', 48, 158);
       ctx.fillStyle = '#0f172a';
       ctx.font = 'bold 18px monospace';
-      ctx.fillText($('serialText').textContent + '  [' + $('circuitBadge').textContent + ']', 48, 186);
+      ctx.fillText($('serialText').textContent + (outId ? '' : '  [' + $('circuitBadge').textContent + ']'), 48, 186);
       const fields = [
         ['Programme', 'fProg'], ['Lecturer 1', 'fLec1'], ['Lecturer 2', 'fLec2'],
         ['Student 1', 'fS1Name'], ['Student 1 Reg. No.', 'fS1Reg'],
@@ -597,12 +787,12 @@ $('btnPng').onclick = () => {
         ctx.fillText(value.length > 58 ? value.slice(0, 55) + '...' : value, x, y + 24);
       });
       ctx.fillStyle = '#1e3a5f'; ctx.font = 'bold 25px Arial';
-      ctx.fillText(pw3 ? 'DIGITAL OSCILLOSCOPE (CH1)' : 'VIRTUAL WORKBENCH', 48, 445);
+      ctx.fillText(title, 48, 445);
       ctx.drawImage(img, 0, 0, 1960, h, 0, 465, 1960, h);
-      if (pw3) {
-        ctx.font = 'bold 22px monospace';
+      if (outId) {
+        ctx.font = 'bold 18px monospace';
         ctx.fillStyle = '#0f172a';
-        ctx.fillText($('oscOut').textContent, 48, 465 + h + 38);
+        ctx.fillText($(outId).textContent, 48, 465 + h + 38);
       }
 
       const task = $('fTask').value;
@@ -1253,9 +1443,9 @@ let acWires = [
 const AC_TERMS = {
   acL:   { x: 145, y: 125, c: '#dc2626', lbl: 'L' },
   acN:   { x: 145, y: 175, c: '#1e293b', lbl: 'N' },
-  wmIn:  { x: 345, y: 115, c: '#dc2626', lbl: 'I_IN' },
-  wmOut: { x: 515, y: 115, c: '#dc2626', lbl: 'I_OUT' },
-  wmN:   { x: 430, y: 185, c: '#1e293b', lbl: 'V_COM' },
+  wmIn:  { x: 345, y: 130, c: '#dc2626', lbl: 'I_IN' },
+  wmOut: { x: 515, y: 130, c: '#dc2626', lbl: 'I_OUT' },
+  wmN:   { x: 430, y: 192, c: '#1e293b', lbl: 'V_COM' },
   ldL:   { x: 715, y: 125, c: '#dc2626', lbl: 'LOAD L' },
   ldN:   { x: 715, y: 175, c: '#1e293b', lbl: 'LOAD N' }
 };
@@ -1297,10 +1487,10 @@ function drawACBench(P, pf, srcType) {
 
   // 2. Digital Wattmeter / kWh Meter Box
   s += `<rect x="315" y="25" width="230" height="195" rx="12" fill="#f8fafc" stroke="#475569" stroke-width="2"/>`;
-  s += `<text x="430" y="48" text-anchor="middle" style="font-size:11px;font-weight:800;fill:#0369a1">WATTMETER &amp; kWh METER</text>`;
-  s += `<rect x="335" y="56" width="190" height="42" rx="6" fill="#0f172a" stroke="#334155"/>`;
-  s += `<text x="430" y="75" text-anchor="middle" style="font-size:15px;font-weight:800;fill:#facc15;font-family:monospace">${activeW.toFixed(0)} W  |  PF ${pf.toFixed(2)}</text>`;
-  s += `<text x="430" y="92" text-anchor="middle" style="font-size:11px;font-weight:700;fill:#4ade80;font-family:monospace">${kwhMonth.toFixed(1)} kWh/mo</text>`;
+  s += `<text x="430" y="45" text-anchor="middle" style="font-size:11px;font-weight:800;fill:#0369a1">WATTMETER &amp; kWh METER</text>`;
+  s += `<rect x="335" y="53" width="190" height="38" rx="6" fill="#0f172a" stroke="#334155"/>`;
+  s += `<text x="430" y="70" text-anchor="middle" style="font-size:14.5px;font-weight:800;fill:#facc15;font-family:monospace">${activeW.toFixed(0)} W  |  PF ${pf.toFixed(2)}</text>`;
+  s += `<text x="430" y="85" text-anchor="middle" style="font-size:10.5px;font-weight:700;fill:#4ade80;font-family:monospace">${kwhMonth.toFixed(1)} kWh/mo</text>`;
 
   // 3. AC Load Box
   s += `<rect x="685" y="30" width="165" height="185" rx="12" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>`;
@@ -1318,9 +1508,9 @@ function drawACBench(P, pf, srcType) {
 
   // Clamp Meter Jaw Icon on Selected Conductor
   const clampPosMap = {
-    live:    { x: 615, y: 112, lbl: 'CLAMP: LIVE (L)' },
-    neutral: { x: 615, y: 184, lbl: 'CLAMP: NEUTRAL (N)' },
-    both:    { x: 615, y: 148, lbl: 'CLAMP: L + N (BOTH)' }
+    live:    { x: 615, y: 124, lbl: 'CLAMP: LIVE (L)' },
+    neutral: { x: 615, y: 186, lbl: 'CLAMP: NEUTRAL (N)' },
+    both:    { x: 615, y: 155, lbl: 'CLAMP: L + N (BOTH)' }
   };
   const cp = clampPosMap[acClampTarget];
   s += `<g id="clampCycleBtn" style="cursor:pointer">
