@@ -972,8 +972,14 @@ function draw() {
     if (ang > 90 || ang < -90) ang += 180;
     const isPot = p.k === 'POT';
     s += `<g class="t" data-x="${i}"><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#64748b" stroke-width="3"/><g transform="translate(${mx},${my}) rotate(${ang})">${isPot
-      ? `<rect x="-24" y="-12" width="48" height="24" rx="5" fill="#0284c7" stroke="#0c4a6e" stroke-width="1.5"/><text x="0" y="-15" style="font-size:9px;font-weight:800;fill:#0c4a6e">Rx ${(+$('potVal').value/1000).toFixed(1)}k</text>`
-      : `<rect x="-24" y="-9" width="48" height="18" rx="5" fill="#e8d3a8" stroke="#92400e"/><text x="0" y="-12" style="font-size:9px;font-weight:800;fill:#0f172a">R${i + 1} ${p.k}Ω</text>`
+      ? `<rect x="-24" y="-12" width="48" height="24" rx="5" fill="#0284c7" stroke="#0c4a6e" stroke-width="1.5"/>
+         <circle cx="0" cy="0" r="8" fill="#e0f2fe" stroke="#0369a1"/>
+         <line x1="0" y1="0" x2="0" y2="-6" stroke="#dc2626" stroke-width="2"/>
+         <text x="0" y="-15" style="font-size:9px;font-weight:800;fill:#0c4a6e">Rx ${(+$('potVal').value/1000).toFixed(1)}k</text>`
+      : `<rect x="-24" y="-9" width="48" height="18" rx="5" fill="#e8d3a8" stroke="#92400e"/>
+         ${RS[p.k][1].map((c, j) => `<rect x="${-15 + j * 8}" y="-9" width="4" height="18" fill="${c}"/>`).join('')}
+         <rect x="13" y="-9" width="4" height="18" fill="#c9a227"/>
+         <text x="0" y="-12" style="font-size:9px;font-weight:800;fill:#0f172a">R${i + 1} ${p.k}Ω</text>`
     }</g></g>`;
   });
 
