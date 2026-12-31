@@ -459,12 +459,12 @@ function updateSerialBar() {
 }
 
 function syncTermPos() {
-  pos['p+'] = [instX.psu - 45, 210];  pos['p-'] = [instX.psu + 45, 210];
-  pos['V+'] = [instX.vm  - 60, 224];  pos['V-'] = [instX.vm  + 60, 224];
-  pos['A+'] = [instX.am  - 60, 224];  pos['A-'] = [instX.am  + 60, 224];
-  pos['G+'] = [instX.galv - 55, 224]; pos['G-'] = [instX.galv + 55, 224];
-  pos['M+'] = [instX.amm - 74, 220];  pos['M-'] = [instX.amm + 74, 220];
-  pos['D+'] = [instX.dmm - 60, 224];  pos['D-'] = [instX.dmm + 60, 224];
+  pos['p+'] = [instX.psu - 45, 208];  pos['p-'] = [instX.psu + 45, 208];
+  pos['V+'] = [instX.vm  - 60, 218];  pos['V-'] = [instX.vm  + 60, 218];
+  pos['A+'] = [instX.am  - 60, 218];  pos['A-'] = [instX.am  + 60, 218];
+  pos['G+'] = [instX.galv - 55, 218]; pos['G-'] = [instX.galv + 55, 218];
+  pos['M+'] = [instX.amm - 74, 218];  pos['M-'] = [instX.amm + 74, 218];
+  pos['D+'] = [instX.dmm - 60, 218];  pos['D-'] = [instX.dmm + 60, 218];
 }
 syncTermPos();
 
@@ -759,7 +759,7 @@ function termSVG(id, lbl) {
   const isPos = id[1] === '+';
   return `<g class="t" data-n="${id}">
     <circle cx="${x}" cy="${y}" r="11" fill="${isPos ? '#dc2626' : '#0f172a'}" stroke="${first === id ? '#f59e0b' : '#ffffff'}" stroke-width="3"/>
-    <text x="${x}" y="${y + 24}" style="font-size:10.5px;font-weight:800;fill:#fff">${lbl}</text>
+    <text x="${x}" y="${y + 23}" style="font-size:11px;font-weight:800;fill:#fff">${lbl}</text>
   </g>`;
 }
 
@@ -768,8 +768,8 @@ function drawWideMeter(cx, key, title, unit) {
   const is10 = rng === 10;
   const f = Math.max(-0.08, Math.min(1.08, val[key] / rng + (+$('z' + key).value) / 100));
   const P = (a, r) => [cx + r * Math.sin(a * Math.PI / 180), 178 - r * Math.cos(a * Math.PI / 180)];
-  let s = `<rect x="${cx - 115}" y="18" width="230" height="226" rx="12" fill="#0f172a" stroke="#334155" stroke-width="2"/>`;
-  s += `<rect x="${cx - 105}" y="28" width="210" height="158" rx="6" fill="#fefdf8"/>`;
+  let s = `<rect x="${cx - 115}" y="14" width="230" height="242" rx="12" fill="#0f172a" stroke="#334155" stroke-width="2"/>`;
+  s += `<rect x="${cx - 105}" y="24" width="210" height="160" rx="6" fill="#fefdf8"/>`;
   const m1 = P(-40, 86), m2 = P(40, 86);
   s += `<path d="M${m1[0]},${m1[1]} A86,86 0 0,1 ${m2[0]},${m2[1]}" fill="none" stroke="#94a3b8" stroke-width="6" opacity="0.5"/>`;
   for (let i = 0; i <= 30; i++) {
@@ -804,8 +804,8 @@ function drawGalv(cx) {
   const ua = Math.max(-50, Math.min(50, val.G));
   const f = (ua + 50) / 100;
   const P = (a, r) => [cx + r * Math.sin(a * Math.PI / 180), 178 - r * Math.cos(a * Math.PI / 180)];
-  let s = `<rect x="${cx - 102}" y="18" width="204" height="226" rx="12" fill="#0f172a" stroke="#334155" stroke-width="2"/>`;
-  s += `<rect x="${cx - 92}" y="28" width="184" height="158" rx="6" fill="#fefdf8"/>`;
+  let s = `<rect x="${cx - 102}" y="14" width="204" height="242" rx="12" fill="#0f172a" stroke="#334155" stroke-width="2"/>`;
+  s += `<rect x="${cx - 92}" y="24" width="184" height="160" rx="6" fill="#fefdf8"/>`;
   for (let i = -50; i <= 50; i += 10) {
     const a = (i / 50) * 44;
     const p = P(a, 102), q = P(a, i === 0 ? 86 : 92);
@@ -866,7 +866,7 @@ function drawAMM(cx) {
     'Ω ×1': 160, 'Ω ×10': 142, 'Ω ×100': 124, 'Ω ×1k': 106
   };
   const kAng = knobAngles[mode] ?? -68;
-  let s = `<rect x="${cx - 115}" y="12" width="230" height="236" rx="14" fill="#18181b" stroke="#09090b" stroke-width="2.5"/>`;
+  let s = `<rect x="${cx - 115}" y="12" width="230" height="244" rx="14" fill="#18181b" stroke="#09090b" stroke-width="2.5"/>`;
   s += `<rect x="${cx - 103}" y="20" width="206" height="104" rx="6" fill="#fefdf8" stroke="#3f3f46" stroke-width="1.5"/>`;
   const o1 = P(-46, 94), o2 = P(46, 94);
   s += `<path d="M${o1[0]},${o1[1]} A94,94 0 0,1 ${o2[0]},${o2[1]}" fill="none" stroke="#15803d" stroke-width="1.6"/>`;
@@ -909,8 +909,8 @@ function drawAMM(cx) {
 function drawDMM(cx) {
   const mode = $('dmmMode').value;
   const disp = isFinite(val.DMM) ? val.DMM.toFixed(2) : 'OL';
-  let s = `<rect x="${cx - 100}" y="14" width="200" height="232" rx="16" fill="#dc2626" stroke="#7f1d1d" stroke-width="3"/>`;
-  s += `<rect x="${cx - 88}" y="24" width="176" height="212" rx="10" fill="#1e293b"/>`;
+  let s = `<rect x="${cx - 100}" y="14" width="200" height="242" rx="16" fill="#dc2626" stroke="#7f1d1d" stroke-width="3"/>`;
+  s += `<rect x="${cx - 88}" y="24" width="176" height="222" rx="10" fill="#1e293b"/>`;
   s += `<text x="${cx}" y="40" style="font-size:10px;font-weight:800;fill:#f8fafc">UNI-T UT33D+</text>`;
   s += `<rect x="${cx - 76}" y="48" width="152" height="48" rx="4" fill="#a3b18a" stroke="#334155" stroke-width="2"/>`;
   s += `<text x="${cx}" y="82" style="font-size:24px;font-weight:800;font-family:ui-monospace,monospace;fill:#0f172a">${disp}</text>`;
@@ -956,7 +956,7 @@ function draw() {
   let s = '';
   if (have.psu) {
     const px = instX.psu;
-    s += `<g class="inst" data-inst="psu"><rect x="${px - 95}" y="14" width="190" height="232" rx="12" fill="#0f172a" stroke="#334155" stroke-width="2"/><rect x="${px - 79}" y="40" width="158" height="58" rx="6" fill="#090d16"/><text x="${px}" y="80" style="fill:#ff4d4d;font-size:28px;font-weight:800;font-family:ui-monospace,monospace">${(+$('vs').value).toFixed(1)} V</text><text x="${px}" y="126" style="fill:#e2e8f0;font-size:12px;font-weight:700">DC Supply: <tspan fill="${on ? '#4ade80' : '#f87171'}">${on ? 'ON' : 'OFF'}</tspan></text>${termSVG('p+', '+')}${termSVG('p-', '−')}</g>`;
+    s += `<g class="inst" data-inst="psu"><rect x="${px - 95}" y="14" width="190" height="242" rx="12" fill="#0f172a" stroke="#334155" stroke-width="2"/><rect x="${px - 79}" y="40" width="158" height="58" rx="6" fill="#090d16"/><text x="${px}" y="80" style="fill:#ff4d4d;font-size:28px;font-weight:800;font-family:ui-monospace,monospace">${(+$('vs').value).toFixed(1)} V</text><text x="${px}" y="126" style="fill:#e2e8f0;font-size:12px;font-weight:700">DC Supply: <tspan fill="${on ? '#4ade80' : '#f87171'}">${on ? 'ON' : 'OFF'}</tspan></text>${termSVG('p+', '+')}${termSVG('p-', '−')}</g>`;
   }
   if (have.vm) s += `<g class="inst" data-inst="vm">` + drawWideMeter(instX.vm, 'V', 'Voltmeter', 'V') + termSVG('V+', '+') + termSVG('V-', '−') + `</g>`;
   if (have.amm) s += `<g class="inst" data-inst="amm">` + drawAMM(instX.amm) + termSVG('M+', '+') + termSVG('M-', '−') + `</g>`;
