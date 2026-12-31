@@ -1040,11 +1040,32 @@ function draw() {
     let ang = Math.atan2(y2 - y1, x2 - x1) * 180 / Math.PI;
     if (ang > 90 || ang < -90) ang += 180;
     const isPot = p.k === 'POT';
-    s += `<g class="t" data-x="${i}"><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#64748b" stroke-width="3"/><g transform="translate(${mx},${my}) rotate(${ang})">${isPot
-      ? `<rect x="-24" y="-12" width="48" height="24" rx="5" fill="#0284c7" stroke="#0c4a6e" stroke-width="1.5"/>
-         <circle cx="0" cy="0" r="8" fill="#e0f2fe" stroke="#0369a1"/>
-         <line x1="0" y1="0" x2="0" y2="-6" stroke="#dc2626" stroke-width="2"/>
-         <text x="0" y="-15" style="font-size:9px;font-weight:800;fill:#0c4a6e">Rx ${(+$('potVal').value/1000).toFixed(1)}k</text>`
+    const drawX = isPot ? Math.min(x1, x2) + BB_DX : mx;
+    const drawY = isPot ? y1 : my;
+    const drawAng = isPot ? 0 : ang;
+    s += `<g class="t" data-x="${i}">${isPot ? '' : `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#64748b" stroke-width="3"/>`}<g transform="translate(${drawX},${drawY}) rotate(${drawAng})">${isPot
+      ? (() => {
+          const pv = +$('potVal').value;
+          const pAng = -135 + ((pv - 100) / 9900) * 270;
+          return `<line x1="-28" y1="-12" x2="-28" y2="0" stroke="#9ca3af" stroke-width="3.2" stroke-linecap="round"/>
+                  <line x1="0" y1="-12" x2="0" y2="0" stroke="#9ca3af" stroke-width="3.2" stroke-linecap="round"/>
+                  <line x1="28" y1="-12" x2="28" y2="0" stroke="#9ca3af" stroke-width="3.2" stroke-linecap="round"/>
+                  <circle cx="-28" cy="0" r="2.2" fill="#475569"/>
+                  <circle cx="0" cy="0" r="2.2" fill="#475569"/>
+                  <circle cx="28" cy="0" r="2.2" fill="#475569"/>
+                  <rect x="-32" y="-17" width="64" height="8" rx="1.5" fill="#92400e" stroke="#451a03" stroke-width="1"/>
+                  <circle cx="-28" cy="-13" r="1.4" fill="#d1d5db"/>
+                  <circle cx="0" cy="-13" r="1.4" fill="#d1d5db"/>
+                  <circle cx="28" cy="-13" r="1.4" fill="#d1d5db"/>
+                  <circle cx="0" cy="-29" r="14" fill="#d1d5db" stroke="#6b7280" stroke-width="1.5"/>
+                  <circle cx="0" cy="-29" r="8" fill="#9ca3af" stroke="#4b5563" stroke-width="1.2"/>
+                  <g transform="translate(0,-29) rotate(${pAng})">
+                    <circle cx="0" cy="0" r="5.2" fill="#e5e7eb" stroke="#6b7280" stroke-width="1"/>
+                    <line x1="0" y1="0" x2="0" y2="-5" stroke="#dc2626" stroke-width="1.8" stroke-linecap="round"/>
+                  </g>
+                  <rect x="-26" y="7" width="52" height="14" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="1"/>
+                  <text x="0" y="17" style="font-size:8.5px;font-weight:800;fill:#78350f">Rx ${(pv/1000).toFixed(1)}kΩ</text>`;
+        })()
       : `<rect x="-24" y="-9" width="48" height="18" rx="5" fill="#e8d3a8" stroke="#92400e"/>
          ${RS[p.k][1].map((c, j) => `<rect x="${-15 + j * 8}" y="-9" width="4" height="18" fill="${c}"/>`).join('')}
          <rect x="13" y="-9" width="4" height="18" fill="#c9a227"/>
