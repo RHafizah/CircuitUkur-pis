@@ -245,7 +245,7 @@
       <label class="pot-box">Pot Rx (0.1–10kΩ) <input id="potVal" type="range" min="100" max="10000" step="100" value="4700"> <strong id="potLbl">4.7 kΩ</strong></label>
     </div>
 
-    <div class="scroll"><svg id="bench" viewBox="0 0 980 620"></svg></div>
+    <div class="scroll"><svg id="bench" viewBox="0 0 980 650"></svg></div>
     <p id="msg">Click a terminal or breadboard hole to connect wires. Drag instruments horizontally to reposition them.</p>
 
     <div id="panelPW3" class="sim-panel hidden">
@@ -471,7 +471,7 @@ $('btnPng').onclick = () => {
   const t = $('fTask').value;
   const [svgId, h, outId, title] =
     t === 'PW3' ? ['oscSvg', 674, 'oscOut', 'DIGITAL OSCILLOSCOPE (CH1)'] :
-                  ['bench', 1240, null, 'VIRTUAL WORKBENCH'];
+                  ['bench', 1300, null, 'VIRTUAL WORKBENCH'];
   const svg = $(svgId);
   const serializer = new XMLSerializer();
   let source = serializer.serializeToString(svg);
@@ -709,33 +709,42 @@ function termSVG(id, lbl) {
 
 function drawWideMeter(cx, key, title, unit) {
   const rng = +$('r' + key).value;
+  const is10 = rng === 10;
   const f = Math.max(-0.08, Math.min(1.08, val[key] / rng + (+$('z' + key).value) / 100));
   const P = (a, r) => [cx + r * Math.sin(a * Math.PI / 180), 178 - r * Math.cos(a * Math.PI / 180)];
   let s = `<rect x="${cx - 110}" y="14" width="220" height="242" rx="12" fill="#0f172a" stroke="#334155" stroke-width="2"/>`;
   s += `<rect x="${cx - 100}" y="24" width="200" height="160" rx="6" fill="#fefdf8"/>`;
+  const m1 = P(-40, 86), m2 = P(40, 86);
+  s += `<path d="M${m1[0]},${m1[1]} A86,86 0 0,1 ${m2[0]},${m2[1]}" fill="none" stroke="#94a3b8" stroke-width="6" opacity="0.5"/>`;
   for (let i = 0; i <= 30; i++) {
     const a = -46 + i * 92 / 30, isMaj = i % 5 === 0;
     const p = P(a, 108), q = P(a, isMaj ? 95 : 102);
-    s += `<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="#0f172a" stroke-width="${isMaj ? 1.8 : 0.9}"/>`;
-    if (isMaj) { const t = P(a, 118); s += `<text x="${t[0]}" y="${t[1] + 3}" style="font-size:9px;font-weight:700;fill:#0f172a">${i}</text>`; }
+    s += `<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="${is10 ? '#94a3b8' : '#0f172a'}" stroke-width="${isMaj ? 1.8 : 0.9}"/>`;
+    if (isMaj) { const t = P(a, 118); s += `<text x="${t[0]}" y="${t[1] + 3}" style="font-size:9px;font-weight:700;fill:${is10 ? '#94a3b8' : '#0f172a'}">${i}</text>`; }
+  }
+  for (let i = 0; i <= 50; i++) {
+    const a = -46 + i * 92 / 50, isMaj = i % 10 === 0;
+    const p = P(a, 78), q = P(a, isMaj ? 68 : 73);
+    s += `<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="${is10 ? '#1d4ed8' : '#93c5fd'}" stroke-width="${isMaj ? 1.5 : 0.7}"/>`;
+    if (isMaj) { const t = P(a, 58); s += `<text x="${t[0]}" y="${t[1] + 3}" style="font-size:8.5px;font-weight:800;fill:${is10 ? '#1d4ed8' : '#93c5fd'}">${i / 5}</text>`; }
   }
   const e = P(-46 + f * 92, 105);
   s += `<text x="${cx}" y="148" style="font-size:13px;font-weight:800;fill:#0f172a">${unit}</text>`;
-  s += `<text x="${cx}" y="168" style="font-size:9.5px;font-weight:700;fill:#334155">${title}, 0–${rng} ${unit}</text>`;
+  s += `<text x="${cx}" y="168" style="font-size:9.5px;font-weight:700;fill:${is10 ? '#1d4ed8' : '#334155'}">${title}, 0–${rng} ${unit} (Read ${is10 ? '0–10' : '0–30'})</text>`;
   s += `<line x1="${cx}" y1="178" x2="${e[0]}" y2="${e[1]}" stroke="#dc2626" stroke-width="2.2"/>`;
   s += `<circle cx="${cx}" cy="178" r="6" fill="#334155"/>`;
   return s;
 }
 function drawACMeter(cx, title, unit, valNum, maxRng) {
-  let s = `<rect x="${cx - 96}" y="14" width="192" height="242" rx="12" fill="#0f172a" stroke="#0284c7" stroke-width="2.2"/>`;
+  let s = `<rect x="${cx - 96}" y="14" width="192" height="242" rx="12" fill="#e2e8f0" stroke="#0284c7" stroke-width="2.2"/>`;
   s += `<rect x="${cx - 82}" y="26" width="164" height="64" rx="6" fill="#020617" stroke="#38bdf8" stroke-width="1.5"/>`;
   s += `<text x="${cx}" y="58" style="font-size:21px;font-weight:800;fill:#38bdf8;font-family:monospace">${valNum.toFixed(2)} ${unit}</text>`;
   s += `<text x="${cx}" y="79" style="font-size:9px;font-weight:800;fill:#fde68a">${title} (TRUE RMS ~)</text>`;
   const pct = Math.max(0, Math.min(1, valNum / maxRng));
-  s += `<rect x="${cx - 72}" y="112" width="144" height="12" rx="6" fill="#1e293b" stroke="#475569"/>`;
-  s += `<rect x="${cx - 72}" y="112" width="${(144 * pct).toFixed(1)}" height="12" rx="6" fill="#38bdf8"/>`;
-  s += `<text x="${cx}" y="148" style="font-size:9px;font-weight:700;fill:#cbd5e1">0 — ${maxRng} ${unit} Auto-Range</text>`;
-  s += `<text x="${cx}" y="166" style="font-size:8.5px;font-weight:700;fill:#94a3b8">${unit.startsWith('V') ? 'Connect parallel to AC load' : 'Connect series in AC loop'}</text>`;
+  s += `<rect x="${cx - 72}" y="112" width="144" height="12" rx="6" fill="#cbd5e1" stroke="#64748b"/>`;
+  s += `<rect x="${cx - 72}" y="112" width="${(144 * pct).toFixed(1)}" height="12" rx="6" fill="#0284c7"/>`;
+  s += `<text x="${cx}" y="148" style="font-size:9px;font-weight:800;fill:#0f172a">0 — ${maxRng} ${unit} Auto-Range</text>`;
+  s += `<text x="${cx}" y="166" style="font-size:8.5px;font-weight:700;fill:#334155">${unit.startsWith('V') ? 'Connect parallel to AC load' : 'Connect series in AC loop'}</text>`;
   return s;
 }
 
@@ -743,19 +752,37 @@ function drawWattmeter(cx) {
   const wVal = isFinite(val.W) ? val.W : 0;
   const isMilli = Math.abs(wVal) < 1;
   const disp = isMilli ? `${(wVal * 1000).toFixed(1)} mW` : `${wVal.toFixed(3)} W`;
-  let s = `<rect x="${cx - 98}" y="14" width="196" height="242" rx="12" fill="#0f172a" stroke="#f59e0b" stroke-width="2.2"/>`;
+  let s = `<rect x="${cx - 98}" y="14" width="196" height="242" rx="12" fill="#e2e8f0" stroke="#d97706" stroke-width="2.2"/>`;
   s += `<rect x="${cx - 84}" y="26" width="168" height="64" rx="6" fill="#020617" stroke="#facc15" stroke-width="1.5"/>`;
   s += `<text x="${cx}" y="58" style="font-size:20px;font-weight:800;fill:#facc15;font-family:monospace">${disp}</text>`;
   s += `<text x="${cx}" y="79" style="font-size:9px;font-weight:800;fill:#fde68a">WATTMETER (P = V × I)</text>`;
   const pct = Math.max(0, Math.min(1, isMilli ? Math.abs(wVal) / 1.0 : Math.abs(wVal) / 5));
-  s += `<rect x="${cx - 74}" y="110" width="148" height="12" rx="6" fill="#1e293b" stroke="#475569"/>`;
-  s += `<rect x="${cx - 74}" y="110" width="${(148 * pct).toFixed(1)}" height="12" rx="6" fill="#f59e0b"/>`;
-  s += `<text x="${cx - 44}" y="148" style="font-size:8.5px;font-weight:800;fill:#fca5a5">Current Coil</text>`;
-  s += `<text x="${cx - 44}" y="160" style="font-size:7.5px;font-weight:700;fill:#cbd5e1">(Series: I+, I−)</text>`;
-  s += `<text x="${cx + 44}" y="148" style="font-size:8.5px;font-weight:800;fill:#93c5fd">Voltage Coil</text>`;
-  s += `<text x="${cx + 44}" y="160" style="font-size:7.5px;font-weight:700;fill:#cbd5e1">(Parallel: V+, V−)</text>`;
-  s += `<line x1="${cx}" y1="138" x2="${cx}" y2="170" stroke="#334155" stroke-width="1.2"/>`;
+  s += `<rect x="${cx - 74}" y="110" width="148" height="12" rx="6" fill="#cbd5e1" stroke="#64748b"/>`;
+  s += `<rect x="${cx - 74}" y="110" width="${(148 * pct).toFixed(1)}" height="12" rx="6" fill="#d97706"/>`;
+  s += `<text x="${cx - 44}" y="148" style="font-size:8.5px;font-weight:800;fill:#b91c1c">Current Coil</text>`;
+  s += `<text x="${cx - 44}" y="160" style="font-size:7.5px;font-weight:700;fill:#334155">(Series: I+, I−)</text>`;
+  s += `<text x="${cx + 44}" y="148" style="font-size:8.5px;font-weight:800;fill:#1d4ed8">Voltage Coil</text>`;
+  s += `<text x="${cx + 44}" y="160" style="font-size:7.5px;font-weight:700;fill:#334155">(Parallel: V+, V−)</text>`;
+  s += `<line x1="${cx}" y1="138" x2="${cx}" y2="170" stroke="#94a3b8" stroke-width="1.2"/>`;
   return s;
+}
+
+function termSVG(id, lbl) {
+  const [x, y] = pos[id];
+  const isPos = id.endsWith('+') || id === 'ac~';
+  if (id.startsWith('p') || id.startsWith('ac')) {
+    return `<g class="t" data-n="${id}">
+      <circle cx="${x}" cy="${y}" r="13.5" fill="${isPos ? '#dc2626' : '#18181b'}" stroke="${first === id ? '#f59e0b' : (isPos ? '#991b1b' : '#09090b')}" stroke-width="2.5"/>
+      <circle cx="${x}" cy="${y}" r="9.5" fill="${isPos ? '#ef4444' : '#27272a'}" stroke="${isPos ? '#b91c1c' : '#3f3f46'}" stroke-width="1"/>
+      <circle cx="${x}" cy="${y}" r="5.5" fill="#18181b" stroke="#ca8a04" stroke-width="1.6"/>
+      <text x="${x}" y="${y + 28}" style="font-size:12px;font-weight:800;fill:#0f172a">${lbl}</text>
+    </g>`;
+  }
+  const darkText = id.startsWith('AV') || id.startsWith('AA') || id.startsWith('W');
+  return `<g class="t" data-n="${id}">
+    <circle cx="${x}" cy="${y}" r="10.5" fill="${isPos ? '#dc2626' : '#0f172a'}" stroke="${first === id ? '#f59e0b' : '#ffffff'}" stroke-width="2.8"/>
+    <text x="${x}" y="${y + 22}" style="font-size:11px;font-weight:800;fill:${darkText ? '#0f172a' : '#fff'}">${lbl}</text>
+  </g>`;
 }
 
 function drawACDetector(cx) {
@@ -932,12 +959,18 @@ function drawDMM(cx) {
 
 function breadboardSVG() {
   const xStart = BB_X0 - 44, xEnd = BB_X0 + 29 * BB_DX + 28, w = xEnd - xStart;
-  let s = `<rect x="${xStart}" y="294" width="${w}" height="320" rx="8" fill="#e5e7eb" stroke="#9ca3af" stroke-width="1.5"/>`;
-  s += `<rect x="${xStart + 4}" y="298" width="${w - 8}" height="48" rx="4" fill="#f3f4f6" stroke="#d1d5db"/>`;
+  let s = `<rect x="${xStart}" y="294" width="${w}" height="328" rx="8" fill="#e5e7eb" stroke="#9ca3af" stroke-width="1.5"/>`;
+  // Top power rail (simetri dengan bawah)
+  s += `<rect x="${xStart + 4}" y="300" width="${w - 8}" height="46" rx="4" fill="#f3f4f6" stroke="#d1d5db"/>`;
   s += `<line x1="${BB_X0 - 12}" y1="${BB_Y_TOP_NEG - 9}" x2="${BB_X0 + 29 * BB_DX + 12}" y2="${BB_Y_TOP_NEG - 9}" stroke="#111827" stroke-width="2"/>`;
   s += `<line x1="${BB_X0 - 12}" y1="${BB_Y_TOP_POS + 9}" x2="${BB_X0 + 29 * BB_DX + 12}" y2="${BB_Y_TOP_POS + 9}" stroke="#dc2626" stroke-width="2"/>`;
+  // Main component grid
   s += `<rect x="${xStart + 4}" y="352" width="${w - 8}" height="218" rx="4" fill="#f9fafb" stroke="#d1d5db"/>`;
   s += `<rect x="${xStart + 4}" y="458" width="${w - 8}" height="18" fill="#d1d5db"/>`;
+  // Bottom power rail (simetri dengan atas)
+  s += `<rect x="${xStart + 4}" y="576" width="${w - 8}" height="46" rx="4" fill="#f3f4f6" stroke="#d1d5db"/>`;
+  s += `<line x1="${BB_X0 - 12}" y1="${BB_Y_BOT_NEG - 9}" x2="${BB_X0 + 29 * BB_DX + 12}" y2="${BB_Y_BOT_NEG - 9}" stroke="#111827" stroke-width="2"/>`;
+  s += `<line x1="${BB_X0 - 12}" y1="${BB_Y_BOT_POS + 9}" x2="${BB_X0 + 29 * BB_DX + 12}" y2="${BB_Y_BOT_POS + 9}" stroke="#dc2626" stroke-width="2"/>`;
   const drawHole = (id, x, y) => {
     const active = first === id || pickCol === id;
     return `<g class="t" data-n="${id}"><circle cx="${x}" cy="${y}" r="8" fill="transparent"/><circle cx="${x}" cy="${y}" r="3.2" fill="${active ? '#f59e0b' : '#334155'}"/></g>`;
