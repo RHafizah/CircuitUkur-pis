@@ -104,7 +104,6 @@
   #msg.warn { background: #fef2f2; border-color: #fecaca; color: #b91c1c; }
   #msg.ok { background: #ecfdf5; border-color: #a7f3d0; color: #065f46; }
   .sim-panel { background: #f8fafc; border: 1px solid var(--line-strong); border-radius: 10px; padding: 12px 14px; margin-top: 10px; }
-  /* PW3 sahaja diasingkan. PW4 & PW5 kekalkan breadboard bench supaya pelajar boleh pasang litar */
   section.card:has(> #panelPW3:not(.hidden)) > :not(#panelPW3) { display: none !important; }
   #panelPW3 { margin-top: 0; }
   .hidden { display: none !important; }
@@ -221,6 +220,8 @@
       <button type="button" id="acPowTop" class="sel">AC Power ON</button>
       <label>Range V <select id="rV"><option>3</option><option selected>10</option><option>30</option></select></label>
       <label>Range mA <select id="rA"><option>3</option><option selected>10</option><option>30</option></select></label>
+      <label>Ohm Mode <select id="ohmmMode"><option value="shunt" selected>Shunt (0 → ∞)</option><option value="series">Series (∞ → 0)</option></select></label>
+      <label>Ohm Range <select id="ohmmRng"><option value="1">×1</option><option value="10" selected>×10</option><option value="100">×100</option><option value="1000">×1k</option></select></label>
       <label>AMM Range <select id="ammMode">
         <optgroup label="DCV"><option>DCV 0.25</option><option>DCV 2.5</option><option>DCV 5</option><option selected>DCV 10</option><option>DCV 50</option><option>DCV 100</option><option>DCV 500</option></optgroup>
         <optgroup label="ACV"><option>ACV 10</option><option>ACV 50</option><option>ACV 250</option><option>ACV 1000</option></optgroup>
@@ -256,11 +257,16 @@
           <select id="fgFreqUnit"><option value="1">Hz</option><option value="1000" selected>kHz</option></select>
         </label>
         <label>Vpp (V) <input id="fgVpp" type="number" min="0.1" max="30" step="0.1" value="6" style="width:68px"></label>
-        <label>Volts/div <select id="oscVdiv"><option value="0.5">0.5 V</option><option value="1">1 V</option><option value="2" selected>2 V</option><option value="5">5 V</option></select></label>
+        <label>Volts/div <select id="oscVdiv">
+          <option value="0.05">50 mV</option><option value="0.1">100 mV</option><option value="0.2">200 mV</option>
+          <option value="0.5">0.5 V</option><option value="1">1 V</option><option value="2" selected>2 V</option>
+          <option value="5">5 V</option><option value="10">10 V</option>
+        </select></label>
         <label>Time/div <select id="oscTdiv">
           <option value="0.005">5 µs</option><option value="0.01">10 µs</option><option value="0.02">20 µs</option>
-          <option value="0.05">50 µs</option><option value="0.1">100 µs</option><option value="0.2">0.2 ms</option>
-          <option value="0.5" selected>0.5 ms</option><option value="1">1 ms</option><option value="2">2 ms</option>
+          <option value="0.05">50 µs</option><option value="0.1">100 µs</option><option value="0.2">200 µs</option>
+          <option value="0.25">250 µs</option><option value="0.5" selected>500 µs</option>
+          <option value="1">1 ms</option><option value="2">2 ms</option><option value="5">5 ms</option>
         </select></label>
         <label>Probe Attenuator <select id="fgAtt"><option value="1">×1</option><option value="10">×10</option></select></label>
       </div>
@@ -330,6 +336,7 @@ const ITEMS = {
   am: 'Analogue Milliammeter (DC)',
   acvm: 'AC Voltmeter (Vrms)',
   acam: 'AC Milliammeter (mArms)',
+  ohmm: 'Analogue Ohmmeter (Ω)',
   wm: 'Wattmeter (W)',
   galv: 'Galvanometer (Null)',
   acdet: 'AC Null Detector (D)',
@@ -361,12 +368,12 @@ const RS = {
 const ID_FIELDS = ['fProg','fLec1','fLec2','fS1Name','fS1Reg','fS2Name','fS2Reg','fTask'];
 
 let locked = false;
-let have = { psu: true, acpsu: false, vm: true, am: true, acvm: false, acam: false, wm: false, galv: false, acdet: false, amm: false, dmm: false, scope: false, bb: true };
+let have = { psu: true, acpsu: false, vm: true, am: true, acvm: false, acam: false, ohmm: false, wm: false, galv: false, acdet: false, amm: false, dmm: false, scope: false, bb: true };
 let res = [];
 let wires = [];
 let first = null, pick = null, pickCol = null, on = false;
 let acSrcOn = true;
-let val = { V: 0, A: 0, AC_V: 0, AC_A: 0, W: 0, G: 0, AMM_V: 0, AMM_ACV: 0, AMM_A: 0, AMM_R: Infinity, DMM: 0 };
+let val = { V: 0, A: 0, AC_V: 0, AC_A: 0, OHM_R: Infinity, W: 0, G: 0, AMM_V: 0, AMM_ACV: 0, AMM_A: 0, AMM_R: Infinity, DMM: 0 };
 
 const pos = {
   'p+': [68, 210],  'p-': [158, 210],
@@ -375,6 +382,7 @@ const pos = {
   'A+': [560, 224], 'A-': [680, 224],
   'AV+': [270, 224], 'AV-': [370, 224],
   'AA+': [590, 224], 'AA-': [690, 224],
+  'O+': [420, 224], 'O-': [520, 224],
   'WI+': [730, 224], 'WI-': [780, 224], 'WV+': [830, 224], 'WV-': [880, 224],
   'G+': [810, 224], 'G-': [920, 224],
   'N+': [810, 224], 'N-': [920, 224],
@@ -383,7 +391,7 @@ const pos = {
   'S+': [730, 224], 'S-': [830, 224]
 };
 
-let instX = { psu: 113, acpsu: 120, vm: 340, acvm: 310, amm: 480, am: 590, acam: 650, wm: 825, dmm: 760, galv: 890, acdet: 470, scope: 830 };
+let instX = { psu: 113, acpsu: 120, vm: 340, acvm: 310, ohmm: 470, amm: 480, am: 590, acam: 650, wm: 825, dmm: 760, galv: 890, acdet: 470, scope: 830 };
 let dragInst = null, dragOffX = 0;
 const sessionStamp = new Date();
 
@@ -416,6 +424,7 @@ function syncTermPos() {
   pos['A+'] = [instX.am  - 60, 218];    pos['A-'] = [instX.am  + 60, 218];
   pos['AV+'] = [instX.acvm - 55, 218];  pos['AV-'] = [instX.acvm + 55, 218];
   pos['AA+'] = [instX.acam - 55, 218];  pos['AA-'] = [instX.acam + 55, 218];
+  pos['O+'] = [instX.ohmm - 55, 218];   pos['O-'] = [instX.ohmm + 55, 218];
   pos['WI+'] = [instX.wm - 66, 218];    pos['WI-'] = [instX.wm - 22, 218];
   pos['WV+'] = [instX.wm + 22, 218];    pos['WV-'] = [instX.wm + 66, 218];
   pos['G+'] = [instX.galv - 55, 218];   pos['G-'] = [instX.galv + 55, 218];
@@ -550,10 +559,10 @@ $('fTask').onchange = () => {
   $('panelPW3').classList.toggle('hidden', t !== 'PW3');
   $('panelPW4').classList.toggle('hidden', t !== 'PW4');
   $('panelPW5').classList.toggle('hidden', t !== 'PW5');
-  if (t === 'PW1') have = { psu: true, acpsu: false, vm: true, am: true, wm: false, galv: false, acdet: false, amm: false, dmm: false, scope: false, bb: true };
-  if (t === 'PW2') have = { psu: true, acpsu: false, vm: false, am: false, wm: false, galv: false, acdet: false, amm: true, dmm: true, scope: false, bb: true };
-  if (t === 'PW4') have = { psu: false, acpsu: true, vm: false, am: false, wm: false, galv: false, acdet: true, amm: false, dmm: false, scope: true, bb: true };
-  if (t === 'PW5') have = { psu: true, acpsu: false, vm: true, am: true, wm: true, galv: false, acdet: false, amm: false, dmm: false, scope: false, bb: true };
+  if (t === 'PW1') have = { psu: true, acpsu: false, vm: true, am: true, acvm: false, acam: false, ohmm: false, wm: false, galv: false, acdet: false, amm: false, dmm: false, scope: false, bb: true };
+  if (t === 'PW2') have = { psu: true, acpsu: false, vm: false, am: false, acvm: false, acam: false, ohmm: false, wm: false, galv: false, acdet: false, amm: true, dmm: true, scope: false, bb: true };
+  if (t === 'PW4') have = { psu: false, acpsu: true, vm: false, am: false, acvm: false, acam: false, ohmm: false, wm: false, galv: false, acdet: true, amm: false, dmm: false, scope: true, bb: true };
+  if (t === 'PW5') have = { psu: true, acpsu: false, vm: true, am: true, acvm: false, acam: false, ohmm: false, wm: true, galv: false, acdet: false, amm: false, dmm: false, scope: false, bb: true };
   updateSerialBar();
   draw();
 };
@@ -665,6 +674,7 @@ function solve() {
   const wIac = have.wm ? (va('WI+') - va('WI-')) / 0.5 : 0;
   const wVac = have.wm ? (va('WV+') - va('WV-')) : 0;
   const wP = (wVdc * wIdc) + (wVac * wIac);
+  const ohmR = have.ohmm ? measureOhms('O+', 'O-') : Infinity;
   const ammR = ammM.startsWith('Ω') ? measureOhms('M+', 'M-') : Infinity;
   const dmmR = dmmM.startsWith('Ω') ? measureOhms('D+', 'D-') : Infinity;
 
@@ -676,6 +686,7 @@ function solve() {
     AC_V: have.acvm ? Math.abs(va('AV+') - va('AV-')) : 0,
     AC_A: have.acam ? Math.abs(va('AA+') - va('AA-')) / 0.5 * 1000 : 0,
     AC_DET: have.acdet ? Math.abs(va('N+') - va('N-')) * 1000 : 0,
+    OHM_R: ohmR,
     W: have.wm ? wP : 0,
     G: have.galv ? (v('G+') - v('G-')) / 1000 * 1e6 : 0,
     AMM_V: have.amm ? v('M+') - v('M-') : 0,
@@ -688,23 +699,6 @@ function solve() {
       dmmM.startsWith('DCA') ? (v('D+') - v('D-')) / 0.5 : dmmR
     ) : 0
   };
-}
-
-function termSVG(id, lbl) {
-  const [x, y] = pos[id];
-  const isPos = id.endsWith('+') || id === 'ac~';
-  if (id.startsWith('p') || id.startsWith('ac')) {
-    return `<g class="t" data-n="${id}">
-      <circle cx="${x}" cy="${y}" r="13.5" fill="${isPos ? '#dc2626' : '#18181b'}" stroke="${first === id ? '#f59e0b' : (isPos ? '#991b1b' : '#09090b')}" stroke-width="2.5"/>
-      <circle cx="${x}" cy="${y}" r="9.5" fill="${isPos ? '#ef4444' : '#27272a'}" stroke="${isPos ? '#b91c1c' : '#3f3f46'}" stroke-width="1"/>
-      <circle cx="${x}" cy="${y}" r="5.5" fill="#18181b" stroke="#ca8a04" stroke-width="1.6"/>
-      <text x="${x}" y="${y + 28}" style="font-size:12px;font-weight:800;fill:#1f2937">${lbl}</text>
-    </g>`;
-  }
-  return `<g class="t" data-n="${id}">
-    <circle cx="${x}" cy="${y}" r="10.5" fill="${isPos ? '#dc2626' : '#0f172a'}" stroke="${first === id ? '#f59e0b' : '#ffffff'}" stroke-width="2.8"/>
-    <text x="${x}" y="${y + 22}" style="font-size:10px;font-weight:800;fill:#fff">${lbl}</text>
-  </g>`;
 }
 
 function drawWideMeter(cx, key, title, unit) {
@@ -735,6 +729,65 @@ function drawWideMeter(cx, key, title, unit) {
   s += `<circle cx="${cx}" cy="178" r="6" fill="#334155"/>`;
   return s;
 }
+
+function drawOhmmeter(cx) {
+  const mode = $('ohmmMode').value; // 'shunt' | 'series'
+  const rng = +$('ohmmRng').value;
+  const R = val.OHM_R;
+  const isShunt = mode === 'shunt';
+  const rMid = 10 * rng;
+  let f = isShunt ? 1 : 0;
+  if (isFinite(R) && R >= 0) {
+    f = isShunt ? (R / (R + rMid)) : (rMid / (R + rMid));
+  }
+  f = Math.max(0, Math.min(1, f));
+
+  const pivotY = 176;
+  const P = (a, r) => [cx + r * Math.sin(a * Math.PI / 180), pivotY - r * Math.cos(a * Math.PI / 180)];
+  let s = `<rect x="${cx - 102}" y="14" width="204" height="242" rx="12" fill="#e2e8f0" stroke="#334155" stroke-width="2.2"/>`;
+  s += `<rect x="${cx - 92}" y="24" width="184" height="158" rx="6" fill="#fefdf8" stroke="#94a3b8"/>`;
+
+  const ticks = [0, 1, 2, 5, 10, 20, 50, 100, Infinity];
+
+  // Shunt Scale (Atas, hijau: 0 di KIRI → ∞ di KANAN, span 100°, Mid Scale = 1)
+  const shuntTicks = [0, 0.25, 0.5, 0.75, 1, 2, 3, 4, 5, 10, Infinity];
+  const s1 = P(-50, 108), s2 = P(50, 108);
+  s += `<path d="M${s1[0]},${s1[1]} A108,108 0 0,1 ${s2[0]},${s2[1]}" fill="none" stroke="${isShunt ? '#059669' : '#94a3b8'}" stroke-width="2.4"/>`;
+  shuntTicks.forEach(t => {
+    const tf = t === Infinity ? 1 : (t / (t + 1));
+    const a = -50 + tf * 100;
+    const p1 = P(a, 108), p2 = P(a, 100), pt = P(a, 117);
+    s += `<line x1="${p1[0]}" y1="${p1[1]}" x2="${p2[0]}" y2="${p2[1]}" stroke="${isShunt ? '#065f46' : '#94a3b8'}" stroke-width="1.3"/>`;
+    s += `<text x="${pt[0]}" y="${pt[1] + 2}" style="font-size:6px;font-weight:800;fill:${isShunt ? '#065f46' : '#94a3b8'}">${t === Infinity ? '∞' : t}</text>`;
+  });
+  s += `<text x="${cx}" y="34" style="font-size:6.2px;font-weight:800;fill:${isShunt ? '#059669' : '#94a3b8'}">SHUNT (0 ← → ∞) • ▲ Mid Scale (1)</text>`;
+
+  // Series Scale (Bawah, hitam: ∞ di KIRI → 0 di KANAN, span 100°)
+  const r1 = P(-50, 82), r2 = P(50, 82);
+  s += `<path d="M${r1[0]},${r1[1]} A82,82 0 0,1 ${r2[0]},${r2[1]}" fill="none" stroke="${!isShunt ? '#0f172a' : '#94a3b8'}" stroke-width="1.8"/>`;
+  ticks.forEach(t => {
+    const tf = t === Infinity ? 0 : (10 / (t + 10));
+    const a = -50 + tf * 100;
+    const p1 = P(a, 82), p2 = P(a, 74), pt = P(a, 66);
+    s += `<line x1="${p1[0]}" y1="${p1[1]}" x2="${p2[0]}" y2="${p2[1]}" stroke="${!isShunt ? '#0f172a' : '#94a3b8'}" stroke-width="1.3"/>`;
+    s += `<text x="${pt[0]}" y="${pt[1] + 2}" style="font-size:6.2px;font-weight:800;fill:${!isShunt ? '#0f172a' : '#94a3b8'}">${t === Infinity ? '∞' : t}</text>`;
+  });
+  s += `<text x="${cx}" y="121" style="font-size:6px;font-weight:800;fill:${!isShunt ? '#dc2626' : '#94a3b8'}">▲ Mid Scale (100°)</text>`;
+  s += `<text x="${cx}" y="131" style="font-size:6.2px;font-weight:800;fill:${!isShunt ? '#0f172a' : '#94a3b8'}">SERIES (∞ ← → 0)</text>`;
+
+  // Needle
+  const tip = P(-50 + f * 100, 108);
+  s += `<text x="${cx}" y="150" style="font-size:16px;font-weight:900;fill:#0f172a">Ω</text>`;
+  s += `<text x="${cx}" y="164" style="font-size:8.5px;font-weight:800;fill:#334155">MR: ${rMid}Ω | ${isFinite(R) ? R.toFixed(0) + ' Ω' : '∞ (OPEN)'}</text>`;
+  s += `<line x1="${cx}" y1="${pivotY}" x2="${tip[0]}" y2="${tip[1]}" stroke="#dc2626" stroke-width="2.2"/>`;
+  s += `<circle cx="${cx}" cy="${pivotY}" r="5.5" fill="#334155"/>`;
+
+  // Yellow bar label
+  s += `<rect x="${cx - 82}" y="188" width="164" height="16" rx="3" fill="#facc15" stroke="#ca8a04"/>`;
+  s += `<text x="${cx}" y="199" style="font-size:8.5px;font-weight:900;fill:#0f172a">OHMMETER (${mode.toUpperCase()} • ×${rng >= 1000 ? '1k' : rng})</text>`;
+  return s;
+}
+
 function drawACMeter(cx, title, unit, valNum, maxRng) {
   let s = `<rect x="${cx - 96}" y="14" width="192" height="242" rx="12" fill="#e2e8f0" stroke="#0284c7" stroke-width="2.2"/>`;
   s += `<rect x="${cx - 82}" y="26" width="164" height="64" rx="6" fill="#020617" stroke="#38bdf8" stroke-width="1.5"/>`;
@@ -778,7 +831,7 @@ function termSVG(id, lbl) {
       <text x="${x}" y="${y + 28}" style="font-size:12px;font-weight:800;fill:#0f172a">${lbl}</text>
     </g>`;
   }
-  const darkText = id.startsWith('AV') || id.startsWith('AA') || id.startsWith('W');
+  const darkText = id.startsWith('AV') || id.startsWith('AA') || id.startsWith('W') || id.startsWith('O') || id.startsWith('M');
   return `<g class="t" data-n="${id}">
     <circle cx="${x}" cy="${y}" r="10.5" fill="${isPos ? '#dc2626' : '#0f172a'}" stroke="${first === id ? '#f59e0b' : '#ffffff'}" stroke-width="2.8"/>
     <text x="${x}" y="${y + 22}" style="font-size:11px;font-weight:800;fill:${darkText ? '#0f172a' : '#fff'}">${lbl}</text>
@@ -811,16 +864,30 @@ function drawScopeProbe(cx) {
 }
 
 function drawGalv(cx) {
-  const ua = Math.max(-50, Math.min(50, val.G));
-  const f = (ua + 50) / 100;
+  const ua = Math.max(-35, Math.min(35, val.G));
+  const f = (ua + 35) / 70;
   const P = (a, r) => [cx + r * Math.sin(a * Math.PI / 180), 178 - r * Math.cos(a * Math.PI / 180)];
-  let s = `<rect x="${cx - 102}" y="14" width="204" height="242" rx="12" fill="#0f172a" stroke="#334155" stroke-width="2"/>`;
-  s += `<rect x="${cx - 92}" y="24" width="184" height="160" rx="6" fill="#fefdf8"/>`;
-  for (let i = -50; i <= 50; i += 10) {
-    const a = (i / 50) * 44, p = P(a, 102), q = P(a, i === 0 ? 86 : 92);
-    s += `<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="${i === 0 ? '#15803d' : '#0f172a'}" stroke-width="${i === 0 ? 2.5 : 1.3}"/>`;
+  let s = `<rect x="${cx - 102}" y="14" width="204" height="242" rx="12" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>`;
+  s += `<rect x="${cx - 92}" y="24" width="184" height="160" rx="6" fill="#fefdf8" stroke="#94a3b8"/>`;
+  const a1 = P(-46, 102), a2 = P(46, 102);
+  s += `<path d="M${a1[0]},${a1[1]} A102,102 0 0,1 ${a2[0]},${a2[1]}" fill="none" stroke="#0f172a" stroke-width="1.3"/>`;
+  const m1 = P(-46, 97.5), m2 = P(46, 97.5);
+  s += `<path d="M${m1[0]},${m1[1]} A97.5,97.5 0 0,1 ${m2[0]},${m2[1]}" fill="none" stroke="#cbd5e1" stroke-width="4.5"/>`;
+  for (let i = -35; i <= 35; i++) {
+    const a = (i / 35) * 46;
+    const isMaj = Math.abs(i) % 10 === 0 || Math.abs(i) === 35;
+    const isMid = Math.abs(i) % 5 === 0;
+    const p = P(a, 102), q = P(a, isMaj ? 111 : (isMid ? 108 : 106));
+    s += `<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="${i === 0 ? '#15803d' : '#0f172a'}" stroke-width="${isMaj ? 1.5 : 0.7}"/>`;
+    if (isMaj) {
+      const t = P(a, 120);
+      s += `<text x="${t[0]}" y="${t[1] + 2.5}" style="font-size:7.5px;font-weight:800;fill:${i === 0 ? '#15803d' : '#0f172a'}">${Math.abs(i)}</text>`;
+    }
   }
-  const e = P(-44 + f * 88, 98);
+  const pNeg = P(-52, 102), pPos = P(52, 102);
+  s += `<text x="${pNeg[0]}" y="${pNeg[1] + 4}" style="font-size:10px;font-weight:900;fill:#0f172a">−</text>`;
+  s += `<text x="${pPos[0]}" y="${pPos[1] + 4}" style="font-size:10px;font-weight:900;fill:#dc2626">+</text>`;
+  const e = P(-46 + f * 92, 109);
   s += `<text x="${cx}" y="138" style="font-size:18px;font-weight:800;fill:#0f172a">G</text>`;
   s += `<text x="${cx}" y="158" style="font-size:10px;font-weight:700;fill:#334155">${val.G.toFixed(1)} µA</text>`;
   s += `<line x1="${cx}" y1="178" x2="${e[0]}" y2="${e[1]}" stroke="#dc2626" stroke-width="2.2"/>`;
@@ -876,10 +943,9 @@ function drawAMM(cx) {
     'Ω ×1': 160, 'Ω ×10': 142, 'Ω ×100': 124, 'Ω ×1k': 106
   };
   const kAng = knobAngles[mode] ?? -68;
-  let s = `<rect x="${cx - 115}" y="12" width="230" height="244" rx="14" fill="#18181b" stroke="#09090b" stroke-width="2.5"/>`;
-  s += `<rect x="${cx - 103}" y="20" width="206" height="104" rx="6" fill="#fefdf8" stroke="#3f3f46" stroke-width="1.5"/>`;
+  let s = `<rect x="${cx - 115}" y="12" width="230" height="244" rx="14" fill="#e2e8f0" stroke="#475569" stroke-width="2.5"/>`;
+  s += `<rect x="${cx - 103}" y="20" width="206" height="104" rx="6" fill="#fefdf8" stroke="#64748b" stroke-width="1.5"/>`;
 
-  // 1. Skala Ω (Atas, hitam) dengan label 2k, 1k, 500...0
   const o1 = P(-46, 94), o2 = P(46, 94);
   s += `<path d="M${o1[0]},${o1[1]} A94,94 0 0,1 ${o2[0]},${o2[1]}" fill="none" stroke="#111827" stroke-width="1.2"/>`;
   ohmTable.forEach(t => {
@@ -892,11 +958,9 @@ function drawAMM(cx) {
   s += `<text x="${cx - 88}" y="70" style="font-size:5px;font-weight:800;fill:#111827">Ω</text>`;
   s += `<text x="${cx + 88}" y="70" style="font-size:5px;font-weight:800;fill:#111827">Ω</text>`;
 
-  // Jalur cermin kelabu (mirror strip) di bawah skala Ω
   const m1 = P(-46, 84.5), m2 = P(46, 84.5);
   s += `<path d="M${m1[0]},${m1[1]} A84.5,84.5 0 0,1 ${m2[0]},${m2[1]}" fill="none" stroke="#cbd5e1" stroke-width="5"/>`;
 
-  // 2. Skala DCV, A (Hitam, 3 baris: 0-10, 0-50, 0-250)
   const v1 = P(-46, 78), v2 = P(46, 78);
   s += `<path d="M${v1[0]},${v1[1]} A78,78 0 0,1 ${v2[0]},${v2[1]}" fill="none" stroke="#0f172a" stroke-width="1.3"/>`;
   for (let i = 0; i <= 50; i++) {
@@ -915,7 +979,6 @@ function drawAMM(cx) {
   s += `<text x="${cx - 86}" y="86" style="font-size:4.3px;font-weight:800;fill:#0f172a">DCV,A</text>`;
   s += `<text x="${cx + 86}" y="86" style="font-size:4.3px;font-weight:800;fill:#0f172a">DCV,A</text>`;
 
-  // 3. Skala ACV (Merah, bawah)
   const ac1 = P(-46, 51), ac2 = P(46, 51);
   s += `<path d="M${ac1[0]},${ac1[1]} A51,51 0 0,1 ${ac2[0]},${ac2[1]}" fill="none" stroke="#dc2626" stroke-width="1.2"/>`;
   for (let i = 0; i <= 50; i++) {
@@ -931,17 +994,17 @@ function drawAMM(cx) {
   const tip = P(-46 + f * 92, 95);
   s += `<line x1="${cx}" y1="${pivotY}" x2="${tip[0]}" y2="${tip[1]}" stroke="#111827" stroke-width="1.7" stroke-linecap="round"/>`;
   s += `<circle cx="${cx}" cy="${pivotY}" r="5.5" fill="#d4d4d8" stroke="#52525b" stroke-width="1.2"/>`;
-  s += `<rect x="${cx - 103}" y="124" width="206" height="17" fill="#27272a"/>`;
-  s += `<text x="${cx - 56}" y="136" style="font-size:7.5px;font-weight:900;fill:#ef4444">ANALOGUE VOM</text>`;
-  s += `<text x="${cx + 62}" y="136" style="font-size:7.5px;font-weight:800;fill:#f4f4f5">SP20 / GMT</text>`;
+  s += `<rect x="${cx - 103}" y="124" width="206" height="17" fill="#cbd5e1"/>`;
+  s += `<text x="${cx - 56}" y="136" style="font-size:7.5px;font-weight:900;fill:#dc2626">ANALOGUE VOM</text>`;
+  s += `<text x="${cx + 62}" y="136" style="font-size:7.5px;font-weight:800;fill:#0f172a">SP20 / GMT</text>`;
   const wx = cx - 44 + zOhm * 4;
-  s += `<rect x="${cx - 72}" y="143" width="56" height="8" rx="3" fill="#450a0a" stroke="#7f1d1d" stroke-width="1"/>`;
-  s += `<rect x="${wx - 6}" y="142" width="12" height="10" rx="2" fill="#dc2626" stroke="#fca5a5" stroke-width="0.8"/>`;
-  s += `<text x="${cx + 12}" y="150" style="font-size:5.5px;font-weight:700;fill:#a1a1aa">OHMS ADJUST</text>`;
+  s += `<rect x="${cx - 72}" y="143" width="56" height="8" rx="3" fill="#991b1b" stroke="#7f1d1d" stroke-width="1"/>`;
+  s += `<rect x="${wx - 6}" y="142" width="12" height="10" rx="2" fill="#ef4444" stroke="#7f1d1d" stroke-width="0.8"/>`;
+  s += `<text x="${cx + 12}" y="150" style="font-size:5.5px;font-weight:800;fill:#334155">OHMS ADJUST</text>`;
   const ky = 198;
-  s += `<circle cx="${cx}" cy="${ky}" r="28" fill="#09090b" stroke="#52525b" stroke-width="1.8"/>`;
-  s += `<g transform="translate(${cx},${ky}) rotate(${kAng})"><rect x="-4.5" y="-25" width="9" height="50" rx="3" fill="#27272a" stroke="#71717a" stroke-width="1"/><line x1="0" y1="-25" x2="0" y2="-13" stroke="#facc15" stroke-width="2.2"/></g>`;
-  s += `<text x="${cx}" y="241" style="font-size:7px;font-weight:800;fill:#fde68a">${mode}</text>`;
+  s += `<circle cx="${cx}" cy="${ky}" r="28" fill="#334155" stroke="#64748b" stroke-width="1.8"/>`;
+  s += `<g transform="translate(${cx},${ky}) rotate(${kAng})"><rect x="-4.5" y="-25" width="9" height="50" rx="3" fill="#475569" stroke="#94a3b8" stroke-width="1"/><line x1="0" y1="-25" x2="0" y2="-13" stroke="#facc15" stroke-width="2.2"/></g>`;
+  s += `<text x="${cx}" y="241" style="font-size:7.5px;font-weight:900;fill:#0f172a">${mode}</text>`;
   return s;
 }
 
@@ -960,14 +1023,11 @@ function drawDMM(cx) {
 function breadboardSVG() {
   const xStart = BB_X0 - 44, xEnd = BB_X0 + 29 * BB_DX + 28, w = xEnd - xStart;
   let s = `<rect x="${xStart}" y="294" width="${w}" height="328" rx="8" fill="#e5e7eb" stroke="#9ca3af" stroke-width="1.5"/>`;
-  // Top power rail (simetri dengan bawah)
   s += `<rect x="${xStart + 4}" y="300" width="${w - 8}" height="46" rx="4" fill="#f3f4f6" stroke="#d1d5db"/>`;
   s += `<line x1="${BB_X0 - 12}" y1="${BB_Y_TOP_NEG - 9}" x2="${BB_X0 + 29 * BB_DX + 12}" y2="${BB_Y_TOP_NEG - 9}" stroke="#111827" stroke-width="2"/>`;
   s += `<line x1="${BB_X0 - 12}" y1="${BB_Y_TOP_POS + 9}" x2="${BB_X0 + 29 * BB_DX + 12}" y2="${BB_Y_TOP_POS + 9}" stroke="#dc2626" stroke-width="2"/>`;
-  // Main component grid
   s += `<rect x="${xStart + 4}" y="352" width="${w - 8}" height="218" rx="4" fill="#f9fafb" stroke="#d1d5db"/>`;
   s += `<rect x="${xStart + 4}" y="458" width="${w - 8}" height="18" fill="#d1d5db"/>`;
-  // Bottom power rail (simetri dengan atas)
   s += `<rect x="${xStart + 4}" y="576" width="${w - 8}" height="46" rx="4" fill="#f3f4f6" stroke="#d1d5db"/>`;
   s += `<line x1="${BB_X0 - 12}" y1="${BB_Y_BOT_NEG - 9}" x2="${BB_X0 + 29 * BB_DX + 12}" y2="${BB_Y_BOT_NEG - 9}" stroke="#111827" stroke-width="2"/>`;
   s += `<line x1="${BB_X0 - 12}" y1="${BB_Y_BOT_POS + 9}" x2="${BB_X0 + 29 * BB_DX + 12}" y2="${BB_Y_BOT_POS + 9}" stroke="#dc2626" stroke-width="2"/>`;
@@ -991,7 +1051,7 @@ function draw() {
   $('paraLbl').textContent = (+$('para').value) + '°';
   $('potLbl').textContent = (+$('potVal').value / 1000).toFixed(1) + ' kΩ';
   const r = solve();
-  val = r.short ? { V: 0, A: 0, W: 0, G: 0, AMM_V: 0, AMM_A: 0, AMM_R: Infinity, DMM: 0 } : r;
+  val = r.short ? { V: 0, A: 0, AC_V: 0, AC_A: 0, OHM_R: Infinity, W: 0, G: 0, AMM_V: 0, AMM_ACV: 0, AMM_A: 0, AMM_R: Infinity, DMM: 0 } : r;
 
   let s = '';
   if (have.psu) {
@@ -1020,6 +1080,7 @@ function draw() {
   }
   if (have.vm) s += `<g class="inst" data-inst="vm">` + drawWideMeter(instX.vm, 'V', 'Voltmeter', 'V') + termSVG('V+', '+') + termSVG('V-', '−') + `</g>`;
   if (have.acvm) s += `<g class="inst" data-inst="acvm">` + drawACMeter(instX.acvm, 'AC VOLTMETER', 'Vrms', val.AC_V, 30) + termSVG('AV+', '~') + termSVG('AV-', 'COM') + `</g>`;
+  if (have.ohmm) s += `<g class="inst" data-inst="ohmm">` + drawOhmmeter(instX.ohmm) + termSVG('O+', '+') + termSVG('O-', '−') + `</g>`;
   if (have.amm) s += `<g class="inst" data-inst="amm">` + drawAMM(instX.amm) + termSVG('M+', '+') + termSVG('M-', '−') + `</g>`;
   if (have.am) s += `<g class="inst" data-inst="am">` + drawWideMeter(instX.am, 'A', 'Ammeter', 'mA') + termSVG('A+', '+') + termSVG('A-', '−') + `</g>`;
   if (have.acam) s += `<g class="inst" data-inst="acam">` + drawACMeter(instX.acam, 'AC MILLIAMMETER', 'mArms', val.AC_A, 100) + termSVG('AA+', '~') + termSVG('AA-', 'COM') + `</g>`;
@@ -1098,7 +1159,7 @@ $('pow').onclick = () => { if (!have.psu) return say('Enable DC Power Supply fir
 $('acPowTop').onclick = () => { acSrcOn = !acSrcOn; updPW4(); draw(); };
 $('acTopV').oninput = () => { $('acSrcV').value = $('acTopV').value; updPW4(); draw(); };
 $('acTopF').oninput = () => { $('acSrcF').value = $('acTopF').value; updPW4(); draw(); };
-['vs','rV','rA','ammMode','dmmMode','zV','zA','zOhm','para','potVal'].forEach(id => $(id).oninput = draw);
+['vs','rV','rA','ohmmMode','ohmmRng','ammMode','dmmMode','zV','zA','zOhm','para','potVal'].forEach(id => $(id).oninput = draw);
 $('undo').onclick = () => { if (on) return say('Turn power OFF first.', 'warn'); wires.pop(); draw(); };
 $('clr').onclick = () => { wires = []; res = []; on = false; first = pick = pickCol = null; draw(); };
 
@@ -1116,14 +1177,15 @@ function updPW3() {
   const T_ms = 1000 / f;
 
   const fText = fMult === 1000 ? `${fRaw} kHz` : `${fRaw} Hz`;
-  const tDivText = tDiv < 0.2 ? `${Math.round(tDiv * 1000)} µs/div` : `${tDiv} ms/div`;
+  const vDivText = vDiv < 0.5 ? `${Math.round(vDiv * 1000)} mV/div` : `${vDiv} V/div`;
+  const tDivText = tDiv < 1 ? `${Math.round(tDiv * 1000)} µs/div` : `${tDiv} ms/div`;
   const tText = T_ms < 0.1 ? `${(T_ms * 1000).toFixed(2)} µs (${T_ms.toFixed(4)} ms)` : `${T_ms.toFixed(3)} ms`;
 
   if ($('oscHPosLbl')) $('oscHPosLbl').textContent = `${hPos.toFixed(1)} div`;
   if ($('oscVPosLbl')) $('oscVPosLbl').textContent = `${vPos.toFixed(1)} div`;
   if ($('fgScreenFreq')) $('fgScreenFreq').textContent = fText;
   if ($('fgScreenInfo')) $('fgScreenInfo').textContent = `${wave.toUpperCase()} • ${v.toFixed(1)} Vpp`;
-  if ($('oscOut')) $('oscOut').textContent = `Scope Reading: ${vScope.toFixed(2)} Vpp (×${att} probe) | T = ${tText} | ${vDiv} V/div, ${tDivText}`;
+  if ($('oscOut')) $('oscOut').textContent = `Scope Reading: ${vScope.toFixed(2)} Vpp (×${att} probe) | T = ${tText} | ${vDivText}, ${tDivText}`;
 
   const svg = $('oscSvg');
   if (!svg) return;
@@ -1138,7 +1200,7 @@ function updPW3() {
     const y = j * pxPerDivY;
     g += `<line x1="0" y1="${y}" x2="${W}" y2="${y}" stroke="${j === 4 ? '#475569' : '#cbd5e1'}" stroke-width="${j === 4 ? 1.5 : 1}"/>`;
   }
-  const midX = W / 2, midY = H / 2;
+  const midY = H / 2;
   const totalMs = tDiv * divsX;
   const pxPerV = pxPerDivY / vDiv;
   const ampPx = (vScope / 2) * pxPerV;
@@ -1342,6 +1404,7 @@ updPW5();
     ['AC Supply', () => have.acpsu, [lab('acTopV'), lab('acTopF'), $('acPowTop')]],
     ['Voltmeter', () => have.vm, [lab('rV'), lab('zV')]],
     ['Milliammeter', () => have.am, [lab('rA'), lab('zA')]],
+    ['Ohmmeter', () => have.ohmm, [lab('ohmmMode'), lab('ohmmRng')]],
     ['Analogue Multimeter', () => have.amm, [lab('ammMode'), lab('zOhm')]],
     ['Digital Multimeter', () => have.dmm, [lab('dmmMode')]],
     ['Reading View', () => have.vm || have.am, [lab('para')]],
@@ -1365,12 +1428,33 @@ updPW5();
   renderTray = () => {
     $('tray').innerHTML =
       group('Power Supply', ['psu', 'acpsu'].map(item).join('')) +
-      group('Meters', ['vm', 'am', 'acvm', 'acam', 'wm', 'galv', 'acdet', 'amm', 'dmm'].map(item).join('')) +
+      group('Meters', ['vm', 'am', 'acvm', 'acam', 'ohmm', 'wm', 'galv', 'acdet', 'amm', 'dmm'].map(item).join('')) +
       group('Tools', ['scope', 'bb'].map(item).join('')) +
       group('Resistors', Object.keys(RS).filter(k => !names[k]).map(part).join('')) +
       group('Components', Object.keys(names).map(part).join(''));
     boxes.forEach(b => b.el.classList.toggle('hidden', !b.show()));
   };
+  draw();
+})();
+</script>
+<!-- BIG AMM PATCH: paste just ABOVE </body>, AFTER the layout patch -->
+<script>
+(() => {
+  const K = 1.9; // meter size (1 = original, max about 2)
+  const smallAMM = drawAMM;
+  drawAMM = cx =>
+    `<g transform="translate(${cx},218) scale(${K}) translate(${-cx},-218)">${smallAMM(cx)}</g>`;
+
+  const baseDraw = draw;
+  draw = () => {
+    baseDraw();
+    $('bench').setAttribute('viewBox', have.amm ? '0 -180 980 830' : '0 0 980 650');
+  };
+
+  instX.amm = 435; // sits between the DC supply and the DMM
+
+  // re-bind controls that still point to the old draw
+  ['vs','rV','rA','ohmmMode','ohmmRng','ammMode','dmmMode','zV','zA','zOhm','para','potVal'].forEach(id => $(id).oninput = draw);
   draw();
 })();
 </script>
