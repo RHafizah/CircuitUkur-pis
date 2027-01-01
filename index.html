@@ -46,68 +46,14 @@
     gap: 16px;
     text-align: left;
   }
-  .brand-left {
-    display: flex;
-    align-items: center;
-    gap: 18px;
-  }
-  .brand-emblem {
-    flex-shrink: 0;
-    width: 68px;
-    height: 68px;
-    display: block;
-  }
-  .brand-text {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: flex-start;
-    text-align: left;
-    gap: 2px;
-  }
-  header.topbar h1 {
-    font-size: 34px;
-    line-height: 1.05;
-    margin: 0;
-    font-weight: 900;
-    letter-spacing: -0.02em;
-    display: inline-flex;
-    align-items: baseline;
-  }
-  .title-circuit {
-    background: linear-gradient(180deg, #7dd3fc 0%, #38bdf8 35%, #2563eb 75%, #1d4ed8 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-  .title-ukur {
-    background: linear-gradient(180deg, #fef08a 0%, #facc15 35%, #d97706 78%, #b45309 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-  .brand-subtitle {
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: #cbd5e1;
-    margin: 0;
-  }
-  .brand-badge {
-    display: inline-flex;
-    align-items: center;
-    background: rgba(254, 243, 199, 0.14);
-    border: 1px solid rgba(252, 211, 77, 0.45);
-    color: #fde68a;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.02em;
-    padding: 6px 14px;
-    border-radius: 9999px;
-    line-height: 1.2;
-    white-space: nowrap;
-  }
+  .brand-left { display: flex; align-items: center; gap: 18px; }
+  .brand-emblem { flex-shrink: 0; width: 68px; height: 68px; display: block; }
+  .brand-text { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; text-align: left; gap: 2px; }
+  header.topbar h1 { font-size: 34px; line-height: 1.05; margin: 0; font-weight: 900; letter-spacing: -0.02em; display: inline-flex; align-items: baseline; }
+  .title-circuit { background: linear-gradient(180deg, #7dd3fc 0%, #38bdf8 35%, #2563eb 75%, #1d4ed8 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .title-ukur { background: linear-gradient(180deg, #fef08a 0%, #facc15 35%, #d97706 78%, #b45309 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .brand-subtitle { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #cbd5e1; margin: 0; }
+  .brand-badge { display: inline-flex; align-items: center; background: rgba(254, 243, 199, 0.14); border: 1px solid rgba(252, 211, 77, 0.45); color: #fde68a; font-size: 12px; font-weight: 700; letter-spacing: 0.02em; padding: 6px 14px; border-radius: 9999px; line-height: 1.2; white-space: nowrap; }
   @media (max-width: 640px) {
     header.topbar { padding: 14px 16px; gap: 12px; }
     .brand-left { gap: 12px; }
@@ -116,85 +62,17 @@
     .brand-subtitle { font-size: 10px; letter-spacing: 0.06em; }
     .brand-badge { font-size: 11px; padding: 4px 12px; }
   }
-  section.card {
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    padding: 16px 18px;
-    margin-bottom: 14px;
-    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
-  }
-  section.card h2 {
-    font-size: 15px;
-    margin: 0 0 10px;
-    color: var(--navy);
-    font-weight: 800;
-  }
-  .id-header {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 12px;
-    margin-bottom: 12px;
-  }
-  .id-title {
-    font-size: 14px;
-    font-weight: 800;
-    letter-spacing: 0.04em;
-    color: var(--amber-title);
-    text-transform: uppercase;
-  }
-  .id-status {
-    font-size: 11px;
-    font-weight: 700;
-    color: #475569;
-    margin-top: 2px;
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  }
+  section.card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; margin-bottom: 14px; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05); }
+  section.card h2 { font-size: 15px; margin: 0 0 10px; color: var(--navy); font-weight: 800; }
+  .id-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 12px; }
+  .id-title { font-size: 14px; font-weight: 800; letter-spacing: 0.04em; color: var(--amber-title); text-transform: uppercase; }
+  .id-status { font-size: 11px; font-weight: 700; color: #475569; margin-top: 2px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
   .id-status.verified { color: #059669; }
-  .serial-bar {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-    border: 1.5px solid #0f172a;
-    border-radius: 10px;
-    padding: 8px 12px;
-    margin-bottom: 12px;
-    background: #f8fafc;
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 11.5px;
-    font-weight: 800;
-    color: #0f172a;
-  }
-  .serial-bar .pill-warn {
-    background: #fef2f2;
-    color: #b91c1c;
-    border: 1px solid #fecaca;
-    padding: 2px 8px;
-    border-radius: 999px;
-  }
-  .serial-bar .pill-ok {
-    background: #ecfdf5;
-    color: #065f46;
-    border: 1px solid #a7f3d0;
-    padding: 2px 8px;
-    border-radius: 999px;
-  }
+  .serial-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; border: 1.5px solid #0f172a; border-radius: 10px; padding: 8px 12px; margin-bottom: 12px; background: #f8fafc; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; font-weight: 800; color: #0f172a; }
+  .serial-bar .pill-warn { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; padding: 2px 8px; border-radius: 999px; }
+  .serial-bar .pill-ok { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; padding: 2px 8px; border-radius: 999px; }
   .action-bar { display: flex; flex-wrap: wrap; gap: 7px; }
-  button {
-    font: inherit;
-    font-size: 12px;
-    font-weight: 700;
-    padding: 7px 12px;
-    border-radius: 8px;
-    border: 1px solid var(--line-strong);
-    background: #fff;
-    color: var(--ink);
-    cursor: pointer;
-  }
+  button { font: inherit; font-size: 12px; font-weight: 700; padding: 7px 12px; border-radius: 8px; border: 1px solid var(--line-strong); background: #fff; color: var(--ink); cursor: pointer; }
   button:hover { filter: brightness(0.96); }
   .btn-demo { background: #f1f5f9; color: #334155; }
   .btn-lock { background: var(--amber-btn); color: #0f172a; border-color: #d97706; }
@@ -205,154 +83,42 @@
   .btn-load { background: var(--purple-btn); color: #fff; }
   button.sel { background: var(--navy); color: #fff; border-color: var(--navy); }
   button.danger { background: #dc2626; color: #fff; border-color: #b91c1c; }
-  .id-grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 10px 12px;
-  }
+  .id-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px 12px; }
   @media (max-width: 860px) { .id-grid { grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 520px) { .id-grid { grid-template-columns: 1fr; } }
-  .field label {
-    display: block;
-    font-size: 11px;
-    font-weight: 700;
-    color: #334155;
-    text-transform: uppercase;
-    margin-bottom: 4px;
-  }
-  input, select {
-    width: 100%;
-    font: inherit;
-    font-size: 13px;
-    padding: 7px 9px;
-    border: 1px solid var(--line-strong);
-    border-radius: 8px;
-    background: #f8fafc;
-    color: var(--ink);
-  }
+  .field label { display: block; font-size: 11px; font-weight: 700; color: #334155; text-transform: uppercase; margin-bottom: 4px; }
+  input, select { width: 100%; font: inherit; font-size: 13px; padding: 7px 9px; border: 1px solid var(--line-strong); border-radius: 8px; background: #f8fafc; color: var(--ink); }
   .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-  .row label {
-    font-size: 12px;
-    font-weight: 600;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    color: #334155;
-  }
+  .row label { font-size: 12px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; color: #334155; }
   .row input[type="range"] { width: 100px; padding: 0; }
   .row select, .row input[type="number"] { width: auto; padding: 5px 8px; font-size: 12px; }
-  .pot-box {
-    background: #fef3c7;
-    border: 1px solid #f59e0b;
-    padding: 4px 10px;
-    border-radius: 8px;
-  }
-  .ohm-box {
-    background: #dcfce7;
-    border: 1px solid #16a34a;
-    padding: 4px 10px;
-    border-radius: 8px;
-  }
+  .pot-box { background: #fef3c7; border: 1px solid #f59e0b; padding: 4px 10px; border-radius: 8px; }
+  .ohm-box { background: #dcfce7; border: 1px solid #16a34a; padding: 4px 10px; border-radius: 8px; }
   .scroll { overflow-x: auto; }
-  #bench {
-    display: block;
-    width: 100%;
-    min-width: 860px;
-    background: #dbeafe;
-    border: 2px solid #93c5fd;
-    border-radius: 10px;
-    margin-top: 10px;
-  }
-  #bench text {
-    font-family: system-ui, -apple-system, sans-serif;
-    text-anchor: middle;
-    user-select: none;
-  }
+  #bench { display: block; width: 100%; min-width: 860px; background: #dbeafe; border: 2px solid #93c5fd; border-radius: 10px; margin-top: 10px; }
+  #bench text { font-family: system-ui, -apple-system, sans-serif; text-anchor: middle; user-select: none; }
   .t { cursor: pointer; }
   .inst { cursor: grab; }
   .inst:active { cursor: grabbing; }
-  #msg {
-    margin: 10px 0 0;
-    padding: 8px 12px;
-    border-radius: 8px;
-    background: #eff6ff;
-    border: 1px solid #bfdbfe;
-    color: #1e3a8a;
-    font-size: 13px;
-    font-weight: 700;
-  }
+  #msg { margin: 10px 0 0; padding: 8px 12px; border-radius: 8px; background: #eff6ff; border: 1px solid #bfdbfe; color: #1e3a8a; font-size: 13px; font-weight: 700; }
   #msg.warn { background: #fef2f2; border-color: #fecaca; color: #b91c1c; }
   #msg.ok { background: #ecfdf5; border-color: #a7f3d0; color: #065f46; }
-  .sim-panel {
-    background: #f8fafc;
-    border: 1px solid var(--line-strong);
-    border-radius: 10px;
-    padding: 12px 14px;
-    margin-top: 10px;
-  }
-  /* PW3 & PW5: tunjuk panel sendiri sahaja */
-  section.card:has(> #panelPW3:not(.hidden)) > :not(#panelPW3),
-  section.card:has(> #panelPW5:not(.hidden)) > :not(#panelPW5) { display: none !important; }
-  #panelPW3, #panelPW5 { margin-top: 0; }
+  .sim-panel { background: #f8fafc; border: 1px solid var(--line-strong); border-radius: 10px; padding: 12px 14px; margin-top: 10px; }
+  /* PW3 sahaja diasingkan. PW4 & PW5 kekalkan breadboard bench supaya pelajar boleh pasang litar */
+  section.card:has(> #panelPW3:not(.hidden)) > :not(#panelPW3) { display: none !important; }
+  #panelPW3 { margin-top: 0; }
   .hidden { display: none !important; }
-  .kpi {
-    display: inline-block;
-    background: #e0f2fe;
-    color: #0f172a;
-    border: 1px solid #7dd3fc;
-    border-radius: 8px;
-    padding: 6px 12px;
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 12.5px;
-    font-weight: 800;
-  }
-  @page {
-    size: A4 portrait;
-    margin: 10mm;
-  }
+  .kpi { display: inline-block; background: #e0f2fe; color: #0f172a; border: 1px solid #7dd3fc; border-radius: 8px; padding: 6px 12px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; font-weight: 800; }
+  @page { size: A4 portrait; margin: 10mm; }
   @media print {
-    body {
-      background: #ffffff;
-      color: #000000;
-    }
-    main {
-      max-width: none;
-      margin: 0;
-      padding: 0;
-    }
-    .no-print,
-    button,
-    input[type="file"] {
-      display: none !important;
-    }
-    header.topbar,
-    section.card,
-    .sim-panel {
-      box-shadow: none !important;
-      break-inside: avoid;
-      page-break-inside: avoid;
-    }
-    header.topbar {
-      -webkit-print-color-adjust: exact;
-      print-color-adjust: exact;
-      margin-bottom: 10px;
-      padding: 12px 18px;
-    }
-    section.card {
-      border: 1px solid #cbd5e1;
-      padding: 12px 14px;
-      margin-bottom: 10px;
-    }
-    .scroll {
-      overflow: visible !important;
-    }
-    #bench,
-    #oscSvg,
-    #acBenchSvg {
-      min-width: 0 !important;
-      width: 100% !important;
-      height: auto !important;
-    }
+    body { background: #ffffff; color: #000000; }
+    main { max-width: none; margin: 0; padding: 0; }
+    .no-print, button, input[type="file"] { display: none !important; }
+    header.topbar, section.card, .sim-panel { box-shadow: none !important; break-inside: avoid; page-break-inside: avoid; }
+    header.topbar { -webkit-print-color-adjust: exact; print-color-adjust: exact; margin-bottom: 10px; padding: 12px 18px; }
+    section.card { border: 1px solid #cbd5e1; padding: 12px 14px; margin-bottom: 10px; }
+    .scroll { overflow: visible !important; }
+    #bench, #oscSvg, #acBenchSvg { min-width: 0 !important; width: 100% !important; height: auto !important; }
   }
 </style>
 </head>
@@ -363,25 +129,11 @@
     <div class="brand-left">
       <svg class="brand-emblem" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-label="CircuitUkur Logo">
         <defs>
-          <linearGradient id="cuBlue" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#38bdf8"/>
-            <stop offset="100%" stop-color="#1d4ed8"/>
-          </linearGradient>
-          <linearGradient id="cuRed" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#f87171"/>
-            <stop offset="100%" stop-color="#dc2626"/>
-          </linearGradient>
-          <linearGradient id="cuGold" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#fde047"/>
-            <stop offset="100%" stop-color="#d97706"/>
-          </linearGradient>
-          <linearGradient id="cuNeedle" x1="0%" y1="100%" x2="100%" y2="0%">
-            <stop offset="0%" stop-color="#cbd5e1"/>
-            <stop offset="100%" stop-color="#ffffff"/>
-          </linearGradient>
+          <linearGradient id="cuBlue" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#1d4ed8"/></linearGradient>
+          <linearGradient id="cuRed" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#f87171"/><stop offset="100%" stop-color="#dc2626"/></linearGradient>
+          <linearGradient id="cuGold" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#fde047"/><stop offset="100%" stop-color="#d97706"/></linearGradient>
+          <linearGradient id="cuNeedle" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#cbd5e1"/><stop offset="100%" stop-color="#ffffff"/></linearGradient>
         </defs>
-
-        <!-- Clean arc segments (blue & red) -->
         <g fill="none" stroke-width="5.5" stroke-linecap="butt">
           <path d="M50,15 A35,35 0 0,1 74.7,25.3" stroke="url(#cuBlue)"/>
           <path d="M77.5,28.5 A35,35 0 0,1 85,50" stroke="url(#cuRed)"/>
@@ -390,50 +142,32 @@
           <path d="M22.5,71.5 A35,35 0 0,1 15,50" stroke="url(#cuBlue)"/>
           <path d="M25.3,25.3 A35,35 0 0,1 46,15.2" stroke="url(#cuRed)"/>
         </g>
-
-        <!-- Inner dial track & ticks -->
         <circle cx="50" cy="50" r="26" fill="#0f233c" stroke="#334155" stroke-width="1.5"/>
         <g stroke="#e2e8f0" stroke-width="1.8" stroke-linecap="round">
-          <line x1="29" y1="50" x2="34" y2="50"/>
-          <line x1="31.8" y1="39.5" x2="35.8" y2="41.8"/>
-          <line x1="39.5" y1="31.8" x2="41.8" y2="35.8"/>
-          <line x1="50" y1="29" x2="50" y2="34"/>
-          <line x1="60.5" y1="31.8" x2="58.2" y2="35.8" stroke="#facc15"/>
-          <line x1="68.2" y1="39.5" x2="64.2" y2="41.8" stroke="#ef4444"/>
+          <line x1="29" y1="50" x2="34" y2="50"/><line x1="31.8" y1="39.5" x2="35.8" y2="41.8"/>
+          <line x1="39.5" y1="31.8" x2="41.8" y2="35.8"/><line x1="50" y1="29" x2="50" y2="34"/>
+          <line x1="60.5" y1="31.8" x2="58.2" y2="35.8" stroke="#facc15"/><line x1="68.2" y1="39.5" x2="64.2" y2="41.8" stroke="#ef4444"/>
         </g>
-
-        <!-- Diagonal gold pins / nodes -->
         <g stroke="url(#cuGold)" stroke-width="3" stroke-linecap="round">
-          <line x1="20" y1="20" x2="32" y2="32"/>
-          <circle cx="17" cy="17" r="3.5" fill="#0c1b2e"/>
-          <line x1="80" y1="20" x2="68" y2="32"/>
-          <circle cx="83" cy="17" r="3.5" fill="#0c1b2e"/>
-          <line x1="20" y1="80" x2="36" y2="64"/>
-          <circle cx="17" cy="83" r="3.5" fill="#0c1b2e"/>
-          <line x1="80" y1="80" x2="68" y2="68"/>
-          <circle cx="83" cy="83" r="3.5" fill="#0c1b2e"/>
+          <line x1="20" y1="20" x2="32" y2="32"/><circle cx="17" cy="17" r="3.5" fill="#0c1b2e"/>
+          <line x1="80" y1="20" x2="68" y2="32"/><circle cx="83" cy="17" r="3.5" fill="#0c1b2e"/>
+          <line x1="20" y1="80" x2="36" y2="64"/><circle cx="17" cy="83" r="3.5" fill="#0c1b2e"/>
+          <line x1="80" y1="80" x2="68" y2="68"/><circle cx="83" cy="83" r="3.5" fill="#0c1b2e"/>
         </g>
-
-        <!-- Horizontal cyan waveform trace -->
         <path d="M56,54 L63,54 L67,44 L73,63 L78,54 L88,54" fill="none" stroke="#38bdf8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
         <circle cx="91" cy="54" r="3" fill="#0c1b2e" stroke="#38bdf8" stroke-width="2.2"/>
-
-        <!-- Crisp metallic white analog needle -->
         <polygon points="46.5,52.5 72,27 52.5,53.5" fill="url(#cuNeedle)"/>
         <circle cx="50" cy="50" r="6.5" fill="#cbd5e1" stroke="#0c1b2e" stroke-width="2"/>
         <circle cx="50" cy="50" r="2.8" fill="#0c1b2e"/>
       </svg>
-
       <div class="brand-text">
         <h1><span class="title-circuit">Circuit</span><span class="title-ukur">Ukur</span></h1>
         <div class="brand-subtitle">VIRTUAL ELECTRICAL MEASUREMENT TRAINER</div>
       </div>
     </div>
-
     <span class="brand-badge">Politeknik Ibrahim Sultan</span>
   </header>
 
-  <!-- STUDENT & GROUP IDENTIFICATION PANEL -->
   <section class="card" id="idPanel">
     <div class="serial-bar" id="serialBar">
       <span id="serialText">NO SIRI: — | REG: — | —</span>
@@ -454,61 +188,50 @@
         <input type="file" id="loadFile" accept=".json,application/json" style="display:none">
       </div>
     </div>
-
     <div class="id-grid">
       <div class="field"><label for="fProg">PROGRAMME</label><input id="fProg" placeholder="e.g. DEE"></div>
       <div class="field"><label for="fLec1">LECTURER 1</label><input id="fLec1" placeholder="e.g. CIK NUR HAFIZAH"></div>
       <div class="field"><label for="fLec2">LECTURER 2 (OPT)</label><input id="fLec2" placeholder="Optional"></div>
       <div class="field"><label for="fS1Name">STUDENT 1 NAME *</label><input id="fS1Name" placeholder="Full Name"></div>
-
       <div class="field"><label for="fS1Reg">STUDENT 1 REG NO *</label><input id="fS1Reg" placeholder="e.g. 09DEE25F1001"></div>
       <div class="field"><label for="fS2Name">STUDENT 2 NAME</label><input id="fS2Name" placeholder="Optional"></div>
       <div class="field"><label for="fS2Reg">STUDENT 2 REG NO</label><input id="fS2Reg" placeholder="Optional"></div>
     </div>
-
     <div class="field" style="margin-top:12px">
       <label for="fTask">PRACTICAL WORK TASK</label>
       <select id="fTask">
         <option value="PW1">PW1: DC Meter (Multirange Analogue Meter + Zero-Adjust &amp; Parallax)</option>
         <option value="PW2">PW2: Analogue Multimeter (Sanwa Ranges) &amp; Digital Multimeter (UNI-T UT33D+)</option>
         <option value="PW3">PW3: Oscilloscope &amp; Function Generator (Attenuator ×1 / ×10)</option>
-        <option value="PW4">PW4: Wheatstone's Bridge + Galvanometer (Null) + AC Bridge (Maxwell Bridge)</option>
-        <option value="PW5">PW5: Power Meter, kWh, Solar PV (SDG 7 &amp; 13) + Clamp Meter (AC)</option>
+        <option value="PW4">PW4: Wheatstone's Bridge + Galvanometer (Null) + AC Bridge (Maxwell-Wien Bridge)</option>
+        <option value="PW5">PW5: Power Meter (Wattmeter), kWh, Solar PV (SDG 7 &amp; 13) + Clamp Meter</option>
       </select>
     </div>
   </section>
 
-  <!-- 1. EQUIPMENT & BREADBOARD WORKBENCH -->
   <section class="card">
-    <h2>1. Select Equipment &amp; Resistors (Breadboard Workbench)</h2>
+    <h2>1. Select Equipment &amp; Components (Breadboard Workbench)</h2>
     <div class="row no-print" id="tray" style="margin-bottom:10px"></div>
 
     <div class="row no-print" style="margin-bottom:8px">
-      <label>Supply (0–20 V) <input id="vs" type="range" min="0" max="20" step="0.5" value="10"> <strong id="vsLbl">10.0 V</strong></label>
-      <button type="button" id="pow">Power ON</button>
+      <label>DC Supply (0–20 V) <input id="vs" type="range" min="0" max="20" step="0.5" value="12"> <strong id="vsLbl">12.0 V</strong></label>
+      <button type="button" id="pow">DC Power ON</button>
+      <label>AC Supply <input id="acTopV" type="range" min="1" max="24" step="1" value="10"> <strong id="acTopVLbl">10 Vrms</strong></label>
+      <label>Freq <input id="acTopF" type="range" min="50" max="5000" step="50" value="1000"> <strong id="acTopFLbl">1000 Hz</strong></label>
+      <button type="button" id="acPowTop" class="sel">AC Power ON</button>
       <label>Range V <select id="rV"><option>3</option><option selected>10</option><option>30</option></select></label>
       <label>Range mA <select id="rA"><option>3</option><option selected>10</option><option>30</option></select></label>
       <label>AMM Range <select id="ammMode">
-        <optgroup label="DCV">
-          <option>DCV 0.25</option><option>DCV 2.5</option><option>DCV 5</option><option selected>DCV 10</option><option>DCV 50</option><option>DCV 100</option><option>DCV 500</option>
-        </optgroup>
-        <optgroup label="DCA">
-          <option>DCA 50µ</option><option>DCA 2.5m</option><option>DCA 25m</option><option>DCA 0.25A</option>
-        </optgroup>
-        <optgroup label="OHMS (Ω)">
-          <option>Ω ×1</option><option>Ω ×10</option><option>Ω ×100</option><option>Ω ×1k</option>
-        </optgroup>
+        <optgroup label="DCV"><option>DCV 0.25</option><option>DCV 2.5</option><option>DCV 5</option><option selected>DCV 10</option><option>DCV 50</option><option>DCV 100</option><option>DCV 500</option></optgroup>
+        <optgroup label="ACV"><option>ACV 10</option><option>ACV 50</option><option>ACV 250</option><option>ACV 1000</option></optgroup>
+        <optgroup label="DCA"><option>DCA 50µ</option><option>DCA 2.5m</option><option>DCA 25m</option><option>DCA 0.25A</option></optgroup>
+        <optgroup label="OHMS (Ω)"><option>Ω ×1</option><option>Ω ×10</option><option>Ω ×100</option><option>Ω ×1k</option></optgroup>
       </select></label>
       <label>DMM (UNI-T UT33D+) <select id="dmmMode">
-        <optgroup label="DCV">
-          <option>DCV 200m</option><option>DCV 2000m</option><option selected>DCV 20</option><option>DCV 200</option><option>DCV 600</option>
-        </optgroup>
-        <optgroup label="DCA">
-          <option>DCA 2000µ</option><option>DCA 20m</option><option>DCA 200m</option><option>DCA 10A</option>
-        </optgroup>
-        <optgroup label="Resistance (Ω)">
-          <option>Ω 200</option><option>Ω 2000</option><option>Ω 20k</option><option>Ω 200k</option><option>Ω 20M</option><option>Ω 200M</option>
-        </optgroup>
+        <optgroup label="DCV"><option>DCV 200m</option><option>DCV 2000m</option><option selected>DCV 20</option><option>DCV 200</option><option>DCV 600</option></optgroup>
+        <optgroup label="ACV"><option>ACV 200</option><option>ACV 600</option></optgroup>
+        <optgroup label="DCA"><option>DCA 2000µ</option><option>DCA 20m</option><option>DCA 200m</option><option>DCA 10A</option></optgroup>
+        <optgroup label="Resistance (Ω)"><option>Ω 200</option><option>Ω 2000</option><option>Ω 20k</option><option>Ω 200k</option><option>Ω 20M</option><option>Ω 200M</option></optgroup>
       </select></label>
       <button type="button" id="undo">Undo Wire</button>
       <button type="button" id="clr" class="danger">Clear Bench</button>
@@ -529,27 +252,15 @@
       <h3 style="margin:0 0 8px;color:#1e3a5f">PW3 — Oscilloscope &amp; Function Generator</h3>
       <div class="row" style="margin-bottom:8px">
         <label>Waveform <select id="fgWave"><option value="sine">Sine</option><option value="square">Square</option><option value="triangle">Triangle</option></select></label>
-        <label>Freq
-          <input id="fgFreq" type="number" min="0.1" max="1000" step="0.1" value="1" style="width:72px">
-          <select id="fgFreqUnit">
-            <option value="1">Hz</option>
-            <option value="1000" selected>kHz</option>
-          </select>
+        <label>Freq <input id="fgFreq" type="number" min="0.1" max="1000" step="0.1" value="1" style="width:72px">
+          <select id="fgFreqUnit"><option value="1">Hz</option><option value="1000" selected>kHz</option></select>
         </label>
-        <label>Vpp (V)
-          <input id="fgVpp" type="number" min="0.1" max="30" step="0.1" value="6" style="width:68px">
-        </label>
+        <label>Vpp (V) <input id="fgVpp" type="number" min="0.1" max="30" step="0.1" value="6" style="width:68px"></label>
         <label>Volts/div <select id="oscVdiv"><option value="0.5">0.5 V</option><option value="1">1 V</option><option value="2" selected>2 V</option><option value="5">5 V</option></select></label>
         <label>Time/div <select id="oscTdiv">
-          <option value="0.005">5 µs</option>
-          <option value="0.01">10 µs</option>
-          <option value="0.02">20 µs</option>
-          <option value="0.05">50 µs</option>
-          <option value="0.1">100 µs</option>
-          <option value="0.2">0.2 ms</option>
-          <option value="0.5" selected>0.5 ms</option>
-          <option value="1">1 ms</option>
-          <option value="2">2 ms</option>
+          <option value="0.005">5 µs</option><option value="0.01">10 µs</option><option value="0.02">20 µs</option>
+          <option value="0.05">50 µs</option><option value="0.1">100 µs</option><option value="0.2">0.2 ms</option>
+          <option value="0.5" selected>0.5 ms</option><option value="1">1 ms</option><option value="2">2 ms</option>
         </select></label>
         <label>Probe Attenuator <select id="fgAtt"><option value="1">×1</option><option value="10">×10</option></select></label>
       </div>
@@ -559,7 +270,6 @@
         <button type="button" id="oscResetPos" style="padding:4px 10px;font-size:11px">Reset Pos</button>
       </div>
       <div style="display:grid;grid-template-columns:220px 1fr;gap:12px;margin-bottom:10px;align-items:stretch">
-        <!-- Function Generator Mockup -->
         <div style="background:#1e293b;border:2px solid #0f172a;border-radius:10px;padding:12px;color:#f8fafc;display:flex;flex-direction:column;justify-content:center">
           <div style="font-size:10px;font-weight:800;color:#93c5fd;letter-spacing:.05em;margin-bottom:6px">FUNCTION GENERATOR</div>
           <div style="background:#020617;border:1px solid #334155;border-radius:6px;padding:10px;font-family:ui-monospace,monospace">
@@ -568,7 +278,6 @@
           </div>
           <div style="margin-top:8px;font-size:10px;color:#cbd5e1;line-height:1.3">Output: BNC CH1 → Scope Probe</div>
         </div>
-        <!-- Oscilloscope Screen -->
         <div style="background:#0f172a;border:2px solid #334155;border-radius:10px;padding:10px">
           <div style="font-size:11px;font-weight:800;color:#38bdf8;letter-spacing:.05em;margin-bottom:6px">DIGITAL OSCILLOSCOPE (CH1)</div>
           <svg id="oscSvg" viewBox="0 0 640 220" style="width:100%;height:auto;background:#f8fafc;border:1.5px solid #94a3b8;border-radius:6px;display:block"></svg>
@@ -578,9 +287,9 @@
     </div>
 
     <div id="panelPW4" class="sim-panel hidden">
-      <h3 style="margin:0 0 8px;color:#1e3a5f">PW4 — Procedure C: AC Bridge (Maxwell Bridge)</h3>
+      <h3 style="margin:0 0 8px;color:#1e3a5f">PW4 — Procedure C: AC Bridge (Maxwell-Wien Bridge)</h3>
       <div class="row" style="margin-bottom:8px;padding:8px 10px;background:#e0f2fe;border:1px solid #7dd3fc;border-radius:8px">
-        <strong style="color:#0369a1">⚡ AC Power Supply (Source):</strong>
+        <strong style="color:#0369a1">AC Power Supply (Source):</strong>
         <label>AC Voltage (V<sub>rms</sub>) <input id="acSrcV" type="range" min="1" max="24" step="1" value="10"> <strong id="acSrcVLbl">10 V<sub>rms</sub></strong></label>
         <label>Frequency (Hz) <input id="acSrcF" type="range" min="50" max="5000" step="50" value="1000"> <strong id="acSrcFLbl">1000 Hz</strong></label>
         <button type="button" id="acSrcPow" class="sel">AC Source: ON</button>
@@ -595,23 +304,15 @@
     </div>
 
     <div id="panelPW5" class="sim-panel hidden">
-      <h3 style="margin:0 0 8px;color:#1e3a5f">PW5 — Interactive AC Power, kWh, Solar PV &amp; Clamp Meter Bench</h3>
+      <h3 style="margin:0 0 8px;color:#1e3a5f">PW5 — Power Meter (DC Breadboard Above) &amp; AC kWh / Solar PV / Clamp Meter</h3>
       <div class="row" style="margin-bottom:8px">
         <label>AC Load Power (W) <input id="acLoadW" type="range" min="100" max="2000" step="50" value="500"> <strong id="acLoadWLbl">500 W</strong></label>
         <label>Power Factor (cos θ) <input id="acPF" type="range" min="0.5" max="1.0" step="0.05" value="0.9"> <strong id="acPFLbl">0.90</strong></label>
-        <label>Energy Source
-          <select id="acEnergySrc">
-            <option value="grid">Grid Supply (TNB)</option>
-            <option value="solar">Solar PV (SDG 7 &amp; 13)</option>
-          </select>
-        </label>
+        <label>Energy Source <select id="acEnergySrc"><option value="grid">Grid Supply (TNB)</option><option value="solar">Solar PV (SDG 7 &amp; 13)</option></select></label>
         <button type="button" id="acBenchPow" class="sel">AC Supply: ON</button>
         <button type="button" id="acResetWire" style="font-size:11px">Reset AC Wires</button>
       </div>
-      <div class="scroll">
-        <svg id="acBenchSvg" viewBox="0 0 880 250" style="width:100%;min-width:740px;background:#e0f2fe;border:1.5px solid #7dd3fc;border-radius:10px;display:block;margin-bottom:8px"></svg>
-      </div>
-      <div id="acBenchMsg" style="font-size:12px;font-weight:700;color:#1e3a8a;margin-bottom:8px">Click two banana terminals (e.g. AC L → Wattmeter IN, Wattmeter OUT → Load L, Load N → AC N) to wire the AC circuit, then click a wire to clamp!</div>
+      <div class="scroll"><svg id="acBenchSvg" viewBox="0 0 880 250" style="width:100%;min-width:740px;background:#e0f2fe;border:1.5px solid #7dd3fc;border-radius:10px;display:block;margin-bottom:8px"></svg></div>
       <div class="row"><span class="kpi" id="pwOut">Wattmeter = 0 W | I_clamp = 0.00 A | Est. kWh/month = 0.0 kWh</span></div>
     </div>
   </section>
@@ -624,42 +325,65 @@ const $ = id => document.getElementById(id);
 
 const ITEMS = {
   psu: 'DC Power Supply',
-  vm: 'Analogue Voltmeter',
-  am: 'Analogue Milliammeter',
+  acpsu: 'AC Power Supply',
+  vm: 'Analogue Voltmeter (DC)',
+  am: 'Analogue Milliammeter (DC)',
+  acvm: 'AC Voltmeter (Vrms)',
+  acam: 'AC Milliammeter (mArms)',
+  wm: 'Wattmeter (W)',
   galv: 'Galvanometer (Null)',
+  acdet: 'AC Null Detector (D)',
   amm: 'Analogue Multimeter (AMM)',
   dmm: 'Digital Multimeter (UT33D+)',
+  scope: 'Oscilloscope Probe',
   bb: 'Breadboard'
 };
 
 const RS = {
+  '10':   [10,    ['#7a3e12','#111111','#111111']],
+  '100':  [100,   ['#7a3e12','#111111','#7a3e12']],
+  '200':  [200,   ['#dc2626','#111111','#7a3e12']],
+  '220':  [220,   ['#dc2626','#dc2626','#7a3e12']],
+  '270':  [270,   ['#dc2626','#7e22ce','#7a3e12']],
+  '330':  [330,   ['#f97316','#f97316','#7a3e12']],
+  '470':  [470,   ['#eab308','#7e22ce','#7a3e12']],
   '1k':   [1000,  ['#7a3e12','#111111','#dc2626']],
   '1.5k': [1500,  ['#7a3e12','#16a34a','#dc2626']],
   '2.2k': [2200,  ['#dc2626','#dc2626','#dc2626']],
   '4.7k': [4700,  ['#eab308','#7e22ce','#dc2626']],
   '10k':  [10000, ['#7a3e12','#111111','#f97316']],
-  'POT':  [4700,  ['#0284c7','#0284c7','#0284c7']]
+  'POT':  [4700,  ['#0284c7','#0284c7','#0284c7']],
+  'L1':   [60,    ['#facc15','#eab308','#f59e0b']],
+  'Lx':   [50,    ['#d97706','#92400e','#f59e0b']],
+  'C4':   [1e-7,  ['#0284c7','#0369a1','#38bdf8']]
 };
 
 const ID_FIELDS = ['fProg','fLec1','fLec2','fS1Name','fS1Reg','fS2Name','fS2Reg','fTask'];
 
 let locked = false;
-let have = { psu: true, vm: true, am: true, galv: false, amm: false, dmm: false, bb: true };
+let have = { psu: true, acpsu: false, vm: true, am: true, acvm: false, acam: false, wm: false, galv: false, acdet: false, amm: false, dmm: false, scope: false, bb: true };
 let res = [];
 let wires = [];
 let first = null, pick = null, pickCol = null, on = false;
-let val = { V: 0, A: 0, G: 0, AMM_V: 0, AMM_A: 0, AMM_R: Infinity, DMM: 0 };
+let acSrcOn = true;
+let val = { V: 0, A: 0, AC_V: 0, AC_A: 0, W: 0, G: 0, AMM_V: 0, AMM_ACV: 0, AMM_A: 0, AMM_R: Infinity, DMM: 0 };
 
 const pos = {
   'p+': [68, 210],  'p-': [158, 210],
+  'ac~': [68, 210], 'acN': [158, 210],
   'V+': [310, 224], 'V-': [430, 224],
   'A+': [560, 224], 'A-': [680, 224],
+  'AV+': [270, 224], 'AV-': [370, 224],
+  'AA+': [590, 224], 'AA-': [690, 224],
+  'WI+': [730, 224], 'WI-': [780, 224], 'WV+': [830, 224], 'WV-': [880, 224],
   'G+': [810, 224], 'G-': [920, 224],
+  'N+': [810, 224], 'N-': [920, 224],
   'M+': [296, 220], 'M-': [444, 220],
-  'D+': [560, 224], 'D-': [680, 224]
+  'D+': [560, 224], 'D-': [680, 224],
+  'S+': [730, 224], 'S-': [830, 224]
 };
 
-let instX = { psu: 113, vm: 320, amm: 480, am: 620, dmm: 760, galv: 890 };
+let instX = { psu: 113, acpsu: 120, vm: 340, acvm: 310, amm: 480, am: 590, acam: 650, wm: 825, dmm: 760, galv: 890, acdet: 470, scope: 830 };
 let dragInst = null, dragOffX = 0;
 const sessionStamp = new Date();
 
@@ -668,10 +392,7 @@ function computeSerial() {
   const reg = (($('fS1Reg') && $('fS1Reg').value) || 'NO-REG').trim().toUpperCase() || 'NO-REG';
   const sig = `${task}|${reg}|${wires.length}|${res.length}|${sessionStamp.toISOString().slice(0, 16)}`;
   let h = 2166136261;
-  for (let i = 0; i < sig.length; i++) {
-    h ^= sig.charCodeAt(i);
-    h = Math.imul(h, 16777619);
-  }
+  for (let i = 0; i < sig.length; i++) { h ^= sig.charCodeAt(i); h = Math.imul(h, 16777619); }
   const hex = (h >>> 0).toString(16).toUpperCase().padStart(8, '0');
   const dt = sessionStamp.toLocaleString('en-GB', { hour12: false });
   return { serial: `${task}-MC-${hex}`, reg, dt };
@@ -683,20 +404,25 @@ function updateSerialBar() {
   const badge = $('circuitBadge');
   if (badge) {
     const ok = wires.length > 0 && res.length > 0;
-    badge.textContent = ok
-      ? `WIRES: ${wires.length} | RES: ${res.length} (CONNECTED)`
-      : `WIRES: ${wires.length} | RES: ${res.length} (NO CONNECTION)`;
+    badge.textContent = ok ? `WIRES: ${wires.length} | COMP: ${res.length} (CONNECTED)` : `WIRES: ${wires.length} | COMP: ${res.length} (NO CONNECTION)`;
     badge.className = ok ? 'pill-ok' : 'pill-warn';
   }
 }
 
 function syncTermPos() {
-  pos['p+'] = [instX.psu - 45, 208];  pos['p-'] = [instX.psu + 45, 208];
-  pos['V+'] = [instX.vm  - 60, 218];  pos['V-'] = [instX.vm  + 60, 218];
-  pos['A+'] = [instX.am  - 60, 218];  pos['A-'] = [instX.am  + 60, 218];
-  pos['G+'] = [instX.galv - 55, 218]; pos['G-'] = [instX.galv + 55, 218];
-  pos['M+'] = [instX.amm - 74, 218];  pos['M-'] = [instX.amm + 74, 218];
-  pos['D+'] = [instX.dmm - 60, 218];  pos['D-'] = [instX.dmm + 60, 218];
+  pos['p+'] = [instX.psu - 45, 208];    pos['p-'] = [instX.psu + 45, 208];
+  pos['ac~'] = [instX.acpsu - 45, 208]; pos['acN'] = [instX.acpsu + 45, 208];
+  pos['V+'] = [instX.vm  - 60, 218];    pos['V-'] = [instX.vm  + 60, 218];
+  pos['A+'] = [instX.am  - 60, 218];    pos['A-'] = [instX.am  + 60, 218];
+  pos['AV+'] = [instX.acvm - 55, 218];  pos['AV-'] = [instX.acvm + 55, 218];
+  pos['AA+'] = [instX.acam - 55, 218];  pos['AA-'] = [instX.acam + 55, 218];
+  pos['WI+'] = [instX.wm - 66, 218];    pos['WI-'] = [instX.wm - 22, 218];
+  pos['WV+'] = [instX.wm + 22, 218];    pos['WV-'] = [instX.wm + 66, 218];
+  pos['G+'] = [instX.galv - 55, 218];   pos['G-'] = [instX.galv + 55, 218];
+  pos['N+'] = [instX.acdet - 55, 218];  pos['N-'] = [instX.acdet + 55, 218];
+  pos['M+'] = [instX.amm - 74, 218];    pos['M-'] = [instX.amm + 74, 218];
+  pos['D+'] = [instX.dmm - 60, 218];    pos['D-'] = [instX.dmm + 60, 218];
+  pos['S+'] = [instX.scope - 50, 218];  pos['S-'] = [instX.scope + 50, 218];
 }
 syncTermPos();
 
@@ -745,17 +471,14 @@ $('btnPng').onclick = () => {
   const t = $('fTask').value;
   const [svgId, h, outId, title] =
     t === 'PW3' ? ['oscSvg', 674, 'oscOut', 'DIGITAL OSCILLOSCOPE (CH1)'] :
-    t === 'PW5' ? ['acBenchSvg', 557, 'pwOut', 'AC POWER BENCH'] :
                   ['bench', 1240, null, 'VIRTUAL WORKBENCH'];
   const svg = $(svgId);
   const serializer = new XMLSerializer();
   let source = serializer.serializeToString(svg);
-  if (!source.includes('xmlns="http://www.w3.org/2000/svg"')) {
-    source = source.replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"');
-  }
+  if (!source.includes('xmlns="http://www.w3.org/2000/svg"')) source = source.replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"');
   source = source.replace('<svg ', `<svg width="1960" height="${h}" `);
   const css = [...document.styleSheets].flatMap(sh => { try { return [...sh.cssRules]; } catch { return []; } })
-    .map(r => r.cssText).filter(t => t.startsWith('#bench')).join(' ').replace(/#bench/g, 'svg');
+    .map(r => r.cssText).filter(x => x.startsWith('#bench')).join(' ').replace(/#bench/g, 'svg');
   source = source.replace(/(<svg[^>]*>)/, `$1<style>${css}</style>`);
   const svgBlob = new Blob([source], { type: 'image/svg+xml;charset=utf-8' });
   const url = URL.createObjectURL(svgBlob);
@@ -763,74 +486,39 @@ $('btnPng').onclick = () => {
   img.onload = () => {
     try {
       const canvas = document.createElement('canvas');
-      canvas.width = 1960;
-      canvas.height = 465 + h + (outId ? 60 : 5);
+      canvas.width = 1960; canvas.height = 465 + h + (outId ? 60 : 5);
       const ctx = canvas.getContext('2d');
-      if (!ctx) throw new Error('Canvas is not available');
-      ctx.fillStyle = '#ffffff';
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-      ctx.fillStyle = '#0f172a';
-      ctx.fillRect(0, 0, canvas.width, 112);
-      ctx.fillStyle = '#fca5a5';
-      ctx.font = 'bold 24px Arial';
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, canvas.width, 112);
+      ctx.fillStyle = '#fca5a5'; ctx.font = 'bold 24px Arial';
       ctx.fillText('JABATAN KEJURUTERAAN ELEKTRIK (JKE) • POLITEKNIK IBRAHIM SULTAN', 48, 42);
-      ctx.fillStyle = '#ffffff';
-      ctx.font = 'bold 38px Arial';
+      ctx.fillStyle = '#ffffff'; ctx.font = 'bold 38px Arial';
       ctx.fillText('CircuitUkur PIS — Virtual Electrical Measurement Trainer', 48, 88);
-
-      ctx.fillStyle = '#9a3412';
-      ctx.font = 'bold 25px Arial';
+      ctx.fillStyle = '#9a3412'; ctx.font = 'bold 25px Arial';
       ctx.fillText('STUDENT & GROUP IDENTIFICATION', 48, 158);
-      ctx.fillStyle = '#0f172a';
-      ctx.font = 'bold 18px monospace';
+      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 18px monospace';
       ctx.fillText($('serialText').textContent + (outId ? '' : '  [' + $('circuitBadge').textContent + ']'), 48, 186);
-      const fields = [
-        ['Programme', 'fProg'], ['Lecturer 1', 'fLec1'], ['Lecturer 2', 'fLec2'],
-        ['Student 1', 'fS1Name'], ['Student 1 Reg. No.', 'fS1Reg'],
-        ['Student 2', 'fS2Name'], ['Student 2 Reg. No.', 'fS2Reg'],
-        ['Practical Work', 'fTask']
-      ];
+      const fields = [['Programme','fProg'],['Lecturer 1','fLec1'],['Lecturer 2','fLec2'],['Student 1','fS1Name'],['Student 1 Reg. No.','fS1Reg'],['Student 2','fS2Name'],['Student 2 Reg. No.','fS2Reg'],['Practical Work','fTask']];
       fields.forEach((item, i) => {
-        const col = i % 2, row = Math.floor(i / 2);
-        const x = 48 + col * 930, y = 222 + row * 48;
-        ctx.fillStyle = '#475569'; ctx.font = 'bold 17px Arial';
-        ctx.fillText(item[0].toUpperCase(), x, y);
+        const col = i % 2, row = Math.floor(i / 2), x = 48 + col * 930, y = 222 + row * 48;
+        ctx.fillStyle = '#475569'; ctx.font = 'bold 17px Arial'; ctx.fillText(item[0].toUpperCase(), x, y);
         ctx.fillStyle = '#111827'; ctx.font = '20px Arial';
-        const value = $(item[1]).value.trim() || '—';
-        ctx.fillText(value.length > 58 ? value.slice(0, 55) + '...' : value, x, y + 24);
+        const v = $(item[1]).value.trim() || '—';
+        ctx.fillText(v.length > 58 ? v.slice(0, 55) + '...' : v, x, y + 24);
       });
-      ctx.fillStyle = '#1e3a5f'; ctx.font = 'bold 25px Arial';
-      ctx.fillText(title, 48, 445);
+      ctx.fillStyle = '#1e3a5f'; ctx.font = 'bold 25px Arial'; ctx.fillText(title, 48, 445);
       ctx.drawImage(img, 0, 0, 1960, h, 0, 465, 1960, h);
-      if (outId) {
-        ctx.font = 'bold 18px monospace';
-        ctx.fillStyle = '#0f172a';
-        ctx.fillText($(outId).textContent, 48, 465 + h + 38);
-      }
-
+      if (outId) { ctx.font = 'bold 18px monospace'; ctx.fillStyle = '#0f172a'; ctx.fillText($(outId).textContent, 48, 465 + h + 38); }
       const task = $('fTask').value;
       if (asPdf) {
         const pdf = new window.jspdf.jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
         pdf.addImage(canvas.toDataURL('image/jpeg', 0.92), 'JPEG', 5, 5, 200, 200 * canvas.height / canvas.width);
         pdf.save(`CircuitUkur_PIS_${task}_Submission.pdf`);
-        say(`Saved CircuitUkur_PIS_${task}_Submission.pdf`, 'ok');
       } else {
-        const a = document.createElement('a');
-        a.download = `CircuitUkur_PIS_${task}_Submission.png`;
-        a.href = canvas.toDataURL('image/png');
+        const a = document.createElement('a'); a.download = `CircuitUkur_PIS_${task}_Submission.png`; a.href = canvas.toDataURL('image/png');
         document.body.appendChild(a); a.click(); a.remove();
-        say(`Saved CircuitUkur_PIS_${task}_Submission.png`, 'ok');
       }
-    } catch (err) {
-      console.error(err);
-      say('PNG export failed. Please use Print / Save PDF, or try another browser.', 'warn');
-    } finally {
-      URL.revokeObjectURL(url);
-    }
-  };
-  img.onerror = () => {
-    URL.revokeObjectURL(url);
-    say('Could not render the workbench for PNG export. Please try Chrome or Edge.', 'warn');
+    } finally { URL.revokeObjectURL(url); }
   };
   img.src = url;
 };
@@ -838,8 +526,8 @@ $('btnPng').onclick = () => {
 $('btnSave').onclick = () => {
   const idData = {}; ID_FIELDS.forEach(id => idData[id] = $(id).value);
   const blob = new Blob([JSON.stringify({ idData, have, res, wires, vs: $('vs').value, pot: $('potVal').value }, null, 2)], { type: 'application/json' });
-  const a = document.createElement('a'); a.download = 'MeterCraft_Work.json'; a.href = URL.createObjectURL(blob); a.click();
-  say('Work saved as MeterCraft_Work.json', 'ok');
+  const a = document.createElement('a'); a.download = 'CircuitUkur_Work.json'; a.href = URL.createObjectURL(blob); a.click();
+  say('Work saved as CircuitUkur_Work.json', 'ok');
 };
 $('btnLoad').onclick = () => $('loadFile').click();
 $('loadFile').onchange = e => {
@@ -849,11 +537,8 @@ $('loadFile').onchange = e => {
     try {
       const d = JSON.parse(ev.target.result);
       if (d.idData) ID_FIELDS.forEach(id => { if (d.idData[id] !== undefined) $(id).value = d.idData[id]; });
-      if (d.have) have = d.have;
-      if (d.res) res = d.res;
-      if (d.wires) wires = d.wires;
-      if (d.vs !== undefined) $('vs').value = d.vs;
-      if (d.pot !== undefined) $('potVal').value = d.pot;
+      if (d.have) have = d.have; if (d.res) res = d.res; if (d.wires) wires = d.wires;
+      if (d.vs !== undefined) $('vs').value = d.vs; if (d.pot !== undefined) $('potVal').value = d.pot;
       draw(); say('Work loaded.', 'ok');
     } catch { say('Invalid JSON file.', 'warn'); }
   };
@@ -865,22 +550,22 @@ $('fTask').onchange = () => {
   $('panelPW3').classList.toggle('hidden', t !== 'PW3');
   $('panelPW4').classList.toggle('hidden', t !== 'PW4');
   $('panelPW5').classList.toggle('hidden', t !== 'PW5');
-
-  if (t === 'PW1') have = { psu: true, vm: true, am: true, galv: false, amm: false, dmm: false, bb: true };
-  if (t === 'PW2') have = { psu: true, vm: false, am: false, galv: false, amm: true, dmm: true, bb: true };
-  if (t === 'PW4') have = { psu: true, vm: true, am: false, galv: true, amm: false, dmm: false, bb: true };
+  if (t === 'PW1') have = { psu: true, acpsu: false, vm: true, am: true, wm: false, galv: false, acdet: false, amm: false, dmm: false, scope: false, bb: true };
+  if (t === 'PW2') have = { psu: true, acpsu: false, vm: false, am: false, wm: false, galv: false, acdet: false, amm: true, dmm: true, scope: false, bb: true };
+  if (t === 'PW4') have = { psu: false, acpsu: true, vm: false, am: false, wm: false, galv: false, acdet: true, amm: false, dmm: false, scope: true, bb: true };
+  if (t === 'PW5') have = { psu: true, acpsu: false, vm: true, am: true, wm: true, galv: false, acdet: false, amm: false, dmm: false, scope: false, bb: true };
   updateSerialBar();
   draw();
 };
 
 function renderTray() {
   $('tray').innerHTML =
-    Object.entries(ITEMS).map(([k, v]) =>
-      `<button type="button" data-i="${k}" class="${have[k] ? 'sel' : ''}">${v}</button>`
-    ).join('') +
-    '<span style="font-weight:700;margin-left:8px;color:#334155">Resistors:</span>' +
+    Object.entries(ITEMS).map(([k, v]) => `<button type="button" data-i="${k}" class="${have[k] ? 'sel' : ''}">${v}</button>`).join('') +
+    '<span style="font-weight:700;margin-left:8px;color:#334155">Components:</span>' +
     Object.keys(RS).map(k =>
-      `<button type="button" data-r="${k}" class="${pick === k ? 'sel' : ''}">${k === 'POT' ? 'Pot 10k (Rx)' : k + 'Ω'}</button>`
+      `<button type="button" data-r="${k}" class="${pick === k ? 'sel' : ''}">${
+        k === 'POT' ? 'Pot 10k (Rx)' : k === 'L1' ? 'Bulb (L1)' : k === 'Lx' ? 'Inductor (Lx)' : k === 'C4' ? 'Capacitor (C4)' : k + 'Ω'
+      }</button>`
     ).join('');
 }
 
@@ -890,7 +575,7 @@ $('tray').onclick = e => {
   if (d.r) {
     if (!have.bb) return say('Enable the Breadboard first.', 'warn');
     pick = d.r; pickCol = null; first = null;
-    say(`Click two holes in different columns/strips to place ${d.r === 'POT' ? 'Pot 10k (Rx)' : d.r + 'Ω'}.`);
+    say(`Click two holes in different columns/strips to place ${d.r === 'POT' ? 'Pot 10k (Rx)' : d.r === 'L1' ? 'Bulb (L1)' : d.r === 'Lx' ? 'Inductor (Lx)' : d.r === 'C4' ? 'Capacitor (C4)' : d.r + 'Ω'}.`);
   }
   draw();
 };
@@ -904,25 +589,50 @@ function solve() {
   const union = (a, b) => { a = find(a); b = find(b); if (a !== b) par[a] = b; };
   wires.forEach(w => union(nodeOf(w[0]), nodeOf(w[1])));
 
-  const E = res.map(r => [nodeOf(r.n1), nodeOf(r.n2), r.k === 'POT' ? potR : r.ohm]);
-  if (have.vm) E.push(['V+', 'V-', 1e7]);
-  if (have.am) E.push(['A+', 'A-', 0.5]);
-  if (have.galv) E.push(['G+', 'G-', 1000]);
-
-  if (have.amm) {
-    if (ammM.startsWith('DCV')) E.push(['M+', 'M-', 1e7]);
-    else if (ammM.startsWith('DCA')) E.push(['M+', 'M-', 1.0]);
-  }
-  if (have.dmm) {
-    if (dmmM.startsWith('DCV')) E.push(['D+', 'D-', 1e7]);
-    else if (dmmM.startsWith('DCA')) E.push(['D+', 'D-', 0.5]);
-  }
+  const solveSource = (srcNode, gndNode, vSrc, active) => {
+    const E = res.map(r => [nodeOf(r.n1), nodeOf(r.n2), r.k === 'POT' ? potR : (r.k === 'C4' ? 1 / (2 * Math.PI * (+$('acSrcF').value || 1000) * r.ohm) : r.ohm)]);
+    if (have.vm) E.push(['V+', 'V-', 1e7]);
+    if (have.am) E.push(['A+', 'A-', 0.5]);
+    if (have.acvm) E.push(['AV+', 'AV-', 1e7]);
+    if (have.acam) E.push(['AA+', 'AA-', 0.5]);
+    if (have.wm) { E.push(['WI+', 'WI-', 0.5]); E.push(['WV+', 'WV-', 1e7]); }
+    if (have.galv) E.push(['G+', 'G-', 1000]);
+    if (have.acdet) E.push(['N+', 'N-', 1e6]);
+    if (have.amm) {
+      if (ammM.startsWith('DCV') || ammM.startsWith('ACV')) E.push(['M+', 'M-', 1e7]);
+      else if (ammM.startsWith('DCA')) E.push(['M+', 'M-', 1.0]);
+    }
+    if (have.dmm) {
+      if (dmmM.startsWith('DCV') || dmmM.startsWith('ACV')) E.push(['D+', 'D-', 1e7]);
+      else if (dmmM.startsWith('DCA')) E.push(['D+', 'D-', 0.5]);
+    }
+    const gnd = find(gndNode), src = find(srcNode);
+    if (active && gnd === src) return null;
+    const raw = [...E.flatMap(e => [e[0], e[1]]), 'p+', 'p-', 'ac~', 'acN', 'V+', 'V-', 'A+', 'A-', 'AV+', 'AV-', 'AA+', 'AA-', 'WI+', 'WI-', 'WV+', 'WV-', 'G+', 'G-', 'N+', 'N-', 'M+', 'M-', 'D+', 'D-'];
+    const ids = [...new Set(raw.map(find))].filter(n => n !== gnd && !(n === src && active));
+    const n = ids.length;
+    const M = ids.map(() => Array(n + 1).fill(0));
+    ids.forEach((_, i) => M[i][i] = 1e-10);
+    E.forEach(([a, b, R]) => {
+      a = find(a); b = find(b); const g = 1 / Math.max(1e-3, R);
+      [[a, b], [b, a]].forEach(([p, q]) => {
+        const i = ids.indexOf(p); if (i < 0) return;
+        M[i][i] += g; const j = ids.indexOf(q);
+        if (j >= 0) M[i][j] -= g; else if (q === src && active) M[i][n] += g * vSrc;
+      });
+    });
+    for (let i = 0; i < n; i++) for (let k = 0; k < n; k++) if (k !== i) {
+      const f = M[k][i] / M[i][i]; for (let j = i; j <= n; j++) M[k][j] -= f * M[i][j];
+    }
+    return a => { a = find(a); if (a === gnd) return 0; if (a === src && active) return vSrc; const i = ids.indexOf(a); return i >= 0 ? M[i][n] / M[i][i] : 0; };
+  };
 
   const measureOhms = (pNode, nNode) => {
     const a = find(pNode), b = find(nNode);
     if (a === b) return 0;
     let gSum = 0;
     res.forEach(r => {
+      if (r.k === 'C4') return;
       const n1 = find(nodeOf(r.n1)), n2 = find(nodeOf(r.n2));
       const valR = r.k === 'POT' ? potR : r.ohm;
       if ((n1 === a && n2 === b) || (n1 === b && n2 === a)) gSum += 1 / valR;
@@ -931,123 +641,145 @@ function solve() {
     for (let i = 0; i < res.length; i++) {
       for (let j = i + 1; j < res.length; j++) {
         const r1 = res[i], r2 = res[j];
+        if (r1.k === 'C4' || r2.k === 'C4') continue;
         const a1 = find(nodeOf(r1.n1)), b1 = find(nodeOf(r1.n2));
         const a2 = find(nodeOf(r2.n1)), b2 = find(nodeOf(r2.n2));
         const v1 = r1.k === 'POT' ? potR : r1.ohm;
         const v2 = r2.k === 'POT' ? potR : r2.ohm;
         const ends1 = [a1, b1], ends2 = [a2, b2];
         const mid = ends1.find(x => ends2.includes(x) && x !== a && x !== b);
-        if (mid && ends1.includes(a) && ends2.includes(b)) return v1 + v2;
-        if (mid && ends1.includes(b) && ends2.includes(a)) return v1 + v2;
+        if (mid && (ends1.includes(a) && ends2.includes(b) || ends1.includes(b) && ends2.includes(a))) return v1 + v2;
       }
     }
     return Infinity;
   };
 
-  const gnd = find('p-'), src = find('p+');
-  const vs = on ? +$('vs').value : 0;
-  if (on && gnd === src) return { short: true };
+  const vDC = solveSource('p+', 'p-', +$('vs').value, on);
+  const vAC = solveSource('ac~', 'acN', +$('acSrcV').value, acSrcOn);
+  if ((on && !vDC) || (acSrcOn && !vAC)) return { short: true };
 
-  const raw = [...E.flatMap(e => [e[0], e[1]]), 'p+', 'p-', 'V+', 'V-', 'A+', 'A-', 'G+', 'G-', 'M+', 'M-', 'D+', 'D-'];
-  const ids = [...new Set(raw.map(find))].filter(n => n !== gnd && !(n === src && on));
-  const n = ids.length;
-  const M = ids.map(() => Array(n + 1).fill(0));
-  ids.forEach((_, i) => M[i][i] = 1e-10);
-
-  E.forEach(([a, b, R]) => {
-    a = find(a); b = find(b);
-    const g = 1 / R;
-    [[a, b], [b, a]].forEach(([p, q]) => {
-      const i = ids.indexOf(p); if (i < 0) return;
-      M[i][i] += g;
-      const j = ids.indexOf(q);
-      if (j >= 0) M[i][j] -= g;
-      else if (q === src && on) M[i][n] += g * vs;
-    });
-  });
-
-  for (let i = 0; i < n; i++) {
-    for (let k = 0; k < n; k++) {
-      if (k !== i) {
-        const f = M[k][i] / M[i][i];
-        for (let j = i; j <= n; j++) M[k][j] -= f * M[i][j];
-      }
-    }
-  }
-  const v = a => {
-    a = find(a);
-    if (a === gnd) return 0;
-    if (a === src && on) return vs;
-    const i = ids.indexOf(a);
-    return i >= 0 ? M[i][n] / M[i][i] : 0;
-  };
-
+  const v = vDC || (() => 0);
+  const va = vAC || (() => 0);
+  const wIdc = have.wm ? (v('WI+') - v('WI-')) / 0.5 : 0;
+  const wVdc = have.wm ? (v('WV+') - v('WV-')) : 0;
+  const wIac = have.wm ? (va('WI+') - va('WI-')) / 0.5 : 0;
+  const wVac = have.wm ? (va('WV+') - va('WV-')) : 0;
+  const wP = (wVdc * wIdc) + (wVac * wIac);
   const ammR = ammM.startsWith('Ω') ? measureOhms('M+', 'M-') : Infinity;
   const dmmR = dmmM.startsWith('Ω') ? measureOhms('D+', 'D-') : Infinity;
 
   return {
+    vNode: v,
+    vaNode: va,
     V: have.vm ? v('V+') - v('V-') : 0,
     A: have.am ? (v('A+') - v('A-')) / 0.5 * 1000 : 0,
+    AC_V: have.acvm ? Math.abs(va('AV+') - va('AV-')) : 0,
+    AC_A: have.acam ? Math.abs(va('AA+') - va('AA-')) / 0.5 * 1000 : 0,
+    AC_DET: have.acdet ? Math.abs(va('N+') - va('N-')) * 1000 : 0,
+    W: have.wm ? wP : 0,
     G: have.galv ? (v('G+') - v('G-')) / 1000 * 1e6 : 0,
     AMM_V: have.amm ? v('M+') - v('M-') : 0,
+    AMM_ACV: have.amm ? Math.abs(va('M+') - va('M-')) : 0,
     AMM_A: have.amm ? (v('M+') - v('M-')) / 1.0 : 0,
     AMM_R: ammR,
-    DMM: have.dmm ? (dmmM.startsWith('DCV') ? v('D+') - v('D-') : dmmM.startsWith('DCA') ? (v('D+') - v('D-')) / 0.5 : dmmR) : 0
+    DMM: have.dmm ? (
+      dmmM.startsWith('DCV') ? v('D+') - v('D-') :
+      dmmM.startsWith('ACV') ? Math.abs(va('D+') - va('D-')) :
+      dmmM.startsWith('DCA') ? (v('D+') - v('D-')) / 0.5 : dmmR
+    ) : 0
   };
 }
 
 function termSVG(id, lbl) {
   const [x, y] = pos[id];
-  const isPos = id[1] === '+';
-  if (id.startsWith('p')) {
+  const isPos = id.endsWith('+') || id === 'ac~';
+  if (id.startsWith('p') || id.startsWith('ac')) {
     return `<g class="t" data-n="${id}">
       <circle cx="${x}" cy="${y}" r="13.5" fill="${isPos ? '#dc2626' : '#18181b'}" stroke="${first === id ? '#f59e0b' : (isPos ? '#991b1b' : '#09090b')}" stroke-width="2.5"/>
       <circle cx="${x}" cy="${y}" r="9.5" fill="${isPos ? '#ef4444' : '#27272a'}" stroke="${isPos ? '#b91c1c' : '#3f3f46'}" stroke-width="1"/>
       <circle cx="${x}" cy="${y}" r="5.5" fill="#18181b" stroke="#ca8a04" stroke-width="1.6"/>
-      <text x="${x}" y="${y + 28}" style="font-size:13px;font-weight:800;fill:#1f2937">${lbl}</text>
+      <text x="${x}" y="${y + 28}" style="font-size:12px;font-weight:800;fill:#1f2937">${lbl}</text>
     </g>`;
   }
-  const lblColor = '#fff';
   return `<g class="t" data-n="${id}">
-    <circle cx="${x}" cy="${y}" r="11" fill="${isPos ? '#dc2626' : '#0f172a'}" stroke="${first === id ? '#f59e0b' : '#ffffff'}" stroke-width="3"/>
-    <text x="${x}" y="${y + 23}" style="font-size:11px;font-weight:800;fill:${lblColor}">${lbl}</text>
+    <circle cx="${x}" cy="${y}" r="10.5" fill="${isPos ? '#dc2626' : '#0f172a'}" stroke="${first === id ? '#f59e0b' : '#ffffff'}" stroke-width="2.8"/>
+    <text x="${x}" y="${y + 22}" style="font-size:10px;font-weight:800;fill:#fff">${lbl}</text>
   </g>`;
 }
 
 function drawWideMeter(cx, key, title, unit) {
   const rng = +$('r' + key).value;
-  const is10 = rng === 10;
   const f = Math.max(-0.08, Math.min(1.08, val[key] / rng + (+$('z' + key).value) / 100));
   const P = (a, r) => [cx + r * Math.sin(a * Math.PI / 180), 178 - r * Math.cos(a * Math.PI / 180)];
-  let s = `<rect x="${cx - 115}" y="14" width="230" height="242" rx="12" fill="#0f172a" stroke="#334155" stroke-width="2"/>`;
-  s += `<rect x="${cx - 105}" y="24" width="210" height="160" rx="6" fill="#fefdf8"/>`;
-  const m1 = P(-40, 86), m2 = P(40, 86);
-  s += `<path d="M${m1[0]},${m1[1]} A86,86 0 0,1 ${m2[0]},${m2[1]}" fill="none" stroke="#94a3b8" stroke-width="6" opacity="0.5"/>`;
+  let s = `<rect x="${cx - 110}" y="14" width="220" height="242" rx="12" fill="#0f172a" stroke="#334155" stroke-width="2"/>`;
+  s += `<rect x="${cx - 100}" y="24" width="200" height="160" rx="6" fill="#fefdf8"/>`;
   for (let i = 0; i <= 30; i++) {
-    const a = -46 + i * 92 / 30;
-    const isMaj = i % 5 === 0;
+    const a = -46 + i * 92 / 30, isMaj = i % 5 === 0;
     const p = P(a, 108), q = P(a, isMaj ? 95 : 102);
-    s += `<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="${is10 ? '#94a3b8' : '#0f172a'}" stroke-width="${isMaj ? 1.8 : 0.9}"/>`;
-    if (isMaj) {
-      const t = P(a, 118);
-      s += `<text x="${t[0]}" y="${t[1] + 3}" style="font-size:9.5px;font-weight:700;fill:${is10 ? '#94a3b8' : '#0f172a'}">${i}</text>`;
-    }
-  }
-  for (let i = 0; i <= 50; i++) {
-    const a = -46 + i * 92 / 50;
-    const isMaj = i % 10 === 0;
-    const p = P(a, 78), q = P(a, isMaj ? 68 : 73);
-    s += `<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="${is10 ? '#1d4ed8' : '#93c5fd'}" stroke-width="${isMaj ? 1.5 : 0.7}"/>`;
-    if (isMaj) {
-      const t = P(a, 58);
-      s += `<text x="${t[0]}" y="${t[1] + 3}" style="font-size:8.5px;font-weight:800;fill:${is10 ? '#1d4ed8' : '#93c5fd'}">${i / 5}</text>`;
-    }
+    s += `<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="#0f172a" stroke-width="${isMaj ? 1.8 : 0.9}"/>`;
+    if (isMaj) { const t = P(a, 118); s += `<text x="${t[0]}" y="${t[1] + 3}" style="font-size:9px;font-weight:700;fill:#0f172a">${i}</text>`; }
   }
   const e = P(-46 + f * 92, 105);
-  s += `<text x="${cx}" y="150" style="font-size:13px;font-weight:800;fill:#0f172a">${unit}</text>`;
-  s += `<text x="${cx}" y="168" style="font-size:9.5px;font-weight:700;fill:${is10 ? '#1d4ed8' : '#334155'}">${title}, 0–${rng} ${unit} (Read ${is10 ? '0–10' : '0–30'})</text>`;
+  s += `<text x="${cx}" y="148" style="font-size:13px;font-weight:800;fill:#0f172a">${unit}</text>`;
+  s += `<text x="${cx}" y="168" style="font-size:9.5px;font-weight:700;fill:#334155">${title}, 0–${rng} ${unit}</text>`;
   s += `<line x1="${cx}" y1="178" x2="${e[0]}" y2="${e[1]}" stroke="#dc2626" stroke-width="2.2"/>`;
   s += `<circle cx="${cx}" cy="178" r="6" fill="#334155"/>`;
+  return s;
+}
+function drawACMeter(cx, title, unit, valNum, maxRng) {
+  let s = `<rect x="${cx - 96}" y="14" width="192" height="242" rx="12" fill="#0f172a" stroke="#0284c7" stroke-width="2.2"/>`;
+  s += `<rect x="${cx - 82}" y="26" width="164" height="64" rx="6" fill="#020617" stroke="#38bdf8" stroke-width="1.5"/>`;
+  s += `<text x="${cx}" y="58" style="font-size:21px;font-weight:800;fill:#38bdf8;font-family:monospace">${valNum.toFixed(2)} ${unit}</text>`;
+  s += `<text x="${cx}" y="79" style="font-size:9px;font-weight:800;fill:#fde68a">${title} (TRUE RMS ~)</text>`;
+  const pct = Math.max(0, Math.min(1, valNum / maxRng));
+  s += `<rect x="${cx - 72}" y="112" width="144" height="12" rx="6" fill="#1e293b" stroke="#475569"/>`;
+  s += `<rect x="${cx - 72}" y="112" width="${(144 * pct).toFixed(1)}" height="12" rx="6" fill="#38bdf8"/>`;
+  s += `<text x="${cx}" y="148" style="font-size:9px;font-weight:700;fill:#cbd5e1">0 — ${maxRng} ${unit} Auto-Range</text>`;
+  s += `<text x="${cx}" y="166" style="font-size:8.5px;font-weight:700;fill:#94a3b8">${unit.startsWith('V') ? 'Connect parallel to AC load' : 'Connect series in AC loop'}</text>`;
+  return s;
+}
+
+function drawWattmeter(cx) {
+  const wVal = isFinite(val.W) ? val.W : 0;
+  const isMilli = Math.abs(wVal) < 1;
+  const disp = isMilli ? `${(wVal * 1000).toFixed(1)} mW` : `${wVal.toFixed(3)} W`;
+  let s = `<rect x="${cx - 98}" y="14" width="196" height="242" rx="12" fill="#0f172a" stroke="#f59e0b" stroke-width="2.2"/>`;
+  s += `<rect x="${cx - 84}" y="26" width="168" height="64" rx="6" fill="#020617" stroke="#facc15" stroke-width="1.5"/>`;
+  s += `<text x="${cx}" y="58" style="font-size:20px;font-weight:800;fill:#facc15;font-family:monospace">${disp}</text>`;
+  s += `<text x="${cx}" y="79" style="font-size:9px;font-weight:800;fill:#fde68a">WATTMETER (P = V × I)</text>`;
+  const pct = Math.max(0, Math.min(1, isMilli ? Math.abs(wVal) / 1.0 : Math.abs(wVal) / 5));
+  s += `<rect x="${cx - 74}" y="110" width="148" height="12" rx="6" fill="#1e293b" stroke="#475569"/>`;
+  s += `<rect x="${cx - 74}" y="110" width="${(148 * pct).toFixed(1)}" height="12" rx="6" fill="#f59e0b"/>`;
+  s += `<text x="${cx - 44}" y="148" style="font-size:8.5px;font-weight:800;fill:#fca5a5">Current Coil</text>`;
+  s += `<text x="${cx - 44}" y="160" style="font-size:7.5px;font-weight:700;fill:#cbd5e1">(Series: I+, I−)</text>`;
+  s += `<text x="${cx + 44}" y="148" style="font-size:8.5px;font-weight:800;fill:#93c5fd">Voltage Coil</text>`;
+  s += `<text x="${cx + 44}" y="160" style="font-size:7.5px;font-weight:700;fill:#cbd5e1">(Parallel: V+, V−)</text>`;
+  s += `<line x1="${cx}" y1="138" x2="${cx}" y2="170" stroke="#334155" stroke-width="1.2"/>`;
+  return s;
+}
+
+function drawACDetector(cx) {
+  const mv = acSrcOn ? (val.AC_DET || 0) : 0;
+  const bal = acSrcOn && mv < 25;
+  let s = `<rect x="${cx - 95}" y="14" width="190" height="242" rx="12" fill="#0f172a" stroke="#334155" stroke-width="2"/>`;
+  s += `<rect x="${cx - 82}" y="26" width="164" height="62" rx="6" fill="#020617" stroke="${bal ? '#22c55e' : '#f59e0b'}" stroke-width="1.5"/>`;
+  s += `<text x="${cx}" y="56" style="font-size:20px;font-weight:800;fill:${!acSrcOn ? '#94a3b8' : (bal ? '#4ade80' : '#facc15')};font-family:monospace">${acSrcOn ? mv.toFixed(1) : 'OFF'} mV</text>`;
+  s += `<text x="${cx}" y="78" style="font-size:9px;font-weight:700;fill:#86efac">AC NULL DETECTOR (D)</text>`;
+  s += `<circle cx="${cx}" cy="136" r="24" fill="#1e293b" stroke="${bal ? '#22c55e' : '#64748b'}" stroke-width="2.5"/>`;
+  s += `<text x="${cx}" y="141" style="font-size:13px;font-weight:800;fill:${bal ? '#4ade80' : '#facc15'}">${bal ? '0' : '~'}</text>`;
+  s += `<text x="${cx}" y="178" style="font-size:9px;font-weight:700;fill:#cbd5e1">Connect B &amp; D (AC only)</text>`;
+  return s;
+}
+
+function drawScopeProbe(cx) {
+  let s = `<rect x="${cx - 95}" y="14" width="190" height="242" rx="12" fill="#0f172a" stroke="#334155" stroke-width="2"/>`;
+  s += `<text x="${cx}" y="38" style="font-size:10.5px;font-weight:800;fill:#38bdf8">OSCILLOSCOPE PROBE</text>`;
+  s += `<rect x="${cx - 82}" y="48" width="164" height="84" rx="6" fill="#020617" stroke="#334155" stroke-width="1.5"/>`;
+  s += `<line x1="${cx - 82}" y1="90" x2="${cx + 82}" y2="90" stroke="#1e293b" stroke-width="1"/>`;
+  s += `<path d="M${cx - 76},90 Q${cx - 56},${acSrcOn ? 62 : 90} ${cx - 38},90 T${cx},90 T${cx + 38},90 T${cx + 76},90" fill="none" stroke="#38bdf8" stroke-width="1.8" opacity="0.85"/>`;
+  s += `<text x="${cx}" y="152" style="font-size:9.5px;font-weight:700;fill:#fde68a">CH2 • ${acSrcOn ? 'ACTIVE' : 'IDLE'}</text>`;
+  s += `<text x="${cx}" y="170" style="font-size:9px;font-weight:700;fill:#cbd5e1">Connect CH+ &amp; GND to</text>`;
+  s += `<text x="${cx}" y="183" style="font-size:9px;font-weight:700;fill:#cbd5e1">check output signal</text>`;
   return s;
 }
 
@@ -1058,11 +790,8 @@ function drawGalv(cx) {
   let s = `<rect x="${cx - 102}" y="14" width="204" height="242" rx="12" fill="#0f172a" stroke="#334155" stroke-width="2"/>`;
   s += `<rect x="${cx - 92}" y="24" width="184" height="160" rx="6" fill="#fefdf8"/>`;
   for (let i = -50; i <= 50; i += 10) {
-    const a = (i / 50) * 44;
-    const p = P(a, 102), q = P(a, i === 0 ? 86 : 92);
+    const a = (i / 50) * 44, p = P(a, 102), q = P(a, i === 0 ? 86 : 92);
     s += `<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="${i === 0 ? '#15803d' : '#0f172a'}" stroke-width="${i === 0 ? 2.5 : 1.3}"/>`;
-    const t = P(a, 112);
-    s += `<text x="${t[0]}" y="${t[1] + 3}" style="font-size:8.5px;font-weight:700;fill:${i === 0 ? '#15803d' : '#0f172a'}">${i}</text>`;
   }
   const e = P(-44 + f * 88, 98);
   s += `<text x="${cx}" y="138" style="font-size:18px;font-weight:800;fill:#0f172a">G</text>`;
@@ -1078,14 +807,14 @@ function drawAMM(cx) {
   const pivotY = 128;
   const P = (a, r) => [cx + r * Math.sin(a * Math.PI / 180), pivotY - r * Math.cos(a * Math.PI / 180)];
   const ohmTable = [
-    { v: Infinity, f: 0.00 }, { v: 500, f: 0.06 }, { v: 100, f: 0.14 }, { v: 50, f: 0.22 },
-    { v: 20, f: 0.34 }, { v: 10, f: 0.45 }, { v: 5, f: 0.56 }, { v: 4, f: 0.62 },
-    { v: 3, f: 0.68 }, { v: 2, f: 0.76 }, { v: 1, f: 0.86 }, { v: 0, f: 1.00 }
+    { v: Infinity, f: 0.00 }, { v: 2000, f: 0.03 }, { v: 1000, f: 0.055 }, { v: 500, f: 0.09 },
+    { v: 200, f: 0.14 }, { v: 100, f: 0.21 }, { v: 50, f: 0.30 }, { v: 30, f: 0.39 },
+    { v: 20, f: 0.48 }, { v: 10, f: 0.62 }, { v: 5, f: 0.77 }, { v: 2, f: 0.90 }, { v: 0, f: 1.00 }
   ];
   function ohmToFrac(rDial) {
     if (!isFinite(rDial) || rDial < 0) return 0;
     if (rDial <= 0) return 1;
-    if (rDial >= 500) return Math.max(0, 0.06 * (500 / rDial));
+    if (rDial >= 2000) return Math.max(0, 0.03 * (2000 / rDial));
     for (let i = 1; i < ohmTable.length - 1; i++) {
       const hi = ohmTable[i], lo = ohmTable[i + 1];
       if (rDial <= hi.v && rDial >= lo.v) {
@@ -1105,6 +834,8 @@ function drawAMM(cx) {
     else f = ohmToFrac(R / mult) + zOhm / 100;
   } else if (mode.startsWith('DCV')) {
     f = val.AMM_V / parseFloat(mode.split(' ')[1]);
+  } else if (mode.startsWith('ACV')) {
+    f = val.AMM_ACV / parseFloat(mode.split(' ')[1]);
   } else if (mode.startsWith('DCA')) {
     const raw = mode.split(' ')[1];
     const fsMap = { '50µ': 50e-6, '2.5m': 2.5e-3, '25m': 25e-3, '0.25A': 0.25 };
@@ -1113,33 +844,63 @@ function drawAMM(cx) {
   f = Math.max(-0.04, Math.min(1.05, f));
   const knobAngles = {
     'DCV 500': -18, 'DCV 100': -35, 'DCV 50': -52, 'DCV 10': -68, 'DCV 5': -84, 'DCV 2.5': -100, 'DCV 0.25': -116,
+    'ACV 10': 18, 'ACV 50': 35, 'ACV 250': 52, 'ACV 1000': 68,
     'DCA 50µ': -132, 'DCA 2.5m': -148, 'DCA 25m': -164, 'DCA 0.25A': 180,
     'Ω ×1': 160, 'Ω ×10': 142, 'Ω ×100': 124, 'Ω ×1k': 106
   };
   const kAng = knobAngles[mode] ?? -68;
   let s = `<rect x="${cx - 115}" y="12" width="230" height="244" rx="14" fill="#18181b" stroke="#09090b" stroke-width="2.5"/>`;
   s += `<rect x="${cx - 103}" y="20" width="206" height="104" rx="6" fill="#fefdf8" stroke="#3f3f46" stroke-width="1.5"/>`;
+
+  // 1. Skala Ω (Atas, hitam) dengan label 2k, 1k, 500...0
   const o1 = P(-46, 94), o2 = P(46, 94);
-  s += `<path d="M${o1[0]},${o1[1]} A94,94 0 0,1 ${o2[0]},${o2[1]}" fill="none" stroke="#15803d" stroke-width="1.6"/>`;
+  s += `<path d="M${o1[0]},${o1[1]} A94,94 0 0,1 ${o2[0]},${o2[1]}" fill="none" stroke="#111827" stroke-width="1.2"/>`;
   ohmTable.forEach(t => {
     const a = -46 + t.f * 92;
-    const p1 = P(a, 94), p2 = P(a, 88), pt = P(a, 100);
-    s += `<line x1="${p1[0]}" y1="${p1[1]}" x2="${p2[0]}" y2="${p2[1]}" stroke="#15803d" stroke-width="1.2"/>`;
-    s += `<text x="${pt[0]}" y="${pt[1] + 2}" style="font-size:5.5px;font-weight:800;fill:#15803d">${t.v === Infinity ? '∞' : t.v}</text>`;
+    const p1 = P(a, 94), p2 = P(a, 89), pt = P(a, 100);
+    s += `<line x1="${p1[0]}" y1="${p1[1]}" x2="${p2[0]}" y2="${p2[1]}" stroke="#111827" stroke-width="1.1"/>`;
+    const lbl = t.v === Infinity ? '∞' : (t.v >= 1000 ? (t.v / 1000) + 'k' : t.v);
+    s += `<text x="${pt[0]}" y="${pt[1] + 2}" style="font-size:4.7px;font-weight:800;fill:#111827">${lbl}</text>`;
   });
-  const v1 = P(-46, 79), v2 = P(46, 79);
-  s += `<path d="M${v1[0]},${v1[1]} A79,79 0 0,1 ${v2[0]},${v2[1]}" fill="none" stroke="#0f172a" stroke-width="1.4"/>`;
-  for (let i = 0; i <= 25; i++) {
-    const a = -46 + (i / 25) * 92;
-    const isMaj = i % 5 === 0;
-    const p1 = P(a, 79), p2 = P(a, isMaj ? 72 : 75);
-    s += `<line x1="${p1[0]}" y1="${p1[1]}" x2="${p2[0]}" y2="${p2[1]}" stroke="#0f172a" stroke-width="${isMaj ? 1.3 : 0.7}"/>`;
+  s += `<text x="${cx - 88}" y="70" style="font-size:5px;font-weight:800;fill:#111827">Ω</text>`;
+  s += `<text x="${cx + 88}" y="70" style="font-size:5px;font-weight:800;fill:#111827">Ω</text>`;
+
+  // Jalur cermin kelabu (mirror strip) di bawah skala Ω
+  const m1 = P(-46, 84.5), m2 = P(46, 84.5);
+  s += `<path d="M${m1[0]},${m1[1]} A84.5,84.5 0 0,1 ${m2[0]},${m2[1]}" fill="none" stroke="#cbd5e1" stroke-width="5"/>`;
+
+  // 2. Skala DCV, A (Hitam, 3 baris: 0-10, 0-50, 0-250)
+  const v1 = P(-46, 78), v2 = P(46, 78);
+  s += `<path d="M${v1[0]},${v1[1]} A78,78 0 0,1 ${v2[0]},${v2[1]}" fill="none" stroke="#0f172a" stroke-width="1.3"/>`;
+  for (let i = 0; i <= 50; i++) {
+    const a = -46 + (i / 50) * 92;
+    const isMaj = i % 10 === 0;
+    const isMid = i % 5 === 0;
+    const p1 = P(a, 78), p2 = P(a, isMaj ? 71 : (isMid ? 73.5 : 75.5));
+    s += `<line x1="${p1[0]}" y1="${p1[1]}" x2="${p2[0]}" y2="${p2[1]}" stroke="#0f172a" stroke-width="${isMaj ? 1.2 : 0.6}"/>`;
     if (isMaj) {
-      const t250 = P(a, 85), t50 = P(a, 67);
-      s += `<text x="${t250[0]}" y="${t250[1] + 2}" style="font-size:5.6px;font-weight:800;fill:#0f172a">${i * 10}</text>`;
-      s += `<text x="${t50[0]}" y="${t50[1] + 2}" style="font-size:5.2px;font-weight:700;fill:#0f172a">${i * 2}</text>`;
+      const t10 = P(a, 66.5), t50 = P(a, 61.5), t250 = P(a, 56.5);
+      s += `<text x="${t10[0]}" y="${t10[1] + 2}" style="font-size:4.8px;font-weight:800;fill:#0f172a">${i / 5}</text>`;
+      s += `<text x="${t50[0]}" y="${t50[1] + 2}" style="font-size:4.6px;font-weight:700;fill:#0f172a">${i}</text>`;
+      s += `<text x="${t250[0]}" y="${t250[1] + 2}" style="font-size:4.6px;font-weight:700;fill:#0f172a">${i * 5}</text>`;
     }
   }
+  s += `<text x="${cx - 86}" y="86" style="font-size:4.3px;font-weight:800;fill:#0f172a">DCV,A</text>`;
+  s += `<text x="${cx + 86}" y="86" style="font-size:4.3px;font-weight:800;fill:#0f172a">DCV,A</text>`;
+
+  // 3. Skala ACV (Merah, bawah)
+  const ac1 = P(-46, 51), ac2 = P(46, 51);
+  s += `<path d="M${ac1[0]},${ac1[1]} A51,51 0 0,1 ${ac2[0]},${ac2[1]}" fill="none" stroke="#dc2626" stroke-width="1.2"/>`;
+  for (let i = 0; i <= 50; i++) {
+    const a = -46 + (i / 50) * 92;
+    const isMaj = i % 10 === 0;
+    const isMid = i % 5 === 0;
+    const p1 = P(a, 51), p2 = P(a, isMaj ? 46.5 : (isMid ? 48 : 49.5));
+    s += `<line x1="${p1[0]}" y1="${p1[1]}" x2="${p2[0]}" y2="${p2[1]}" stroke="#dc2626" stroke-width="${isMaj ? 1 : 0.55}"/>`;
+  }
+  s += `<text x="${cx - 64}" y="97" style="font-size:4.4px;font-weight:800;fill:#dc2626">ACV</text>`;
+  s += `<text x="${cx + 64}" y="97" style="font-size:4.4px;font-weight:800;fill:#dc2626">ACV</text>`;
+
   const tip = P(-46 + f * 92, 95);
   s += `<line x1="${cx}" y1="${pivotY}" x2="${tip[0]}" y2="${tip[1]}" stroke="#111827" stroke-width="1.7" stroke-linecap="round"/>`;
   s += `<circle cx="${cx}" cy="${pivotY}" r="5.5" fill="#d4d4d8" stroke="#52525b" stroke-width="1.2"/>`;
@@ -1160,13 +921,12 @@ function drawAMM(cx) {
 function drawDMM(cx) {
   const mode = $('dmmMode').value;
   const disp = isFinite(val.DMM) ? val.DMM.toFixed(2) : 'OL';
-  let s = `<rect x="${cx - 100}" y="14" width="200" height="242" rx="16" fill="#dc2626" stroke="#7f1d1d" stroke-width="3"/>`;
-  s += `<rect x="${cx - 88}" y="24" width="176" height="222" rx="10" fill="#1e293b"/>`;
+  let s = `<rect x="${cx - 98}" y="14" width="196" height="242" rx="16" fill="#dc2626" stroke="#7f1d1d" stroke-width="3"/>`;
+  s += `<rect x="${cx - 86}" y="24" width="172" height="222" rx="10" fill="#1e293b"/>`;
   s += `<text x="${cx}" y="40" style="font-size:10px;font-weight:800;fill:#f8fafc">UNI-T UT33D+</text>`;
-  s += `<rect x="${cx - 76}" y="48" width="152" height="48" rx="4" fill="#a3b18a" stroke="#334155" stroke-width="2"/>`;
+  s += `<rect x="${cx - 74}" y="48" width="148" height="48" rx="4" fill="#a3b18a" stroke="#334155" stroke-width="2"/>`;
   s += `<text x="${cx}" y="82" style="font-size:24px;font-weight:800;font-family:ui-monospace,monospace;fill:#0f172a">${disp}</text>`;
-  s += `<circle cx="${cx}" cy="146" r="30" fill="#0f172a" stroke="#64748b" stroke-width="2"/>`;
-  s += `<text x="${cx}" y="150" style="font-size:9px;font-weight:700;fill:#fde68a">${mode}</text>`;
+  s += `<text x="${cx}" y="150" style="font-size:10px;font-weight:700;fill:#fde68a">${mode}</text>`;
   return s;
 }
 
@@ -1198,11 +958,7 @@ function draw() {
   $('paraLbl').textContent = (+$('para').value) + '°';
   $('potLbl').textContent = (+$('potVal').value / 1000).toFixed(1) + ' kΩ';
   const r = solve();
-  val = r.short ? { V: 0, A: 0, G: 0, AMM_V: 0, AMM_A: 0, AMM_R: Infinity, DMM: 0 } : r;
-
-  if (on && ($('ammMode').value.startsWith('Ω') && have.amm || $('dmmMode').value.startsWith('Ω') && have.dmm)) {
-    say('⚠️ SAFETY WARNING: Turn Power OFF before measuring resistance (Ω) with a multimeter!', 'warn');
-  }
+  val = r.short ? { V: 0, A: 0, W: 0, G: 0, AMM_V: 0, AMM_A: 0, AMM_R: Infinity, DMM: 0 } : r;
 
   let s = '';
   if (have.psu) {
@@ -1211,18 +967,34 @@ function draw() {
       <rect x="${px - 95}" y="14" width="190" height="242" rx="16" fill="#d1d5db" stroke="#6b7280" stroke-width="2.5"/>
       <rect x="${px - 90}" y="19" width="180" height="232" rx="12" fill="#e5e7eb" stroke="#9ca3af" stroke-width="1.5"/>
       <rect x="${px - 76}" y="42" width="152" height="58" rx="8" fill="#1a0f0f" stroke="#d1d5db" stroke-width="2"/>
-      <rect x="${px - 60}" y="52" width="120" height="38" rx="4" fill="#2d1215" opacity="0.7"/>
-      <text x="${px}" y="80" style="fill:#ff4d4d;font-size:28px;font-weight:800;font-family:ui-monospace,monospace;letter-spacing:1px">${(+$('vs').value).toFixed(1)} V</text>
+      <text x="${px}" y="80" style="fill:#ff4d4d;font-size:28px;font-weight:800;font-family:ui-monospace,monospace">${(+$('vs').value).toFixed(1)} V</text>
       <text x="${px}" y="134" style="fill:#1f2937;font-size:12.5px;font-weight:800">DC Supply: <tspan fill="${on ? '#15803d' : '#b91c1c'}">${on ? 'ON' : 'OFF'}</tspan></text>
-      <circle cx="${px + 45}" cy="182" r="3.5" fill="${on ? '#22c55e' : '#9ca3af'}" stroke="#6b7280" stroke-width="0.8"/>
+      <circle cx="${px + 45}" cy="182" r="3.5" fill="${on ? '#22c55e' : '#9ca3af'}"/>
       ${termSVG('p+', '+')}${termSVG('p-', '−')}
     </g>`;
   }
+  if (have.acpsu) {
+    const px = instX.acpsu, acV = +$('acSrcV').value, acF = +$('acSrcF').value;
+    s += `<g class="inst" data-inst="acpsu">
+      <rect x="${px - 95}" y="14" width="190" height="242" rx="16" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5"/>
+      <rect x="${px - 76}" y="40" width="152" height="62" rx="8" fill="#0c1b2e" stroke="#38bdf8" stroke-width="2"/>
+      <text x="${px}" y="70" style="fill:#38bdf8;font-size:23px;font-weight:800;font-family:ui-monospace,monospace">${acV.toFixed(1)} Vrms</text>
+      <text x="${px}" y="92" style="fill:#fde68a;font-size:11px;font-weight:800;font-family:ui-monospace,monospace">${acF} Hz ~</text>
+      <text x="${px}" y="134" style="fill:#0f172a;font-size:12px;font-weight:800">AC Supply: <tspan fill="${acSrcOn ? '#15803d' : '#b91c1c'}">${acSrcOn ? 'ON' : 'OFF'}</tspan></text>
+      <circle cx="${px + 45}" cy="182" r="3.5" fill="${acSrcOn ? '#22c55e' : '#9ca3af'}"/>
+      ${termSVG('ac~', '~')}${termSVG('acN', 'N')}
+    </g>`;
+  }
   if (have.vm) s += `<g class="inst" data-inst="vm">` + drawWideMeter(instX.vm, 'V', 'Voltmeter', 'V') + termSVG('V+', '+') + termSVG('V-', '−') + `</g>`;
+  if (have.acvm) s += `<g class="inst" data-inst="acvm">` + drawACMeter(instX.acvm, 'AC VOLTMETER', 'Vrms', val.AC_V, 30) + termSVG('AV+', '~') + termSVG('AV-', 'COM') + `</g>`;
   if (have.amm) s += `<g class="inst" data-inst="amm">` + drawAMM(instX.amm) + termSVG('M+', '+') + termSVG('M-', '−') + `</g>`;
   if (have.am) s += `<g class="inst" data-inst="am">` + drawWideMeter(instX.am, 'A', 'Ammeter', 'mA') + termSVG('A+', '+') + termSVG('A-', '−') + `</g>`;
+  if (have.acam) s += `<g class="inst" data-inst="acam">` + drawACMeter(instX.acam, 'AC MILLIAMMETER', 'mArms', val.AC_A, 100) + termSVG('AA+', '~') + termSVG('AA-', 'COM') + `</g>`;
+  if (have.wm) s += `<g class="inst" data-inst="wm">` + drawWattmeter(instX.wm) + termSVG('WI+', 'I+') + termSVG('WI-', 'I−') + termSVG('WV+', 'V+') + termSVG('WV-', 'V−') + `</g>`;
   if (have.dmm) s += `<g class="inst" data-inst="dmm">` + drawDMM(instX.dmm) + termSVG('D+', '+') + termSVG('D-', '−') + `</g>`;
   if (have.galv) s += `<g class="inst" data-inst="galv">` + drawGalv(instX.galv) + termSVG('G+', '+') + termSVG('G-', '−') + `</g>`;
+  if (have.acdet) s += `<g class="inst" data-inst="acdet">` + drawACDetector(instX.acdet) + termSVG('N+', 'B') + termSVG('N-', 'D') + `</g>`;
+  if (have.scope) s += `<g class="inst" data-inst="scope">` + drawScopeProbe(instX.scope) + termSVG('S+', 'CH+') + termSVG('S-', 'GND') + `</g>`;
   if (have.bb) s += breadboardSVG();
 
   res.forEach((p, i) => {
@@ -1231,36 +1003,22 @@ function draw() {
     let ang = Math.atan2(y2 - y1, x2 - x1) * 180 / Math.PI;
     if (ang > 90 || ang < -90) ang += 180;
     const isPot = p.k === 'POT';
-    const drawX = isPot ? Math.min(x1, x2) + BB_DX : mx;
-    const drawY = isPot ? y1 : my;
-    const drawAng = isPot ? 0 : ang;
-    s += `<g class="t" data-x="${i}">${isPot ? '' : `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#64748b" stroke-width="3"/>`}<g transform="translate(${drawX},${drawY}) rotate(${drawAng})">${isPot
-      ? (() => {
-          const pv = +$('potVal').value;
-          const pAng = -135 + ((pv - 100) / 9900) * 270;
-          return `<line x1="-28" y1="-12" x2="-28" y2="0" stroke="#9ca3af" stroke-width="3.2" stroke-linecap="round"/>
-                  <line x1="0" y1="-12" x2="0" y2="0" stroke="#9ca3af" stroke-width="3.2" stroke-linecap="round"/>
-                  <line x1="28" y1="-12" x2="28" y2="0" stroke="#9ca3af" stroke-width="3.2" stroke-linecap="round"/>
-                  <circle cx="-28" cy="0" r="2.2" fill="#475569"/>
-                  <circle cx="0" cy="0" r="2.2" fill="#475569"/>
-                  <circle cx="28" cy="0" r="2.2" fill="#475569"/>
-                  <rect x="-32" y="-17" width="64" height="8" rx="1.5" fill="#92400e" stroke="#451a03" stroke-width="1"/>
-                  <circle cx="-28" cy="-13" r="1.4" fill="#d1d5db"/>
-                  <circle cx="0" cy="-13" r="1.4" fill="#d1d5db"/>
-                  <circle cx="28" cy="-13" r="1.4" fill="#d1d5db"/>
-                  <circle cx="0" cy="-29" r="14" fill="#d1d5db" stroke="#6b7280" stroke-width="1.5"/>
-                  <circle cx="0" cy="-29" r="8" fill="#9ca3af" stroke="#4b5563" stroke-width="1.2"/>
-                  <g transform="translate(0,-29) rotate(${pAng})">
-                    <circle cx="0" cy="0" r="5.2" fill="#e5e7eb" stroke="#6b7280" stroke-width="1"/>
-                    <line x1="0" y1="0" x2="0" y2="-5" stroke="#dc2626" stroke-width="1.8" stroke-linecap="round"/>
-                  </g>
-                  <rect x="-26" y="7" width="52" height="14" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="1"/>
-                  <text x="0" y="17" style="font-size:8.5px;font-weight:800;fill:#78350f">Rx ${(pv/1000).toFixed(1)}kΩ</text>`;
-        })()
-      : `<rect x="-24" y="-9" width="48" height="18" rx="5" fill="#e8d3a8" stroke="#92400e"/>
-         ${RS[p.k][1].map((c, j) => `<rect x="${-15 + j * 8}" y="-9" width="4" height="18" fill="${c}"/>`).join('')}
-         <rect x="13" y="-9" width="4" height="18" fill="#c9a227"/>
-         <text x="0" y="-12" style="font-size:9px;font-weight:800;fill:#0f172a">R${i + 1} ${p.k}Ω</text>`
+    const drawX = isPot ? Math.min(x1, x2) + BB_DX : mx, drawY = isPot ? y1 : my, drawAng = isPot ? 0 : ang;
+    const vDropDC = p.k === 'L1' && on && val.vNode ? Math.abs(val.vNode(nodeOf(p.n1)) - val.vNode(nodeOf(p.n2))) : 0;
+    const vDropAC = p.k === 'L1' && acSrcOn && val.vaNode ? Math.abs(val.vaNode(nodeOf(p.n1)) - val.vaNode(nodeOf(p.n2))) : 0;
+    const vDrop = Math.max(vDropDC, vDropAC);
+    const lit = p.k === 'L1' && vDrop > 0.05;
+    const glowOp = lit ? Math.min(0.9, 0.25 + vDrop / 3) : 0;
+    s += `<g class="t" data-x="${i}">${isPot ? '' : `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#64748b" stroke-width="3"/>`}<g transform="translate(${drawX},${drawY}) rotate(${drawAng})">${
+      isPot
+        ? `<rect x="-26" y="-12" width="52" height="24" rx="5" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/><text x="0" y="4" style="font-size:8.5px;font-weight:800;fill:#78350f">Rx ${(+$('potVal').value/1000).toFixed(1)}k</text>`
+        : p.k === 'L1'
+        ? `${lit ? `<circle cx="0" cy="0" r="24" fill="#fde047" opacity="${glowOp.toFixed(2)}"/>` : ''}<circle cx="0" cy="0" r="14" fill="${lit ? '#fef08a' : '#f1f5f9'}" stroke="${lit ? '#eab308' : '#64748b'}" stroke-width="2"/><path d="M-5,4 Q0,-8 5,4" fill="none" stroke="${lit ? '#d97706' : '#475569'}" stroke-width="1.8"/><text x="0" y="-18" style="font-size:9px;font-weight:800;fill:#0f172a">L1 (${vDrop.toFixed(1)}V)</text>`
+        : p.k === 'Lx'
+        ? `<rect x="-26" y="-10" width="52" height="20" rx="4" fill="#334155" stroke="#0f172a" stroke-width="1.5"/>${[-18,-12,-6,0,6,12,18].map(x => `<rect x="${x-2}" y="-11" width="4" height="22" rx="2" fill="#d97706" stroke="#78350f" stroke-width="0.6"/>`).join('')}<text x="0" y="-14" style="font-size:9px;font-weight:800;fill:#0f172a">Lx (Coil)</text>`
+        : p.k === 'C4'
+        ? `<ellipse cx="0" cy="0" rx="14" ry="10" fill="#0284c7" stroke="#0369a1" stroke-width="1.5"/><text x="0" y="3.5" style="font-size:8px;font-weight:800;fill:#fff">104</text>`
+        : `<rect x="-24" y="-9" width="48" height="18" rx="5" fill="#e8d3a8" stroke="#92400e"/>${RS[p.k][1].map((c, j) => `<rect x="${-15 + j * 8}" y="-9" width="4" height="18" fill="${c}"/>`).join('')}<rect x="13" y="-9" width="4" height="18" fill="#c9a227"/><text x="0" y="-12" style="font-size:9px;font-weight:800;fill:#0f172a">R${i + 1} ${p.k}Ω</text>`
     }</g></g>`;
   });
 
@@ -1271,8 +1029,10 @@ function draw() {
   });
 
   $('bench').innerHTML = s;
-  $('pow').textContent = on ? 'Power OFF' : 'Power ON';
+  $('pow').textContent = on ? 'DC Power OFF' : 'DC Power ON';
   $('pow').className = on ? 'danger' : 'sel';
+  $('acPowTop').textContent = acSrcOn ? 'AC Power OFF' : 'AC Power ON';
+  $('acPowTop').className = acSrcOn ? 'danger' : 'sel';
   updateSerialBar();
   renderTray();
 }
@@ -1281,7 +1041,7 @@ $('bench').onclick = e => {
   const g = e.target.closest('[data-n],[data-w],[data-x]');
   if (!g) return;
   const d = g.dataset;
-  if (on) return say('Turn power OFF before modifying wires or resistors.', 'warn');
+  if (on) return say('Turn DC power OFF before modifying wires or components.', 'warn');
   if (d.w !== undefined) wires.splice(+d.w, 1);
   else if (d.x !== undefined) res.splice(+d.x, 1);
   else if (pick) {
@@ -1296,33 +1056,16 @@ $('bench').onclick = e => {
   draw();
 };
 
-function svgX(evt) {
-  const svg = $('bench');
-  const pt = svg.createSVGPoint();
-  const src = evt.touches ? evt.touches[0] : evt;
-  pt.x = src.clientX; pt.y = src.clientY;
-  return pt.matrixTransform(svg.getScreenCTM().inverse()).x;
-}
-$('bench').addEventListener('mousedown', e => {
-  if (e.target.closest('[data-n]')) return;
-  const inst = e.target.closest('[data-inst]');
-  if (!inst) return;
-  dragInst = inst.dataset.inst;
-  dragOffX = svgX(e) - instX[dragInst];
-});
-window.addEventListener('mousemove', e => {
-  if (!dragInst) return;
-  instX[dragInst] = Math.max(105, Math.min(875, svgX(e) - dragOffX));
-  draw();
-});
+function svgX(evt) { const svg = $('bench'), pt = svg.createSVGPoint(), src = evt.touches ? evt.touches[0] : evt; pt.x = src.clientX; pt.y = src.clientY; return pt.matrixTransform(svg.getScreenCTM().inverse()).x; }
+$('bench').addEventListener('mousedown', e => { if (e.target.closest('[data-n]')) return; const inst = e.target.closest('[data-inst]'); if (!inst) return; dragInst = inst.dataset.inst; dragOffX = svgX(e) - instX[dragInst]; });
+window.addEventListener('mousemove', e => { if (!dragInst) return; instX[dragInst] = Math.max(105, Math.min(875, svgX(e) - dragOffX)); draw(); });
 window.addEventListener('mouseup', () => { dragInst = null; });
 
-$('pow').onclick = () => {
-  if (!have.psu) return say('Enable DC Power Supply first.', 'warn');
-  on = !on; first = pick = pickCol = null;
-  draw();
-};
-['vs', 'rV', 'rA', 'ammMode', 'dmmMode', 'zV', 'zA', 'zOhm', 'para', 'potVal'].forEach(id => $(id).oninput = draw);
+$('pow').onclick = () => { if (!have.psu) return say('Enable DC Power Supply first.', 'warn'); on = !on; first = pick = pickCol = null; draw(); };
+$('acPowTop').onclick = () => { acSrcOn = !acSrcOn; updPW4(); draw(); };
+$('acTopV').oninput = () => { $('acSrcV').value = $('acTopV').value; updPW4(); draw(); };
+$('acTopF').oninput = () => { $('acSrcF').value = $('acTopF').value; updPW4(); draw(); };
+['vs','rV','rA','ammMode','dmmMode','zV','zA','zOhm','para','potVal'].forEach(id => $(id).oninput = draw);
 $('undo').onclick = () => { if (on) return say('Turn power OFF first.', 'warn'); wires.pop(); draw(); };
 $('clr').onclick = () => { wires = []; res = []; on = false; first = pick = pickCol = null; draw(); };
 
@@ -1347,14 +1090,13 @@ function updPW3() {
   if ($('oscVPosLbl')) $('oscVPosLbl').textContent = `${vPos.toFixed(1)} div`;
   if ($('fgScreenFreq')) $('fgScreenFreq').textContent = fText;
   if ($('fgScreenInfo')) $('fgScreenInfo').textContent = `${wave.toUpperCase()} • ${v.toFixed(1)} Vpp`;
-  $('oscOut').textContent = `Scope Reading: ${vScope.toFixed(2)} Vpp (×${att} probe) | T = ${tText} | ${vDiv} V/div, ${tDivText}`;
+  if ($('oscOut')) $('oscOut').textContent = `Scope Reading: ${vScope.toFixed(2)} Vpp (×${att} probe) | T = ${tText} | ${vDiv} V/div, ${tDivText}`;
 
   const svg = $('oscSvg');
   if (!svg) return;
   const W = 640, H = 220, divsX = 10, divsY = 8;
   const pxPerDivX = W / divsX, pxPerDivY = H / divsY;
   let g = '';
-  // Grid utama
   for (let i = 1; i < divsX; i++) {
     const x = i * pxPerDivX;
     g += `<line x1="${x}" y1="0" x2="${x}" y2="${H}" stroke="${i === 5 ? '#475569' : '#cbd5e1'}" stroke-width="${i === 5 ? 1.5 : 1}"/>`;
@@ -1363,19 +1105,7 @@ function updPW3() {
     const y = j * pxPerDivY;
     g += `<line x1="0" y1="${y}" x2="${W}" y2="${y}" stroke="${j === 4 ? '#475569' : '#cbd5e1'}" stroke-width="${j === 4 ? 1.5 : 1}"/>`;
   }
-  // Senggat halus (sub-division ticks 0.2 div) pada paksi tengah X & Y
   const midX = W / 2, midY = H / 2;
-  for (let i = 0; i <= divsX * 5; i++) {
-    if (i % 5 === 0) continue;
-    const x = (i / (divsX * 5)) * W;
-    g += `<line x1="${x}" y1="${midY - 3.5}" x2="${x}" y2="${midY + 3.5}" stroke="#475569" stroke-width="1"/>`;
-  }
-  for (let j = 0; j <= divsY * 5; j++) {
-    if (j % 5 === 0) continue;
-    const y = (j / (divsY * 5)) * H;
-    g += `<line x1="${midX - 3.5}" y1="${y}" x2="${midX + 3.5}" y2="${y}" stroke="#475569" stroke-width="1"/>`;
-  }
-  // Gelombang dengan offset H-Pos & V-Pos
   const totalMs = tDiv * divsX;
   const pxPerV = pxPerDivY / vDiv;
   const ampPx = (vScope / 2) * pxPerV;
@@ -1396,63 +1126,39 @@ function updPW3() {
   svg.innerHTML = g;
 }
 ['fgWave','fgFreq','fgFreqUnit','fgVpp','fgAtt','oscVdiv','oscTdiv','oscHPos','oscVPos'].forEach(id => { if ($(id)) $(id).oninput = updPW3; });
-if ($('oscResetPos')) $('oscResetPos').onclick = () => {
-  $('oscHPos').value = 0;
-  $('oscVPos').value = 0;
-  updPW3();
-};
+if ($('oscResetPos')) $('oscResetPos').onclick = () => { $('oscHPos').value = 0; $('oscVPos').value = 0; updPW3(); };
 
-let acSrcOn = true;
 function updPW4() {
-  const v = +$('acSrcV').value;
-  const f = +$('acSrcF').value;
-  const r1 = +$('mxR1').value;
-  const r2 = +$('mxR2').value;
-  const r3 = +$('mxR3').value;
-  const c1 = +$('mxC1').value; // µF
-
+  const v = +$('acSrcV').value, f = +$('acSrcF').value, r1 = +$('mxR1').value, r2 = +$('mxR2').value, r3 = +$('mxR3').value, c1 = +$('mxC1').value;
+  if ($('acTopV')) $('acTopV').value = v;
+  if ($('acTopF')) $('acTopF').value = f;
+  if ($('acTopVLbl')) $('acTopVLbl').textContent = `${v} Vrms`;
+  if ($('acTopFLbl')) $('acTopFLbl').textContent = `${f} Hz`;
   $('acSrcVLbl').innerHTML = `${v} V<sub>rms</sub>`;
   $('acSrcFLbl').textContent = `${f} Hz`;
   $('mxR1Lbl').textContent = `${r1} Ω`;
   $('mxR2Lbl').textContent = `${r2} Ω`;
   $('mxR3Lbl').textContent = `${r3} Ω`;
   $('mxC1Lbl').textContent = `${c1.toFixed(1)} µF`;
-
   const Lx_mH = r2 * r3 * (c1 * 1e-6) * 1000;
   const Rx = (r2 * r3) / r1;
   if ($('acSrcPow')) {
     $('acSrcPow').textContent = acSrcOn ? 'AC Source: ON' : 'AC Source: OFF';
     $('acSrcPow').className = acSrcOn ? 'sel' : 'danger';
   }
-  $('mxOut').textContent = acSrcOn
-    ? `AC: ${v} Vrms @ ${f} Hz | Lx = ${Lx_mH.toFixed(1)} mH | Rx = ${Rx.toFixed(1)} Ω | NULL — BALANCED`
-    : `AC Source: OFF | Turn ON to energize Maxwell Bridge`;
-}
-['acSrcV', 'acSrcF', 'mxR1', 'mxR2', 'mxR3', 'mxC1'].forEach(id => { if ($(id)) $(id).oninput = updPW4; });
-if ($('acSrcPow')) $('acSrcPow').onclick = () => { acSrcOn = !acSrcOn; updPW4(); };
-
-function updPW5() {
-  const P = +$('acLoadW').value, pf = +$('acPF').value;
-  const srcType = $('acEnergySrc') ? $('acEnergySrc').value : 'grid';
-  $('acLoadWLbl').textContent = P + ' W';
-  $('acPFLbl').textContent = pf.toFixed(2);
-  if ($('acBenchPow')) {
-    $('acBenchPow').textContent = acBenchOn ? 'AC Supply: ON' : 'AC Supply: OFF';
-    $('acBenchPow').className = acBenchOn ? 'sel' : 'danger';
+  if ($('mxOut')) {
+    $('mxOut').textContent = acSrcOn
+      ? `AC: ${v} Vrms @ ${f} Hz | Lx = ${Lx_mH.toFixed(1)} mH | Rx = ${Rx.toFixed(1)} Ω | NULL — BALANCED`
+      : `AC Source: OFF | Turn ON to energize Maxwell-Wien Bridge`;
   }
-  drawACBench(P, pf, srcType);
 }
+['acSrcV','acSrcF','mxR1','mxR2','mxR3','mxC1'].forEach(id => { if ($(id)) $(id).oninput = () => { updPW4(); draw(); }; });
+if ($('acSrcPow')) $('acSrcPow').onclick = () => { acSrcOn = !acSrcOn; updPW4(); draw(); };
 
 let acBenchOn = true;
 let acFirst = null;
-let acClampTarget = 'live'; // 'live' | 'neutral' | 'both'
-let acWires = [
-  ['acL', 'wmIn'],
-  ['wmOut', 'ldL'],
-  ['acN', 'wmN'],
-  ['wmN', 'ldN']
-];
-
+let acClampTarget = 'live';
+let acWires = [['acL', 'wmIn'], ['wmOut', 'ldL'], ['acN', 'wmN'], ['wmN', 'ldN']];
 const AC_TERMS = {
   acL:   { x: 145, y: 125, c: '#dc2626', lbl: 'L' },
   acN:   { x: 145, y: 175, c: '#1e293b', lbl: 'N' },
@@ -1465,10 +1171,7 @@ const AC_TERMS = {
 
 function hasACPath(a, b) {
   const adj = {};
-  acWires.forEach(([u, v]) => {
-    (adj[u] = adj[u] || []).push(v);
-    (adj[v] = adj[v] || []).push(u);
-  });
+  acWires.forEach(([u, v]) => { (adj[u] = adj[u] || []).push(v); (adj[v] = adj[v] || []).push(u); });
   const vis = new Set([a]), q = [a];
   while (q.length) {
     const cur = q.shift();
@@ -1485,7 +1188,6 @@ function drawACBench(P, pf, srcType) {
   const neutOk = hasACPath('acN', 'ldN');
   const voltSenseOk = hasACPath('wmN', 'acN') || hasACPath('wmN', 'ldN');
   const circuitClosed = acBenchOn && liveOk && neutOk;
-
   const activeW = circuitClosed && voltSenseOk ? P : 0;
   const lineI = circuitClosed ? P / (230 * pf) : 0;
   const clampI = !circuitClosed ? 0 : (acClampTarget === 'both' ? 0 : lineI);
@@ -1493,56 +1195,48 @@ function drawACBench(P, pf, srcType) {
   const co2Saved = srcType === 'solar' ? kwhMonth * 0.585 : 0;
 
   let s = '';
-  // 1. AC / Solar Supply Box
   s += `<rect x="30" y="30" width="150" height="185" rx="12" fill="${srcType === 'solar' ? '#dcfce7' : '#f8fafc'}" stroke="${srcType === 'solar' ? '#16a34a' : '#64748b'}" stroke-width="2"/>`;
   s += `<text x="105" y="54" text-anchor="middle" style="font-size:11px;font-weight:800;fill:${srcType === 'solar' ? '#15803d' : '#1e3a8a'}">${srcType === 'solar' ? 'SOLAR PV INVERTER' : 'AC MAINS SUPPLY'}</text>`;
   s += `<rect x="48" y="64" width="114" height="36" rx="6" fill="#0f172a"/><text x="105" y="88" text-anchor="middle" style="font-size:16px;font-weight:800;fill:#4ade80;font-family:monospace">230V 50Hz</text>`;
-
-  // 2. Digital Wattmeter / kWh Meter Box
   s += `<rect x="315" y="25" width="230" height="195" rx="12" fill="#f8fafc" stroke="#475569" stroke-width="2"/>`;
   s += `<text x="430" y="45" text-anchor="middle" style="font-size:11px;font-weight:800;fill:#0369a1">WATTMETER &amp; kWh METER</text>`;
   s += `<rect x="335" y="53" width="190" height="38" rx="6" fill="#0f172a" stroke="#334155"/>`;
   s += `<text x="430" y="70" text-anchor="middle" style="font-size:14.5px;font-weight:800;fill:#facc15;font-family:monospace">${activeW.toFixed(0)} W  |  PF ${pf.toFixed(2)}</text>`;
   s += `<text x="430" y="85" text-anchor="middle" style="font-size:10.5px;font-weight:700;fill:#4ade80;font-family:monospace">${kwhMonth.toFixed(1)} kWh/mo</text>`;
-
-  // 3. AC Load Box
   s += `<rect x="685" y="30" width="165" height="185" rx="12" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>`;
   s += `<text x="767" y="54" text-anchor="middle" style="font-size:11px;font-weight:800;fill:#9a3412">AC APPLIANCE LOAD</text>`;
   s += `<rect x="703" y="64" width="128" height="36" rx="6" fill="#0f172a"/><text x="767" y="87" text-anchor="middle" style="font-size:14px;font-weight:800;fill:${circuitClosed ? '#4ade80' : '#94a3b8'};font-family:monospace">${circuitClosed ? 'RUNNING' : 'IDLE'}</text>`;
 
-  // Draw Banana Jumper Wires
   acWires.forEach((w, idx) => {
     const p1 = AC_TERMS[w[0]], p2 = AC_TERMS[w[1]];
-    const isLiveWire = w[0].includes('L') || w[0].includes('wm') && !w[0].includes('N');
+    const isLiveWire = w[0].includes('L') || (w[0].includes('wm') && !w[0].includes('N'));
     const col = isLiveWire ? '#dc2626' : '#1e293b';
     const mx = (p1.x + p2.x) / 2, my = (p1.y + p2.y) / 2 + (isLiveWire ? -14 : 18);
     s += `<path data-acw="${idx}" d="M${p1.x},${p1.y} Q${mx},${my} ${p2.x},${p2.y}" fill="none" stroke="${col}" stroke-width="4.5" stroke-linecap="round" style="cursor:pointer"/>`;
   });
 
-  // Clamp Meter Jaw Icon on Selected Conductor
-  const clampPosMap = {
-    live:    { x: 615, y: 124, lbl: 'CLAMP: LIVE (L)' },
-    neutral: { x: 615, y: 186, lbl: 'CLAMP: NEUTRAL (N)' },
-    both:    { x: 615, y: 155, lbl: 'CLAMP: L + N (BOTH)' }
-  };
-  const cp = clampPosMap[acClampTarget];
-  s += `<g id="clampCycleBtn" style="cursor:pointer">
-    <ellipse cx="${cp.x}" cy="${cp.y}" rx="14" ry="${acClampTarget === 'both' ? 38 : 16}" fill="none" stroke="#f59e0b" stroke-width="4"/>
-    <rect x="${cp.x - 42}" y="${cp.y + (acClampTarget === 'both' ? 40 : 18)}" width="84" height="24" rx="5" fill="#d97706" stroke="#78350f"/>
-    <text x="${cp.x}" y="${cp.y + (acClampTarget === 'both' ? 56 : 34)}" text-anchor="middle" style="font-size:11px;font-weight:800;fill:#fff;font-family:monospace">${clampI.toFixed(2)} A</text>
-  </g>`;
+  const cp = { live: { x: 615, y: 124 }, neutral: { x: 615, y: 186 }, both: { x: 615, y: 155 } }[acClampTarget];
+  s += `<g id="clampCycleBtn" style="cursor:pointer"><ellipse cx="${cp.x}" cy="${cp.y}" rx="14" ry="${acClampTarget === 'both' ? 38 : 16}" fill="none" stroke="#f59e0b" stroke-width="4"/><rect x="${cp.x - 42}" y="${cp.y + (acClampTarget === 'both' ? 40 : 18)}" width="84" height="24" rx="5" fill="#d97706" stroke="#78350f"/><text x="${cp.x}" y="${cp.y + (acClampTarget === 'both' ? 56 : 34)}" text-anchor="middle" style="font-size:11px;font-weight:800;fill:#fff;font-family:monospace">${clampI.toFixed(2)} A</text></g>`;
 
-  // Draw Banana Terminals
   Object.entries(AC_TERMS).forEach(([k, t]) => {
     const sel = acFirst === k;
-    s += `<g data-act="${k}" style="cursor:pointer">
-      <circle cx="${t.x}" cy="${t.y}" r="11" fill="${t.c}" stroke="${sel ? '#f59e0b' : '#fff'}" stroke-width="3"/>
-      <text x="${t.x}" y="${t.y - 15}" text-anchor="middle" style="font-size:10px;font-weight:800;fill:#0f172a">${t.lbl}</text>
-    </g>`;
+    s += `<g data-act="${k}" style="cursor:pointer"><circle cx="${t.x}" cy="${t.y}" r="11" fill="${t.c}" stroke="${sel ? '#f59e0b' : '#fff'}" stroke-width="3"/><text x="${t.x}" y="${t.y - 15}" text-anchor="middle" style="font-size:10px;font-weight:800;fill:#0f172a">${t.lbl}</text></g>`;
   });
 
   svg.innerHTML = s;
-  $('pwOut').textContent = `Wattmeter = ${activeW.toFixed(0)} W | I_clamp (${acClampTarget.toUpperCase()}) = ${clampI.toFixed(2)} A | Est. kWh/month = ${kwhMonth.toFixed(1)} kWh | CO₂ Saved = ${co2Saved.toFixed(1)} kg`;
+  if ($('pwOut')) $('pwOut').textContent = `Wattmeter = ${activeW.toFixed(0)} W | I_clamp (${acClampTarget.toUpperCase()}) = ${clampI.toFixed(2)} A | Est. kWh/month = ${kwhMonth.toFixed(1)} kWh | CO₂ Saved = ${co2Saved.toFixed(1)} kg`;
+}
+
+function updPW5() {
+  const P = +$('acLoadW').value, pf = +$('acPF').value;
+  const srcType = $('acEnergySrc') ? $('acEnergySrc').value : 'grid';
+  $('acLoadWLbl').textContent = P + ' W';
+  $('acPFLbl').textContent = pf.toFixed(2);
+  if ($('acBenchPow')) {
+    $('acBenchPow').textContent = acBenchOn ? 'AC Supply: ON' : 'AC Supply: OFF';
+    $('acBenchPow').className = acBenchOn ? 'sel' : 'danger';
+  }
+  drawACBench(P, pf, srcType);
 }
 
 if ($('acBenchSvg')) {
@@ -1550,45 +1244,26 @@ if ($('acBenchSvg')) {
     const term = e.target.closest('[data-act]');
     const wire = e.target.closest('[data-acw]');
     const clamp = e.target.closest('#clampCycleBtn');
-    if (clamp) {
-      acClampTarget = acClampTarget === 'live' ? 'neutral' : (acClampTarget === 'neutral' ? 'both' : 'live');
-      updPW5();
-      return;
-    }
-    if (wire) {
-      acWires.splice(+wire.dataset.acw, 1);
-      updPW5();
-      return;
-    }
+    if (clamp) { acClampTarget = acClampTarget === 'live' ? 'neutral' : (acClampTarget === 'neutral' ? 'both' : 'live'); updPW5(); return; }
+    if (wire) { acWires.splice(+wire.dataset.acw, 1); updPW5(); return; }
     if (term) {
       const id = term.dataset.act;
       if (!acFirst) { acFirst = id; updPW5(); return; }
       if (acFirst !== id) acWires.push([acFirst, id]);
-      acFirst = null;
-      updPW5();
+      acFirst = null; updPW5();
     }
   };
 }
 if ($('acBenchPow')) $('acBenchPow').onclick = () => { acBenchOn = !acBenchOn; updPW5(); };
-if ($('acResetWire')) $('acResetWire').onclick = () => {
-  acWires = [['acL', 'wmIn'], ['wmOut', 'ldL'], ['acN', 'wmN'], ['wmN', 'ldN']];
-  acFirst = null;
-  updPW5();
-};
-['acLoadW','acPF','clampPos','acEnergySrc'].forEach(id => { if ($(id)) $(id).oninput = updPW5; });
+if ($('acResetWire')) $('acResetWire').onclick = () => { acWires = [['acL', 'wmIn'], ['wmOut', 'ldL'], ['acN', 'wmN'], ['wmN', 'ldN']]; acFirst = null; updPW5(); };
+['acLoadW','acPF','acEnergySrc'].forEach(id => { if ($(id)) $(id).oninput = updPW5; });
 
-// Initialize student ID panel, lock controls & render workbench on load
 function setLocked(v) {
   locked = v;
   ID_FIELDS.forEach(id => { if ($(id)) $(id).disabled = v; });
-  if ($('btnLock')) {
-    $('btnLock').textContent = v ? 'Unlock' : 'Lock & Start';
-    $('btnLock').classList.toggle('locked', v);
-  }
+  if ($('btnLock')) { $('btnLock').textContent = v ? 'Unlock' : 'Lock & Start'; $('btnLock').classList.toggle('locked', v); }
   if ($('idStatus')) {
-    $('idStatus').textContent = v
-      ? 'STATUS: VERIFIED & LOCKED — Ready for Practical Work submission'
-      : 'STATUS: UNVERIFIED — Fill in details for up to 2 students & select Practical Work Task';
+    $('idStatus').textContent = v ? 'STATUS: VERIFIED & LOCKED — Ready for Practical Work submission' : 'STATUS: UNVERIFIED — Fill in details for up to 2 students & select Practical Work Task';
     $('idStatus').classList.toggle('verified', v);
   }
   updateSerialBar();
@@ -1596,29 +1271,75 @@ function setLocked(v) {
 
 if ($('btnDemo')) {
   $('btnDemo').onclick = () => {
-    $('fProg').value = 'DEE';
-    $('fLec1').value = 'CIK NUR HAFIZAH';
-    $('fS1Name').value = 'AHMAD BIN ALI';
-    $('fS1Reg').value = '09DEE25F1001';
-    $('fS2Name').value = 'SITI BINTI ABU';
-    $('fS2Reg').value = '09DEE25F1002';
-    updateSerialBar();
-    say('Demo student details filled.', 'ok');
+    $('fProg').value = 'DEE'; $('fLec1').value = 'CIK NUR HAFIZAH';
+    $('fS1Name').value = 'AHMAD BIN ALI'; $('fS1Reg').value = '09DEE25F1001';
+    $('fS2Name').value = 'SITI BINTI ABU'; $('fS2Reg').value = '09DEE25F1002';
+    updateSerialBar(); say('Demo student details filled.', 'ok');
   };
 }
-
-if ($('btnLock')) {
-  $('btnLock').onclick = () => setLocked(!locked);
-}
-
-ID_FIELDS.forEach(id => {
-  if ($(id) && id !== 'fTask') $(id).addEventListener('input', updateSerialBar);
-});
+if ($('btnLock')) $('btnLock').onclick = () => setLocked(!locked);
+ID_FIELDS.forEach(id => { if ($(id) && id !== 'fTask') $(id).addEventListener('input', updateSerialBar); });
 
 draw();
 updPW3();
 updPW4();
 updPW5();
+</script>
+<!-- LAYOUT PATCH -->
+<style>
+  #tray { display: grid; gap: 6px; }
+  .grp { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .grp > b { width: 110px; font-size: 12px; color: #1e3a5f; }
+  #ctrl { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 8px; margin: 10px 0; }
+  .box { border: 1px solid #cbd5e1; border-radius: 10px; padding: 8px 10px; background: #f8fafc; align-content: flex-start; }
+  .box > b { width: 100%; font-size: 12px; color: #1e3a5f; }
+  @media (max-width: 520px) { .grp > b { width: 100%; } }
+</style>
+<script>
+(() => {
+  const lab = id => $(id).closest('label');
+  const oldRows = [lab('vs').parentElement, lab('zV').parentElement];
+  const ctrl = document.createElement('div');
+  ctrl.id = 'ctrl';
+  ctrl.className = 'no-print';
+  $('tray').after(ctrl);
+
+  const boxes = [
+    ['DC Supply', () => have.psu, [lab('vs'), $('pow')]],
+    ['AC Supply', () => have.acpsu, [lab('acTopV'), lab('acTopF'), $('acPowTop')]],
+    ['Voltmeter', () => have.vm, [lab('rV'), lab('zV')]],
+    ['Milliammeter', () => have.am, [lab('rA'), lab('zA')]],
+    ['Analogue Multimeter', () => have.amm, [lab('ammMode'), lab('zOhm')]],
+    ['Digital Multimeter', () => have.dmm, [lab('dmmMode')]],
+    ['Reading View', () => have.vm || have.am, [lab('para')]],
+    ['Variable Resistor', () => pick === 'POT' || res.some(r => r.k === 'POT'), [lab('potVal')]],
+    ['Wiring', () => true, [$('undo'), $('clr')]]
+  ].map(([title, show, items]) => {
+    const el = document.createElement('div');
+    el.className = 'row box';
+    el.innerHTML = `<b>${title}</b>`;
+    el.append(...items);
+    ctrl.append(el);
+    return { el, show };
+  });
+  oldRows.forEach(r => r.remove());
+
+  const names = { POT: 'Pot 10k (Rx)', L1: 'Bulb (L1)', Lx: 'Inductor (Lx)', C4: 'Capacitor (C4)' };
+  const item = k => `<button type="button" data-i="${k}" class="${have[k] ? 'sel' : ''}">${ITEMS[k]}</button>`;
+  const part = k => `<button type="button" data-r="${k}" class="${pick === k ? 'sel' : ''}">${names[k] || k + 'Ω'}</button>`;
+  const group = (title, html) => `<div class="grp"><b>${title}</b>${html}</div>`;
+
+  renderTray = () => {
+    $('tray').innerHTML =
+      group('Power Supply', ['psu', 'acpsu'].map(item).join('')) +
+      group('Meters', ['vm', 'am', 'acvm', 'acam', 'wm', 'galv', 'acdet', 'amm', 'dmm'].map(item).join('')) +
+      group('Tools', ['scope', 'bb'].map(item).join('')) +
+      group('Resistors', Object.keys(RS).filter(k => !names[k]).map(part).join('')) +
+      group('Components', Object.keys(names).map(part).join(''));
+    boxes.forEach(b => b.el.classList.toggle('hidden', !b.show()));
+  };
+  draw();
+})();
 </script>
 </body>
 </html>
