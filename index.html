@@ -706,8 +706,8 @@ function drawWideMeter(cx, key, title, unit) {
   const is10 = rng === 10;
   const f = Math.max(-0.08, Math.min(1.08, val[key] / rng + (+$('z' + key).value) / 100));
   const P = (a, r) => [cx + r * Math.sin(a * Math.PI / 180), 178 - r * Math.cos(a * Math.PI / 180)];
-  let s = `<rect x="${cx - 110}" y="14" width="220" height="242" rx="12" fill="#0f172a" stroke="#334155" stroke-width="2"/>`;
-  s += `<rect x="${cx - 100}" y="24" width="200" height="160" rx="6" fill="#fefdf8"/>`;
+  let s = `<rect x="${cx - 110}" y="14" width="220" height="242" rx="12" fill="#cbd5e1" stroke="#475569" stroke-width="2"/>`;
+  s += `<rect x="${cx - 100}" y="24" width="200" height="160" rx="6" fill="#fefdf8" stroke="#94a3b8"/>`;
   const m1 = P(-40, 86), m2 = P(40, 86);
   s += `<path d="M${m1[0]},${m1[1]} A86,86 0 0,1 ${m2[0]},${m2[1]}" fill="none" stroke="#94a3b8" stroke-width="6" opacity="0.5"/>`;
   for (let i = 0; i <= 30; i++) {
@@ -831,7 +831,7 @@ function termSVG(id, lbl) {
       <text x="${x}" y="${y + 28}" style="font-size:12px;font-weight:800;fill:#0f172a">${lbl}</text>
     </g>`;
   }
-  const darkText = id.startsWith('AV') || id.startsWith('AA') || id.startsWith('W') || id.startsWith('O') || id.startsWith('M');
+  const darkText = id.startsWith('AV') || id.startsWith('AA') || id.startsWith('W') || id.startsWith('O') || id.startsWith('M') || id.startsWith('V') || id.startsWith('A') || id.startsWith('G');
   return `<g class="t" data-n="${id}">
     <circle cx="${x}" cy="${y}" r="10.5" fill="${isPos ? '#dc2626' : '#0f172a'}" stroke="${first === id ? '#f59e0b' : '#ffffff'}" stroke-width="2.8"/>
     <text x="${x}" y="${y + 22}" style="font-size:11px;font-weight:800;fill:${darkText ? '#0f172a' : '#fff'}">${lbl}</text>
